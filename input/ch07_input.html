@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch07 画面の方向・断面 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Lexend+Deca:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --border: #ddd8d0;
+    --accent: #2d6a4f;
+    --accent2: #52b788;
+    --accent3: #e76f51;
+    --accent4: #264653;
+    --text: #1a1a2e;
+    --text-muted: #5a5a72;
+    --badge-bg: #e8f4ee;
+    --badge-text: #1b4332;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--accent4);
+    color: #fff;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    gap: 16px;
+  }
+  .logo {
+    font-family: 'Lexend Deca', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .logo span { color: var(--accent2); }
+  .back-link {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .back-link:hover { color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--accent4) 0%, #1b3a4b 50%, var(--accent) 100%);
+    color: #fff;
+    padding: 52px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(255,255,255,0.02) 30px,
+      rgba(255,255,255,0.02) 60px
+    );
+  }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--accent2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 16px;
+    letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    max-width: 520px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .d4-range {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    background: rgba(82,183,136,0.2);
+    border: 1px solid rgba(82,183,136,0.4);
+    color: var(--accent2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 16px;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ACCORDION ITEM ── */
+  .item {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .item:hover { box-shadow: var(--shadow-lg); }
+
+  .item-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface);
+    transition: background 0.15s;
+  }
+  .item-header:hover { background: var(--surface2); }
+
+  .item-header.open { background: var(--surface2); border-bottom: 1px solid var(--border); }
+
+  .d4-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    border: 1px solid rgba(45,106,79,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .item-title {
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 1.0rem;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .chevron {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.25s, background 0.15s;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+  .item-header.open .chevron { transform: rotate(180deg); background: var(--accent); color: #fff; }
+
+  .item-body {
+    display: none;
+    padding: 24px 22px;
+    animation: slideDown 0.2s ease;
+  }
+  .item-body.open { display: block; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── CONTENT BLOCKS ── */
+  .block {
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid transparent;
+  }
+  .block-label {
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .block p { font-size: 0.92rem; line-height: 1.8; color: #333; }
+  .block ul, .block ol { padding-left: 18px; font-size: 0.92rem; line-height: 1.9; color: #333; }
+  .block li { margin-bottom: 4px; }
+
+  .block-beginner { background: #fffbf0; border-left-color: #f4a261; }
+  .block-beginner .block-label { color: #c85c00; }
+
+  .block-def { background: #f0f7ff; border-left-color: #4895ef; }
+  .block-def .block-label { color: #1a5fb4; }
+
+  .block-mech { background: #f3f0ff; border-left-color: #7950f2; }
+  .block-mech .block-label { color: #5a00d6; }
+
+  .block-clinical { background: #f0fff4; border-left-color: var(--accent2); }
+  .block-clinical .block-label { color: var(--accent); }
+
+  .block-related { background: #fff8f0; border-left-color: var(--accent3); }
+  .block-related .block-label { color: #c0392b; }
+
+  .block-caution { background: #fff0f0; border-left-color: #e63946; }
+  .block-caution .block-label { color: #9b1b2a; }
+
+  /* ── SUPPLEMENT ── */
+  .supplement {
+    background: linear-gradient(135deg, #1b3a4b 0%, var(--accent4) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px 28px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .supplement::before {
+    content: '💡';
+    position: absolute;
+    right: 24px;
+    top: 20px;
+    font-size: 3rem;
+    opacity: 0.15;
+  }
+  .supplement h2 {
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--accent2);
+  }
+  .supplement-item {
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    border-left: 3px solid var(--accent2);
+  }
+  .supplement-item:last-child { margin-bottom: 0; }
+  .supplement-item strong { color: var(--accent2); }
+
+  /* ── VISUAL AID ── */
+  .visual-aid {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 18px;
+    margin: 16px 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border: 1px dashed var(--border);
+  }
+  .visual-aid svg { display: block; margin: 0 auto 8px; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 12px 0;
+  }
+  .compare-table th {
+    background: var(--accent4);
+    color: #fff;
+    padding: 8px 12px;
+    text-align: left;
+    font-family: 'Lexend Deca', sans-serif;
+    font-weight: 600;
+  }
+  .compare-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table tr:nth-child(even) td { background: var(--surface2); }
+  .compare-table .good { color: #2d6a4f; font-weight: 500; }
+  .compare-table .bad { color: #c0392b; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--accent4);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+  footer strong { color: var(--accent2); }
+  .footer-d4 {
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── QUIZ LINK BUTTON ── */
+  .quiz-cta {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 40px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .quiz-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.18); }
+  .quiz-cta-text { font-family: 'Lexend Deca', sans-serif; font-weight: 700; font-size: 1.05rem; }
+  .quiz-cta-sub { font-size: 0.82rem; opacity: 0.85; margin-top: 2px; }
+  .quiz-cta-arrow { font-size: 1.8rem; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 36px 16px 32px; }
+    main { padding: 28px 12px 48px; }
+    .item-header { padding: 14px 16px; }
+    .item-body { padding: 18px 16px; }
+    .block { padding: 13px 14px; }
+    .supplement { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">POCUS<span>—</span>LOOP</a>
+    <a href="../index.html" class="back-link">← 目次に戻る</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">CHAPTER 07</div>
+  <h1>画面の方向・断面</h1>
+  <p>超音波画像の空間的な「言語」を習得する。方向・深さ・断面の基本概念。</p>
+  <div class="d4-range">D4.34 — D4.40</div>
+</div>
+
+<main>
+
+  <div class="section-label">インプット教材 — 全7項目</div>
+
+  <!-- ─── D4.34 面内 ─── -->
+  <div class="item">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="d4-badge">D4.34</span>
+      <span class="item-title">面内（In-plane）</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="block block-beginner">
+        <div class="block-label">🔰 初学者向け説明</div>
+        <p>懐中電灯の光（ビーム）の中に針を完全に入れるイメージです。ビームは「薄い板」のような形をしており、針がその板の中にピッタリ収まっている状態が「面内（In-plane）」です。針全体が光の中に入っているので、根元から先端まで<strong>「線」として全部見える</strong>のが最大の特徴です。</p>
+      </div>
+      <div class="block block-def">
+        <div class="block-label">📖 定義</div>
+        <p>穿刺針（または観察対象物）が超音波ビームの走査平面内に完全に含まれている状態。針の長軸がビーム平面と平行になるよう配置する手技アプローチ。別称：<strong>長軸法（平行法）</strong>。</p>
+      </div>
+      <div class="block block-mech">
+        <div class="block-label">⚙️ メカニズム</div>
+        <p>超音波ビームは非常に薄い「板状」の走査平面を形成します。針をこの平面内に置くと、針表面の各点が超音波に垂直に近い角度で当たり、反射エコーが振動子に戻ります。その結果、針の全長にわたってエコーが連続的に検出され、画面上で<strong>輝度の高い線状エコー（ハイパーエコー）</strong>として描出されます。針とプローブの角度が水平（平行）に近いほど超音波が垂直に当たり、針の視認性がさらに向上します。</p>
+      </div>
+      <div class="block block-clinical">
+        <div class="block-label">🏥 臨床的意義</div>
+        <ul>
+          <li><strong>針先の確実な追跡</strong>：皮膚刺入から血管前壁穿刺・後壁到達まで全工程を連続視認できる</li>
+          <li>神経ブロックでは神経周囲に局所麻酔薬が広がる様子をリアルタイムに確認可能</li>
+          <li>深部目標や細い血管（鎖骨下動脈など）への穿刺で特に有用</li>
+          <li>血管内での「後壁穿通」を防止できる安全性が高い手技</li>
+        </ul>
+      </div>
+      <div class="block block-related">
+        <div class="block-label">🔍 関連概念・鑑別</div>
+        <div style="overflow-x:auto">
+          <table class="compare-table">
+            <tr><th>項目</th><th>面内（In-plane）</th><th>面外（Out-of-plane）</th></tr>
+            <tr><td>針の見え方</td><td class="good">線状（全長可視）</td><td class="bad">点状（断面のみ）</td></tr>
+            <tr><td>技術難度</td><td class="bad">高い（平面維持が困難）</td><td class="good">比較的容易</td></tr>
+            <tr><td>針先確認</td><td class="good">確実</td><td class="bad">不確実（シャフトと誤認リスク）</td></tr>
+            <tr><td>周囲構造把握</td><td class="bad">やや困難</td><td class="good">容易（血管・神経の位置関係）</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="block block-caution">
+        <div class="block-label">⚠️ 注意点</div>
+        <ul>
+          <li>血管の長軸（走行方向）とプローブの走査面を<strong>完全に一致</strong>させる必要があり、わずかなズレで針や血管が画面から消える</li>
+          <li>血管が走行方向に屈曲している場合、面内維持が困難になる</li>
+          <li>プローブと針を同時に安定させる技術的難度が高く、十分なトレーニングが必要</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.35 面外 ─── -->
+  <div class="item">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="d4-badge">D4.35</span>
+      <span class="item-title">面外（Out-of-plane）</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="block block-beginner">
+        <div class="block-label">🔰 初学者向け説明</div>
+        <p>懐中電灯の光（ビームの板）を針がブスッと突き抜けている状態です。板を垂直に貫通している針は、その断面——つまり「点」——しか光に照らし出されません。見えている「点」が針の先端なのか、ただ通り過ぎる途中（シャフト）なのかを常に意識する必要があります。</p>
+      </div>
+      <div class="block block-def">
+        <div class="block-label">📖 定義</div>
+        <p>穿刺針が超音波ビームの走査平面を横切って進む状態。針の横断面（点状の輝点）のみが画像に描出される手技アプローチ。別称：<strong>短軸法（交差法）</strong>。</p>
+      </div>
+      <div class="block block-mech">
+        <div class="block-label">⚙️ メカニズム</div>
+        <p>走査平面が血管などの目標を短軸（輪切り）で捉えているとき、そこへ針を垂直方向から刺入すると、針はビームの薄い平面を「横切る」形になります。超音波は針の横断面だけに当たるため、画面上では<strong>明るい白い点（ハイパーエコー点）</strong>として描出されます。プローブを「傾ける（tilting）」または「奥へスライドする（sliding）」操作で針先を追い続ける必要があります。</p>
+      </div>
+      <div class="block block-clinical">
+        <div class="block-label">🏥 臨床的意義</div>
+        <ul>
+          <li><strong>内頸静脈・大腿静脈穿刺</strong>で最も一般的に使用される方法</li>
+          <li>動脈と静脈を同時に視認でき、誤穿刺を防止しやすい</li>
+          <li>血管断面の中央に針を正確に狙える（「クロスヘア」技術）</li>
+          <li>神経ブロックでは神経の周囲360°との位置関係が確認しやすい</li>
+        </ul>
+      </div>
+      <div class="block block-related">
+        <div class="block-label">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>Tilting（傾け）</strong>：針先を追うために、プローブをやや傾けて走査平面を針先の方向に合わせる操作</li>
+          <li><strong>Sliding（スライド）</strong>：プローブを奥に平行移動させて針先を画面に捉え続ける操作</li>
+          <li>「点」が見えていても、それが<strong>針先かシャフトか</strong>を区別するには上記操作を組み合わせて動的に確認する</li>
+        </ul>
+      </div>
+      <div class="block block-caution">
+        <div class="block-label">⚠️ 注意点</div>
+        <ul>
+          <li><strong>最重要</strong>：画面に見えている「点」が針先とは限らない。シャフトを針先と誤認して深く刺しすぎる事故が起こりやすい</li>
+          <li>血管後壁・周囲神経・胸膜などを傷つけるリスクがある</li>
+          <li>针先の追跡に慣れるまで十分なシミュレーターでの練習が必要</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.36 表層・深部 ─── -->
+  <div class="item">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="d4-badge">D4.36</span>
+      <span class="item-title">表層・深部（Superficial / Deep / Near field / Far field）</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="block block-beginner">
+        <div class="block-label">🔰 初学者向け説明</div>
+        <p>池に石を投げると波紋が広がるように、超音波も深く進むほど弱くなります。エコー画面の「上」が皮膚に近い浅いところ（表層）、「下」が深いところ（深部）です。深部の画像が暗くなってしまうのは音が弱くなるためで、装置のツマミ（TGC）で電気的に明るさを補います。</p>
+      </div>
+      <div class="block block-def">
+        <div class="block-label">📖 定義</div>
+        <p><strong>表層（Superficial）</strong>：体表（プローブ）に近い領域。超音波では画面の上側。物理用語では<strong>近距離音場（Near field）</strong>に相当。<br><strong>深部（Deep / Far field）</strong>：体表から遠い領域。超音波では画面の下側。物理用語では<strong>遠距離音場（Far field）</strong>に相当。</p>
+      </div>
+      <div class="block block-mech">
+        <div class="block-label">⚙️ メカニズム</div>
+        <ul>
+          <li><strong>時間による距離計算</strong>：音速（約1,540 m/s）は一定のため、パルスを送ってからエコーが戻るまでの時間で深さが決まる。早く戻る＝表層、遅く戻る＝深部</li>
+          <li><strong>減衰（Attenuation）</strong>：超音波は深部へ進むほど対数的にエネルギーが吸収・散乱され信号が弱まる</li>
+          <li><strong>TGC（Time Gain Compensation）</strong>：深部ほど電気的増幅率を上げて画面全体の明るさを均一に補正する</li>
+          <li><strong>PRF（Pulse Repetition Frequency）</strong>：PRFを高くしすぎると深部からのエコーが戻る前に次のパルスを送ってしまい、深部が評価できなくなる</li>
+        </ul>
+      </div>
+      <div class="block block-clinical">
+        <div class="block-label">🏥 臨床的意義</div>
+        <ul>
+          <li><strong>プローブ選択の根拠</strong>：表層（浅部）→ 高周波リニアプローブ（高解像度）、深部 → 低周波コンベックス/セクタプローブ（高透過性）</li>
+          <li>肥満患者のFASTでは皮下脂肪による<strong>深部の著明な画質低下</strong>に注意</li>
+          <li>IVC観察時、画面最下部（最深部）に脊椎が描出されることで深度の確認になる</li>
+          <li><strong>フォーカス調整</strong>：見たい深さにフォーカスを合わせると方位分解能が最大化される</li>
+        </ul>
+      </div>
+      <div class="block block-related">
+        <div class="block-label">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>Near field artifact</strong>：プローブ直下の極表層（数mm以内）はリングダウンアーチファクトなどで画像評価が困難</li>
+          <li><strong>深度（Depth）設定</strong>：画面全体の深さ範囲を変える操作。関心領域が画面の2/3程度の位置になるよう調整するのが基本</li>
+          <li>高周波 vs 低周波：周波数が高いほど解像度↑・深達度↓、低いほど解像度↓・深達度↑</li>
+        </ul>
+      </div>
+      <div class="block block-caution">
+        <div class="block-label">⚠️ 注意点</div>
+        <ul>
+          <li>TGCの過剰調整は深部にアーチファクト（ノイズ）を生じさせ、診断の誤りにつながる</li>
+          <li>「深度を下げる（画面の範囲を浅くする）」操作と「フォーカスを上げる」操作は異なる概念</li>
+          <li>PRFの設定ミスはドプラ評価の精度にも影響する（エイリアシング等）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.37 内側・外側 ─── -->
+  <div class="item">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="d4-badge">D4.37</span>
+      <span class="item-title">内側・外側（Medial / Lateral）</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="block block-beginner">
+        <div class="block-label">🔰 初学者向け説明</div>
+        <p>体の中心線（背骨・へそを結ぶ線）に近い方が「内側（Medial）」、遠い方が「外側（Lateral）」です。たとえば首では、のどぼとけ（気管）に近い方が「内側」で、肩に近い方が「外側」です。エコー画面でどちらが内側なのかは、プローブのマーカーと画面の指標（マーカー側）を一致させることで把握します。</p>
+      </div>
+      <div class="block block-def">
+        <div class="block-label">📖 定義</div>
+        <p><strong>内側（Medial）</strong>：身体の正中（矢状面）に近い方向。<br><strong>外側（Lateral）</strong>：身体の正中から遠い方向。解剖学的正位において、体の中心から離れた方向を指す。</p>
+      </div>
+      <div class="block block-mech">
+        <div class="block-label">⚙️ メカニズム</div>
+        <p>超音波プローブには必ず<strong>マーカー（突起または溝）</strong>がついており、これを画面上の「画像マーカー（白点 or ロゴ）」と対応させることで、画面の左右が体の内側・外側のどちらに対応するかを確定します。プローブを「内側・外側にスライド」または「tilting（傾ける）」ことで対象構造の内外の連続性を確認します。</p>
+      </div>
+      <div class="block block-clinical">
+        <div class="block-label">🏥 臨床的意義</div>
+        <ul>
+          <li><strong>頸部穿刺</strong>：総頸動脈（内側）と内頸静脈（外側）の位置関係を短軸で確認</li>
+          <li><strong>鼠径部穿刺</strong>：大腿動脈（外側）と大腿静脈（内側）の位置関係を把握</li>
+          <li><strong>神経ブロック</strong>：腕神経叢は鎖骨下動脈との内側・外側の位置関係で同定される</li>
+          <li><strong>オブリークスキャン</strong>：正中から少し外側（側方）からビームを入射させると血管壁などの描出が改善する</li>
+        </ul>
+      </div>
+      <div class="block block-related">
+        <div class="block-label">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>Ipsilateral（同側）/ Contralateral（対側）</strong>：内側・外側とは異なる左右の概念</li>
+          <li><strong>オリエンテーション確認</strong>：プローブマーカーを一時的に指で押すと画面のどちら側が動くかで内外が確認できる</li>
+          <li>内側・外側の向きが逆になると、穿刺時に誤った方向に針を進める危険がある</li>
+        </ul>
+      </div>
+      <div class="block block-caution">
+        <div class="block-label">⚠️ 注意点</div>
+        <ul>
+          <li>装置ブランドや設定によって画面マーカーの位置（左右）が異なる場合があるため、検査前に必ず確認</li>
+          <li>患者の体位（仰臥位・側臥位など）によって解剖学的な内側・外側の方向が変わることに注意</li>
+          <li>プローブを回転させた際、マーカーの向きと画面の対応を再確認すること</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.38 頭側・尾側 ─── -->
+  <div class="item">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="d4-badge">D4.38</span>
+      <span class="item-title">頭側・尾側（Cranial / Caudal）</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="block block-beginner">
+        <div class="block-label">🔰 初学者向け説明</div>
+        <p>「頭側（Cranial / Cephalad）」は頭の方向、「尾側（Caudal / Podad）」は足の方向です。縦断像（長軸）でエコーを見るとき、ほとんどの領域では<strong>画面の左が頭側、右が足側（尾側）</strong>というルールで統一されています。このルールがあると、誰が見ても「これはお腹の上の方から下の方へ」とすぐわかります。</p>
+      </div>
+      <div class="block block-def">
+        <div class="block-label">📖 定義</div>
+        <p><strong>頭側（Cranial / Cephalad）</strong>：身体の頭部に向かう方向。<br><strong>尾側（Caudal / Podad）</strong>：身体の足部（尾骨）に向かう方向。縦断（長軸）像での空間的基準として使用される。</p>
+      </div>
+      <div class="block block-mech">
+        <div class="block-label">⚙️ メカニズム</div>
+        <p>縦断像では、プローブマーカーを患者の<strong>頭側</strong>に向け、画面の左上のマーカーと一致させることで「画面左＝頭側」が確立されます。プローブを頭側・尾側に<strong>スライド</strong>することで連続した解剖構造を追跡し、また<strong>tilting（傾け）</strong>で深部の構造に角度をつけて視野を広げます。</p>
+      </div>
+      <div class="block block-clinical">
+        <div class="block-label">🏥 臨床的意義</div>
+        <ul>
+          <li><strong>気道評価</strong>：甲状軟骨から尾側へスライド → 環状軟骨 → 気管と順に確認</li>
+          <li><strong>頸部血管</strong>：プローブを尾側へスライドして椎骨動脈の起始部を追跡</li>
+          <li><strong>胆嚢描出</strong>：肋骨弓下からプローブを頭側へ傾ける（tilting）ことで奥まった臓器を捉える</li>
+          <li><strong>FAST</strong>：モリソン窩でプローブを頭側から尾側へスライドして液体貯留を系統的に評価</li>
+          <li><strong>膀胱評価</strong>：頭側から尾側へスキャンして内部・容量を確認</li>
+        </ul>
+      </div>
+      <div class="block block-related">
+        <div class="block-label">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>循環器領域の例外</strong>：心臓エコーでは慣例として画面の右側を頭側（基部）として表示することがある</li>
+          <li><strong>Sliding vs Tilting</strong>：「頭側へスライド（移動）」と「頭側へ傾ける（tilting）」は操作が異なる——スライドはプローブ全体を平行移動、tiltingは片端を支点に角度を変える</li>
+          <li>「Cephalad」「Cranial」「Superior」はほぼ同義で使われることが多い</li>
+        </ul>
+      </div>
+      <div class="block block-caution">
+        <div class="block-label">⚠️ 注意点</div>
+        <ul>
+          <li>心臓エコーは表示規則が異なるため、一般エコーの感覚で見ると左右（頭尾）が逆になる場合がある</li>
+          <li>プローブマーカーの向きを確認せずにスキャンすると「頭側だと思って尾側を見ていた」ミスが発生する</li>
+          <li>側臥位や腹臥位など体位が変わると、プローブの向きと頭尾方向の対応を再確認すること</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.39 矢状断 ─── -->
+  <div class="item">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="d4-badge">D4.39</span>
+      <span class="item-title">矢状断（Sagittal Plane / Longitudinal）</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="block block-beginner">
+        <div class="block-label">🔰 初学者向け説明</div>
+        <p>体を<strong>右と左に分けるように縦に切った断面</strong>が「矢状断（しじょうだん）」です。超音波では「縦断（じゅうだん）」や「長軸（ちょうじく）」とも呼ばれます。この断面では、血管は「長い管」として、気管は「縦長のストロー」として見えます。画面のルールは「左が頭側、右が足側」です。</p>
+      </div>
+      <div class="block block-def">
+        <div class="block-label">📖 定義</div>
+        <p>体を左右に分ける垂直面（矢状面）でのスキャン断面。超音波では<strong>縦断（Longitudinal）</strong>または<strong>長軸（Long axis）</strong>と表現されることが多い。プローブマーカーを患者の頭側に向けて描出し、画面左＝頭側、画面右＝尾側を標準とする。</p>
+      </div>
+      <div class="block block-mech">
+        <div class="block-label">⚙️ メカニズム</div>
+        <p>プローブの走査素子が頭尾方向に並ぶようにプローブを縦置きすることで、超音波ビームが頭尾方向の断面を走査します。対象構造（血管・臓器・腱など）の走行方向に平行な断面が描出されるため、<strong>構造の全長を一度に観察</strong>できます。正中から外れた位置での矢状断は「傍矢状断（PMSS：paramedian sagittal scan）」と呼ばれます。</p>
+      </div>
+      <div class="block block-clinical">
+        <div class="block-label">🏥 臨床的意義</div>
+        <ul>
+          <li><strong>気道</strong>：甲状軟骨から上部気管を矢状断で観察。気管チューブは「直線状の二重線」として描出</li>
+          <li><strong>血管（頸部・大動脈）</strong>：走行方向に沿ったプローブ配置で長軸像を得る</li>
+          <li><strong>大動脈解離評価</strong>：フラップを確認するために矢状断が有用</li>
+          <li><strong>整形外科</strong>：アキレス腱・前脛腓靭帯・Baker嚢腫などの評価に長軸像（矢状断）を使用</li>
+          <li><strong>産婦人科</strong>：子宮の縦断面（矢状断）でMVP（最大羊水プール深度）測定</li>
+          <li><strong>脊椎</strong>：PMSS（正中傍矢状断）は正中から2〜3cm外側の縦スキャン</li>
+        </ul>
+      </div>
+      <div class="block block-related">
+        <div class="block-label">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>長軸 vs 短軸</strong>：構造の走行方向に平行＝長軸（縦断）、垂直＝短軸（横断）</li>
+          <li><strong>面内 vs 面外</strong>：長軸断面内で針を追うのが面内法（in-plane）</li>
+          <li><strong>傍矢状断（Paramedian）</strong>：正中から外れた縦スキャン——脊椎評価で頻用</li>
+        </ul>
+      </div>
+      <div class="block block-caution">
+        <div class="block-label">⚠️ 注意点</div>
+        <ul>
+          <li>プローブを90度回転して横断面から矢状断に切り替える際、中心軸がズレると対象が画面から消える</li>
+          <li>心臓エコーでは「長軸像」の表示規則が一般領域と異なる（胸骨傍長軸像など）</li>
+          <li>「縦断」＝「矢状断」は近似だが、厳密には血管の走行方向に沿った長軸像は真の矢状面とは異なる場合がある</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.40 横断面・冠状断 ─── -->
+  <div class="item">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="d4-badge">D4.40</span>
+      <span class="item-title">横断面・冠状断（Transverse / Coronal Plane）</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="block block-beginner">
+        <div class="block-label">🔰 初学者向け説明</div>
+        <p><strong>横断面</strong>は体を「輪切り」にする断面です（「短軸」「軸位」とも呼ばれます）。エコー画面では患者さんを足の裏から見上げるように表示され、「画面左＝患者の右」がルールです。<strong>冠状断</strong>は体を前後（お腹側と背中側）に分ける断面で、TAREでの側腹部スキャンなどで使われます。</p>
+      </div>
+      <div class="block block-def">
+        <div class="block-label">📖 定義</div>
+        <p><strong>横断面（Transverse Plane）</strong>：体を上下に分ける水平面。超音波では<strong>短軸（Short axis）</strong>または<strong>軸位（Axial）</strong>と表現。プローブマーカーを患者の右側に向け、画面左＝患者の右側、画面右＝患者の左側を標準とする。<br><strong>冠状断（Coronal Plane）</strong>：体を前後（腹側・背側）に分ける垂直面。超音波では体側からのアプローチ時に対応する。</p>
+      </div>
+      <div class="block block-mech">
+        <div class="block-label">⚙️ メカニズム</div>
+        <p>縦置きにしたプローブを<strong>90度回転（rotating）</strong>させることで矢状断から横断面に切り替えられます。横断面では、対象構造（血管・臓器・腱など）の走行方向と垂直な断面が得られ、構造の<strong>断面形状・内径・周囲との位置関係</strong>を評価できます。CTの「軸位像」と同じ表示方向のため、CT画像との対比が容易です。</p>
+        <div class="visual-aid">
+          <svg width="260" height="80" viewBox="0 0 260 80">
+            <rect x="10" y="20" width="100" height="40" rx="8" fill="#e8f4ee" stroke="#2d6a4f" stroke-width="1.5"/>
+            <text x="60" y="44" text-anchor="middle" font-size="11" fill="#1b4332" font-family="sans-serif">矢状断（縦）</text>
+            <text x="60" y="58" text-anchor="middle" font-size="9" fill="#52b788" font-family="sans-serif">→ 長軸・縦断</text>
+            <text x="130" y="44" text-anchor="middle" font-size="18" fill="#264653">⟳</text>
+            <rect x="150" y="20" width="100" height="40" rx="8" fill="#f0f7ff" stroke="#4895ef" stroke-width="1.5"/>
+            <text x="200" y="44" text-anchor="middle" font-size="11" fill="#1a5fb4" font-family="sans-serif">横断面（輪切り）</text>
+            <text x="200" y="58" text-anchor="middle" font-size="9" fill="#4895ef" font-family="sans-serif">→ 短軸・軸位</text>
+          </svg>
+          プローブを90度回転で断面を切り替え
+        </div>
+      </div>
+      <div class="block block-clinical">
+        <div class="block-label">🏥 臨床的意義</div>
+        <ul>
+          <li><strong>横断面の主な用途</strong>：
+            <ul>
+              <li>心窩部：肝臓・膵臓・腹部大動脈・IVCの相対位置確認</li>
+              <li>気道：気管は馬蹄形の軟骨エコーとして描出、チューブは「弧状の二重線」</li>
+              <li>血管穿刺（短軸法・面外法）：内頸静脈穿刺の標準的アプローチ</li>
+              <li>眼球：軸位断面での評価（縦断と組み合わせる）</li>
+              <li>脊椎：棘突起と椎弓が「cat's head sign（猫の顔サイン）」を形成</li>
+            </ul>
+          </li>
+          <li><strong>冠状断の主な用途</strong>：
+            <ul>
+              <li>FASTの側腹部スキャン（モリソン窩・脾腎窩）——体側からの冠状断アプローチ</li>
+              <li>脊椎評価（PMSS関連）</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="block block-related">
+        <div class="block-label">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>直交2断面の原則</strong>：病変（結石・腫瘍・異物）は必ず「横断面と矢状断の2方向」で確認することで見落としや誤診を防ぐ</li>
+          <li><strong>CTとの比較</strong>：横断面（軸位）はCT画像と同じ表示規則のため、CT既読者に説明しやすい</li>
+          <li><strong>冠状断 vs 矢状断</strong>：前後方向に分けるのが冠状断、左右に分けるのが矢状断</li>
+        </ul>
+      </div>
+      <div class="block block-caution">
+        <div class="block-label">⚠️ 注意点</div>
+        <ul>
+          <li>横断面での「画面左＝患者の右」は、縦断面の「画面左＝頭側」と混同しやすい——断面を切り替えたら表示ルールも確認する</li>
+          <li>プローブを90度回転させる際、対象を画面中央に維持しながら回転させないと構造が消える</li>
+          <li>心臓エコーの短軸像（傍胸骨短軸など）は独自の表示規則があり、一般的な横断面表示と異なる場合がある</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SUPPLEMENT ── -->
+  <div class="supplement">
+    <h2>💡 Claude補足</h2>
+    <div class="supplement-item">
+      <strong>【D4.34/35 面内・面外】音速の値について：</strong>
+      本資料では音速を「1,530 m/s」と記載している箇所がありますが、現在の超音波診断装置の標準設定値は<strong>1,540 m/s（軟部組織平均）</strong>です。試験・臨床では1,540 m/sを使用してください。1,530は水中の値に近い数値です。
+    </div>
+    <div class="supplement-item">
+      <strong>【D4.35 面外・針先誤認】「2-step technique（2ステップ法）」：</strong>
+      面外（短軸）法で針先か否かを確認する実践的な方法として、プローブを①少し手前にスライド→針が見えなくなる→②少し奥にスライド→針先が再出現することで「今見えているのが針先である」と確認する2ステップ法が推奨されます。
+    </div>
+    <div class="supplement-item">
+      <strong>【D4.36 深部・表層】Near fieldとSuperficialの使い分け：</strong>
+      「Near field」は物理的・音響的用語（音源から近い音場領域）であるのに対し、「Superficial（表層）」は解剖学的・臨床的用語（体表に近い組織）です。試験では両者が同義的に用いられることが多いですが、厳密には区別があります。プリセット設定の「Superficial」「Bowel」等の名称は装置によって異なります。
+    </div>
+    <div class="supplement-item">
+      <strong>【D4.38/39/40 方向・断面】心臓エコーの例外的表示規則：</strong>
+      一般領域（腹部・血管・気道）では「縦断：画面左＝頭側」「横断：画面左＝患者の右」が標準ですが、心臓エコー（循環器領域）では一部の断面（傍胸骨長軸像など）で右側を基部（頭側相当）として表示する慣例があります。POCUS初学者はまず一般領域のルールを確実に習得した上で、心エコーの例外に対応することを推奨します。
+    </div>
+    <div class="supplement-item">
+      <strong>【D4.40 冠状断】FASTにおける断面の実際：</strong>
+      FASTの側腹部スキャン（右側腹部：モリソン窩、左側腹部：脾腎窩）は解剖学的に冠状断に近い断面ですが、実際には厳密な冠状断ではなく斜位（oblique）断面となることが多いです。教科書上は「冠状断」と表記されることが多く、試験でもそのように覚えて問題ありません。
+    </div>
+  </div>
+
+  <a href="../quiz/ch07_quiz.html" class="quiz-cta">
+    <div>
+      <div class="quiz-cta-text">理解を試す → 問題集へ</div>
+      <div class="quiz-cta-sub">Ch07 全問題（初級〜上級）</div>
+    </div>
+    <div class="quiz-cta-arrow">→</div>
+  </a>
+
+</main>
+
+<footer>
+  <div>参考文献: <strong>Hoppmann et al. (2022)</strong> — Introduction to Point-of-Care Ultrasound</div>
+  <div>POCUS-LOOP Educational Platform — Chapter 07</div>
+  <div class="footer-d4">D4.34 面内 ｜ D4.35 面外 ｜ D4.36 表層・深部 ｜ D4.37 内側・外側 ｜ D4.38 頭側・尾側 ｜ D4.39 矢状断 ｜ D4.40 横断面・冠状断</div>
+</footer>
+
+<script>
+function toggleItem(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+</script>
+
+</body>
+</html>

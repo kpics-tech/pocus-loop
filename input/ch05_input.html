@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch05 プローブの取り扱い | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --bg2: #ece8df;
+    --surface: #ffffff;
+    --accent: #c0392b;
+    --accent2: #e74c3c;
+    --accent-soft: #fdecea;
+    --teal: #1a7f74;
+    --teal-soft: #e6f4f3;
+    --gold: #b8860b;
+    --gold-soft: #fdf8e1;
+    --navy: #1c2b4a;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --border: #d9d4c7;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 400;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--navy);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .logo span {
+    color: var(--accent2);
+  }
+
+  .back-link {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .back-link:hover { color: #fff; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--navy);
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(192,57,43,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(26,127,116,0.2) 0%, transparent 60%);
+  }
+  .hero-inner { position: relative; }
+  .chapter-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 4px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: #fff;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── MAIN ─── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ─── TOC ─── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+  }
+  .toc h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .toc ol {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toc li a {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .toc li a:hover { color: var(--accent); text-decoration: underline; }
+  .toc .d4-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: 6px;
+  }
+
+  /* ─── ACCORDION ITEM ─── */
+  .item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    cursor: pointer;
+    gap: 16px;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .item-header:hover { background: var(--bg2); }
+
+  .item-title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+  }
+  .item-d4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    background: var(--navy);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .item-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .item-chevron {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .item.open .item-chevron { transform: rotate(180deg); }
+
+  .item-body {
+    display: none;
+    padding: 0 24px 28px;
+    border-top: 1px solid var(--border);
+  }
+  .item.open .item-body { display: block; }
+
+  /* ─── SECTION BLOCKS ─── */
+  .section-block {
+    margin-top: 22px;
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .section-label .icon { font-size: 1rem; }
+
+  /* Color-coded left borders per section */
+  .sec-beginner { border-left: 3px solid #f39c12; padding-left: 16px; }
+  .sec-def      { border-left: 3px solid var(--teal); padding-left: 16px; }
+  .sec-mech     { border-left: 3px solid #8e44ad; padding-left: 16px; }
+  .sec-clinical { border-left: 3px solid var(--accent); padding-left: 16px; }
+  .sec-related  { border-left: 3px solid #2980b9; padding-left: 16px; }
+  .sec-caution  { border-left: 3px solid #e67e22; padding-left: 16px; }
+
+  .section-content {
+    font-size: 0.93rem;
+    color: var(--text);
+    line-height: 1.9;
+  }
+
+  /* callout boxes */
+  .callout {
+    background: var(--teal-soft);
+    border: 1px solid rgba(26,127,116,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.88rem;
+    margin-top: 12px;
+  }
+  .callout.warn {
+    background: #fff8e6;
+    border-color: rgba(184,134,11,0.25);
+  }
+  .callout.danger {
+    background: var(--accent-soft);
+    border-color: rgba(192,57,43,0.2);
+  }
+
+  ul.content-list {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  ul.content-list li { font-size: 0.93rem; }
+
+  .op-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .op-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .op-card strong {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--teal);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 4px;
+  }
+  .op-card span { font-size: 0.85rem; color: var(--text-muted); }
+
+  .spaulding-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 12px;
+  }
+  .spaulding-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 500;
+  }
+  .spaulding-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .spaulding-table tr:nth-child(even) td { background: var(--bg2); }
+  .level-low { color: #27ae60; font-weight: 700; }
+  .level-mid { color: #e67e22; font-weight: 700; }
+  .level-high { color: var(--accent); font-weight: 700; }
+
+  /* ─── SUPPLEMENT ─── */
+  .supplement {
+    background: linear-gradient(135deg, #1c2b4a 0%, #2c3e6a 100%);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-top: 48px;
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  }
+  .supplement h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .supplement p, .supplement li {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.9;
+  }
+  .supplement ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+  .quiz-cta {
+    text-align: center;
+    margin-top: 48px;
+    padding: 32px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .quiz-cta h3 { font-family: 'Fraunces', serif; color: var(--navy); margin-bottom: 12px; }
+  .quiz-cta a {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 32px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .quiz-cta a:hover { background: #a93226; transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 0.78rem;
+    line-height: 1.9;
+  }
+  footer a { color: rgba(255,255,255,0.7); }
+
+  @media (max-width: 600px) {
+    .item-header { padding: 16px 18px; }
+    .item-body { padding: 0 18px 22px; }
+    .hero { padding: 36px 20px 44px; }
+    .op-grid { grid-template-columns: 1fr 1fr; }
+    .spaulding-table { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">POCUS<span>—</span>LOOP</div>
+  <a href="../index.html" class="back-link">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="chapter-badge">CHAPTER 05</div>
+    <h1>プローブの取り扱い</h1>
+    <div class="hero-sub">D4.24 — D4.27</div>
+    <div class="hero-tags">
+      <span class="hero-tag">プローブ操作</span>
+      <span class="hero-tag">感染管理</span>
+      <span class="hero-tag">清掃・消毒</span>
+      <span class="hero-tag">保管</span>
+      <span class="hero-tag">安全性</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <div class="toc">
+    <h2>📋 このチャプターの項目</h2>
+    <ol>
+      <li><a href="#d424">プローブの基本操作（5動作）<span class="d4-num">D4.24</span></a></li>
+      <li><a href="#d425">プローブの使用前点検<span class="d4-num">D4.25</span></a></li>
+      <li><a href="#d426">プローブの清掃・消毒（Spaulding分類）<span class="d4-num">D4.26</span></a></li>
+      <li><a href="#d427">プローブの保管<span class="d4-num">D4.27</span></a></li>
+    </ol>
+  </div>
+
+  <!-- ─── D4.24 ─── -->
+  <div class="item" id="d424">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-title-group">
+        <span class="item-d4">D4.24</span>
+        <span class="item-title">プローブの基本操作（5動作）</span>
+      </div>
+      <span class="item-chevron">▾</span>
+    </div>
+    <div class="item-body">
+
+      <div class="section-block sec-beginner">
+        <div class="section-label"><span class="icon">🔰</span> 初学者向け説明</div>
+        <div class="section-content">
+          プローブの操作は、まるで<strong>懐中電灯で暗闇を照らす</strong>ようなものです。懐中電灯を前後に動かしたり、回したり、傾けたりすることで、より広い範囲や見たい角度を照らせますよね。プローブも同じ5つの動きを組み合わせることで、体内の「見たい場所」を最適な角度でとらえることができます。カメラマンが構図を調整するように、検者がこの5動作を自在に使いこなすことが診断精度の鍵です。
+        </div>
+      </div>
+
+      <div class="section-block sec-def">
+        <div class="section-label"><span class="icon">📖</span> 定義</div>
+        <div class="section-content">
+          プローブの基本操作とは、体表に当てたプローブを動かして目的の断面・角度の超音波画像を得るための5種類の標準的な手技動作をいう。
+        </div>
+      </div>
+
+      <div class="section-block sec-mech">
+        <div class="section-label"><span class="icon">⚙️</span> メカニズム</div>
+        <div class="section-content">
+          超音波ビームは、プローブ面から特定の方向に放射される。プローブを動かすことで音波の走査面が変化し、異なる断面の情報が得られる。
+          <div class="op-grid">
+            <div class="op-card">
+              <strong>Sliding（スライド）</strong>
+              <span>プローブを平行・垂直・斜め方向に体表を滑らせる。走査範囲を広げる基本動作。</span>
+            </div>
+            <div class="op-card">
+              <strong>Rotating（回転）</strong>
+              <span>プローブの中心軸を固定して時計回り・反時計回りに回転。長軸・短軸断面の切り替えに使用。</span>
+            </div>
+            <div class="op-card">
+              <strong>Tilting（傾け）</strong>
+              <span>接触面を支点に、超音波ビームの出射方向を扇状に変化させる（扇を仰ぐ動作）。</span>
+            </div>
+            <div class="op-card">
+              <strong>Rocking（ロッキング）</strong>
+              <span>走査面に沿ってプローブを揺らす（揺りかごの動作）。長軸方向の角度微調整に使用。</span>
+            </div>
+            <div class="op-card">
+              <strong>Compression（圧迫）</strong>
+              <span>プローブを垂直に徐々に押し込む。静脈壁の可圧縮性確認（DVT評価）で特に重要。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block sec-clinical">
+        <div class="section-label"><span class="icon">🏥</span> 臨床的意義</div>
+        <div class="section-content">
+          この5動作を組み合わせることで、体内の任意の断面を描出できる。特に<strong>Compression</strong>は深部静脈血栓症（DVT）の評価で不可欠であり、静脈が潰れるかどうかを確認する動作そのものが診断ツールとなる。穿刺手技においては、Sliding+Tiltingで針先を常に画面内にとらえることが安全な実施に直結する。
+        </div>
+      </div>
+
+      <div class="section-block sec-related">
+        <div class="section-label"><span class="icon">🔍</span> 関連概念・鑑別</div>
+        <div class="section-content">
+          <ul class="content-list">
+            <li><strong>Tilting vs Rocking</strong>：Tiltingは走査面の出射角を変える（扇形）、Rockingは走査面内での傾き微調整（揺りかご）。両者は「どの軸で動かすか」が異なる。</li>
+            <li><strong>Sliding vs Rotating</strong>：Slidingは位置を変える、Rotatingは向きを変える。位置固定で断面方向だけ変えたい時はRotating。</li>
+            <li><strong>プローブマーカーとの連携</strong>：Rotatingを行う際は、マーカーの向きを常に意識することが誤診防止の要点。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block sec-caution">
+        <div class="section-label"><span class="icon">⚠️</span> 注意点</div>
+        <div class="section-content">
+          <div class="callout danger">
+            Compressionは適切な力加減が重要。過度な圧迫は動脈を潰してしまい（動脈は潰れない＝DVT陰性、ではなく潰れた＝動脈圧迫過多）、誤判定のリスクがある。また、血栓が存在する場合の過圧迫は遊離・塞栓化のリスクもあるとされる。
+          </div>
+          <div class="callout warn" style="margin-top:10px;">
+            穿刺時にプローブの向きを見誤ると、画面上の動きと実際の針の動きが逆になる。TiltingとRockingを混同した状態での穿刺は特に危険。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── D4.25 ─── -->
+  <div class="item" id="d425">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-title-group">
+        <span class="item-d4">D4.25</span>
+        <span class="item-title">プローブの使用前点検</span>
+      </div>
+      <span class="item-chevron">▾</span>
+    </div>
+    <div class="item-body">
+
+      <div class="section-block sec-beginner">
+        <div class="section-label"><span class="icon">🔰</span> 初学者向け説明</div>
+        <div class="section-content">
+          プローブを使う前の点検は、<strong>飛行機の整備士が離陸前に必ず機体を確認する</strong>のと同じです。パイロットが「たぶん大丈夫」では飛び立てないように、医療者もプローブに少しでも異常があれば使用してはいけません。プローブは患者に直接触れる電気機器なので、外装の傷は感電事故に、ヘッドのひび割れは衛生問題に直結します。
+        </div>
+      </div>
+
+      <div class="section-block sec-def">
+        <div class="section-label"><span class="icon">📖</span> 定義</div>
+        <div class="section-content">
+          使用前点検とは、プローブを患者に使用する前に、外観・ケーブル・温度などを確認し、物理的・電気的安全性を担保するための手順をいう。
+        </div>
+      </div>
+
+      <div class="section-block sec-mech">
+        <div class="section-label"><span class="icon">⚙️</span> メカニズム</div>
+        <div class="section-content">
+          プローブ外装は絶縁体として機能しており、ひび割れ・剥離が生じると内部の電気回路が露出し<strong>漏れ電流</strong>が発生するリスクがある。ケーブル内部には数百本の細線が通っており、外装の損傷は断線・ショートに直結する。また、プローブヘッドが異常発熱している場合、内部圧電素子の不具合を示唆する。
+          <ul class="content-list" style="margin-top:12px;">
+            <li>① プローブヘッド（音響レンズ面）：ひび割れ・剥離・汚れの有無</li>
+            <li>② ケーブル外装：断線・剥き出し箇所の有無</li>
+            <li>③ コネクタ部：ピンの曲がり・接触不良の有無</li>
+            <li>④ 発熱：ヘッド部が異常に熱くなっていないか触診で確認</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block sec-clinical">
+        <div class="section-label"><span class="icon">🏥</span> 臨床的意義</div>
+        <div class="section-content">
+          外装損傷のあるプローブは<strong>患者装着部として不適格</strong>であり、損傷を発見した場合は直ちに使用を中止して医療機器管理部門に報告する必要がある。発熱するプローブを使用した場合、低温熱傷（特に新生児・意識障害患者）のリスクがある。点検の省略は医療安全インシデントの原因となりうる。
+        </div>
+      </div>
+
+      <div class="section-block sec-related">
+        <div class="section-label"><span class="icon">🔍</span> 関連概念・鑑別</div>
+        <div class="section-content">
+          <ul class="content-list">
+            <li><strong>患者装着部（Applied Part）</strong>：IEC 60601規格上の概念。患者に触れる部分は特別な電気的安全基準を満たす必要がある。</li>
+            <li><strong>漏れ電流</strong>：外装損傷部から患者体内に流れる微小電流。心室細動のリスクと関連する。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block sec-caution">
+        <div class="section-label"><span class="icon">⚠️</span> 注意点</div>
+        <div class="section-content">
+          <div class="callout danger">
+            「少しひびがあるけれど使える」は絶対にNG。外装損傷＝電気的安全性の喪失であり、使用禁止の絶対基準。緊急時であっても代替プローブを探すこと。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── D4.26 ─── -->
+  <div class="item" id="d426">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-title-group">
+        <span class="item-d4">D4.26</span>
+        <span class="item-title">プローブの清掃・消毒（Spaulding分類）</span>
+      </div>
+      <span class="item-chevron">▾</span>
+    </div>
+    <div class="item-body">
+
+      <div class="section-block sec-beginner">
+        <div class="section-label"><span class="icon">🔰</span> 初学者向け説明</div>
+        <div class="section-content">
+          プローブの消毒レベルは、「どこに当てたか」によって決まります。これを<strong>料理の衛生管理</strong>に例えると：生魚を切ったまな板はアルコールで拭くだけでは不十分で、熱湯消毒や専用洗剤が必要ですよね。でも野菜を切るだけなら手洗いでも十分かもしれません。同様に、粘膜に触れたプローブには高水準消毒が必要で、傷のない皮膚に当てただけなら低水準消毒で十分です。この基準を「Spaulding（スポルディング）の分類」といいます。
+        </div>
+      </div>
+
+      <div class="section-block sec-def">
+        <div class="section-label"><span class="icon">📖</span> 定義</div>
+        <div class="section-content">
+          Spaulding（スポルディング）分類とは、医療器具が接触する部位の感染リスクに応じて消毒・滅菌レベルを3段階に分類した基準（1968年提唱）。プローブの消毒プロトコル策定の根拠となる。
+        </div>
+      </div>
+
+      <div class="section-block sec-mech">
+        <div class="section-label"><span class="icon">⚙️</span> メカニズム</div>
+        <div class="section-content">
+          <table class="spaulding-table">
+            <thead>
+              <tr><th>分類</th><th>接触部位</th><th>必要な消毒レベル</th><th>プローブの例</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Non-critical<br>（低リスク）</td>
+                <td>正常な皮膚</td>
+                <td><span class="level-low">低水準消毒（LLD）</span></td>
+                <td>腹部・心臓エコー</td>
+              </tr>
+              <tr>
+                <td>Semi-critical<br>（中リスク）</td>
+                <td>損傷皮膚・粘膜</td>
+                <td><span class="level-mid">中〜高水準消毒（MLD/HLD）</span></td>
+                <td>経腟・経食道エコー</td>
+              </tr>
+              <tr>
+                <td>Critical<br>（高リスク）</td>
+                <td>無菌組織・血管内</td>
+                <td><span class="level-high">滅菌</span></td>
+                <td>術中・血管内エコー</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout" style="margin-top:14px;">
+            <strong>洗浄→消毒の順番が重要：</strong>汚れ・有機物（血液・ゲル）が残ったまま消毒しても効果が著しく低下する。必ず「まず物理的洗浄→次に消毒」の順で行うこと。
+          </div>
+          <ul class="content-list" style="margin-top:12px;">
+            <li>プローブカバー使用時も、カバー外側の消毒は必須（カバーはあくまで補助）</li>
+            <li>消毒剤はメーカー指定薬剤を使用（非推奨薬剤は音響レンズの膨潤・剥離を招く）</li>
+            <li>COVID-19対策：プローブ表面でウイルスが最大3日間生存するとの報告あり</li>
+            <li>装置のノブ・キーボードも同様に消毒が必要</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block sec-clinical">
+        <div class="section-label"><span class="icon">🏥</span> 臨床的意義</div>
+        <div class="section-content">
+          適切な消毒プロトコルの遵守は、患者間交叉感染を防ぐ医療安全の基本。特に経腟プローブ（Semi-critical）に対するHLDの徹底はHIV・HPV等の性感染症予防として国際的に推奨されている。ゲルの拭き残しはプローブの劣化だけでなく感染源となるため、使用後の速やかな清拭も必須。
+        </div>
+      </div>
+
+      <div class="section-block sec-related">
+        <div class="section-label"><span class="icon">🔍</span> 関連概念・鑑別</div>
+        <div class="section-content">
+          <ul class="content-list">
+            <li><strong>洗浄（Cleaning）vs 消毒（Disinfection）</strong>：洗浄は物理的汚れ除去、消毒は微生物の無害化。洗浄なくして消毒なし。</li>
+            <li><strong>消毒 vs 滅菌</strong>：消毒は一定水準以上の微生物を除去（芽胞は残る場合あり）。滅菌はすべての微生物を除去（芽胞含む）。</li>
+            <li><strong>プローブカバー</strong>：感染予防の補助手段であり、消毒の代替ではない。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block sec-caution">
+        <div class="section-label"><span class="icon">⚠️</span> 注意点</div>
+        <div class="section-content">
+          <div class="callout danger">
+            市販のアルコール製品がすべてのプローブに適合するわけではない。メーカー非推奨の消毒剤使用によりプローブ表面が白濁・剥離した事例が報告されている。必ずメーカーの消毒剤適合リストを確認すること。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── D4.27 ─── -->
+  <div class="item" id="d427">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-title-group">
+        <span class="item-d4">D4.27</span>
+        <span class="item-title">プローブの保管</span>
+      </div>
+      <span class="item-chevron">▾</span>
+    </div>
+    <div class="item-body">
+
+      <div class="section-block sec-beginner">
+        <div class="section-label"><span class="icon">🔰</span> 初学者向け説明</div>
+        <div class="section-content">
+          プローブの保管は、<strong>高価なカメラレンズを片付けるとき</strong>と同じ丁寧さが必要です。レンズをポケットに無造作に入れたり、コードを踏んだりしませんよね。プローブも「落とさない・踏まない・清潔に」の3原則で保管することで、長く安全に使えます。特にケーブルの「車輪踏み」は最も多い故障原因です。
+        </div>
+      </div>
+
+      <div class="section-block sec-def">
+        <div class="section-label"><span class="icon">📖</span> 定義</div>
+        <div class="section-content">
+          プローブの保管とは、使用後または消毒後のプローブを、物理的破損・再汚染・劣化を防いだ状態で次の使用まで維持するための手順および環境管理をいう。
+        </div>
+      </div>
+
+      <div class="section-block sec-mech">
+        <div class="section-label"><span class="icon">⚙️</span> メカニズム</div>
+        <div class="section-content">
+          <ul class="content-list">
+            <li><strong>落下防止：</strong>装置本体のプローブホルダー（専用ブラケット）に確実に収納。落下衝撃は圧電素子の破損・音響レンズの剥離を引き起こす。</li>
+            <li><strong>ケーブル管理：</strong>床に垂らしたままにせず、ループ状にまとめて車輪が届かない位置に配置。急角度の屈曲は内部断線を招く。</li>
+            <li><strong>再汚染防止：</strong>高水準消毒（HLD）後は、カバーをかけて清潔区域に保管（再汚染ゼロを維持）。</li>
+            <li><strong>ゲル管理：</strong>ゲル容器は出口を露出したまま放置しない。汚染されたゲルは感染源となりうる。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block sec-clinical">
+        <div class="section-label"><span class="icon">🏥</span> 臨床的意義</div>
+        <div class="section-content">
+          プローブは高額医療機器（1本あたり数十万〜数百万円）であり、適切な保管は機器の長寿命化に直結する。また、HLD後の再汚染防止は感染管理上も重要であり、消毒→保管→次の使用という連鎖を清潔に保つことが患者安全の基本となる。
+        </div>
+      </div>
+
+      <div class="section-block sec-related">
+        <div class="section-label"><span class="icon">🔍</span> 関連概念・鑑別</div>
+        <div class="section-content">
+          <ul class="content-list">
+            <li><strong>プローブホルダー vs 台車上放置</strong>：ホルダー収納は必須。台車上に横置きすると他の機材との接触・落下リスクが高まる。</li>
+            <li><strong>ケーブルの屈曲限界</strong>：各メーカーが最小屈曲半径を規定している。それ以下に曲げると内部断線のリスクがある。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block sec-caution">
+        <div class="section-label"><span class="icon">⚠️</span> 注意点</div>
+        <div class="section-content">
+          <div class="callout danger">
+            <strong>ケーブルの車輪踏みは故障原因の最多事例。</strong>移動前には必ずケーブルが床に垂れていないか確認する習慣をつけること。
+          </div>
+          <div class="callout warn" style="margin-top:10px;">
+            消毒後のプローブを「とりあえずそのまま放置」すると再汚染リスクがある。特に多床室や救急室での保管は注意が必要。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── SUPPLEMENT ─── -->
+  <div class="supplement">
+    <h2>💡 Claude補足</h2>
+    <ul>
+      <li><strong>D4.24の番号設定について：</strong>NotebookLM資料ではD4番号の明示的な割り振りが不明確でした。本チャプターはプローブ操作（基本動作）・点検・消毒・保管の4項目をD4.24〜D4.27に対応させています。</li>
+      <li><strong>Spaulding分類の提唱年：</strong>1968年にEarle Spauldingが提唱した医療器具分類体系。現在も国際的な感染管理の標準として使用されている。</li>
+      <li><strong>Compression動作の血栓遊離リスク：</strong>教材では「DVT評価で重要」と記載されているが、急性血栓が確認または強く疑われる場合の強力なCompressionは理論上の遊離・肺塞栓リスクがある点を補足。一般的なDVTスクリーニングでの通常Compressionは許容されている。</li>
+      <li><strong>COVID-19とプローブ表面生存時間：</strong>「3日間」の根拠はSSM公衆衛生誌（2020年）等の報告に基づくが、研究によりばらつきがある。「使用ごとの消毒」という実践原則自体は変わらない。</li>
+      <li><strong>プローブカバー使用時の消毒：</strong>プローブカバー（コンドームタイプ含む）を使用した場合でも、カバー破損のリスクを考慮して適切な消毒を行うことが多くのガイドラインで推奨されている。</li>
+    </ul>
+  </div>
+
+  <div class="quiz-cta">
+    <h3>🎯 理解度を確認しよう</h3>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">このチャプターの問題集に挑戦して、知識を定着させましょう。</p>
+    <a href="../quiz/ch05_quiz.html">問題集へ →</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>POCUS-LOOP | Point-of-Care Ultrasound E-Learning Platform</p>
+  <p style="margin-top:6px;">参考文献：Hoppmann et al. (2022) Point-of-Care Ultrasound Curriculum</p>
+  <p style="margin-top:6px;">D4.24 プローブ基本操作 ／ D4.25 使用前点検 ／ D4.26 清掃・消毒 ／ D4.27 保管</p>
+</footer>
+
+<script>
+function toggle(header) {
+  const item = header.parentElement;
+  item.classList.toggle('open');
+}
+// Open all items by default on desktop
+if (window.innerWidth > 700) {
+  document.querySelectorAll('.item').forEach(el => el.classList.add('open'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch06 問題集 プローブ操作 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1220;
+    --bg2: #111827;
+    --bg3: #1a2537;
+    --surface: #1e2d45;
+    --surface2: #243352;
+    --border: #2e4169;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --accent3: #34d399;
+    --gold: #fbbf24;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --danger: #f87171;
+    --warn: #fb923c;
+    --correct: #34d399;
+    --incorrect: #f87171;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0b1220 0%, #0f1e38 60%, #111827 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+    gap: 1rem;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent2); }
+  .back-link {
+    font-size: 0.8rem;
+    color: var(--text2);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .back-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #0f1e38 0%, #111827 50%, #0d1a30 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(129,140,248,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .ch-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent2);
+    background: rgba(129,140,248,0.12);
+    border: 1px solid rgba(129,140,248,0.3);
+    padding: 0.25rem 0.7rem;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+    background: linear-gradient(135deg, #e2e8f0 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-meta {
+    font-size: 0.82rem;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .hero-meta strong { color: var(--text2); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    max-width: 900px;
+    margin: 1.5rem auto 0.5rem;
+    padding: 0 1.5rem;
+  }
+  .stats-inner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 0.7rem; color: var(--text3); }
+  .reset-btn {
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.3);
+    color: var(--accent);
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { background: rgba(56,189,248,0.2); }
+
+  /* ── FILTER ── */
+  .filter-wrap {
+    max-width: 900px;
+    margin: 0 auto 1rem;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--accent2); color: var(--accent2); background: rgba(129,140,248,0.1); }
+  .filter-btn.f-beginner.active { border-color: var(--accent3); color: var(--accent3); background: rgba(52,211,153,0.1); }
+  .filter-btn.f-mid.active { border-color: var(--gold); color: var(--gold); background: rgba(251,191,36,0.1); }
+  .filter-btn.f-adv.active { border-color: var(--danger); color: var(--danger); background: rgba(248,113,113,0.1); }
+
+  /* ── MAIN ── */
+  main { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1.8rem 0 0.8rem;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .level-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+  }
+  .badge-beginner { background: rgba(52,211,153,0.15); color: var(--accent3); border: 1px solid rgba(52,211,153,0.3); }
+  .badge-mid      { background: rgba(251,191,36,0.15); color: var(--gold); border: 1px solid rgba(251,191,36,0.3); }
+  .badge-adv      { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: rgba(129,140,248,0.4); }
+  .q-card.answered-correct { border-color: var(--accent3); }
+  .q-card.answered-wrong   { border-color: var(--danger); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text3);
+    white-space: nowrap;
+    padding-top: 0.1rem;
+  }
+  .q-text {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.87rem;
+    color: var(--text);
+    transition: all 0.2s;
+    width: 100%;
+    line-height: 1.6;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent2); background: var(--surface2); }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { border-color: var(--correct); background: rgba(52,211,153,0.1); color: var(--correct); }
+  .option-btn.wrong   { border-color: var(--incorrect); background: rgba(248,113,113,0.1); color: var(--incorrect); }
+  .option-btn.reveal  { border-color: var(--correct); background: rgba(52,211,153,0.07); color: var(--correct); }
+
+  .opt-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text3);
+    min-width: 18px;
+    padding-top: 0.05rem;
+    flex-shrink: 0;
+  }
+  .option-btn.correct .opt-label { color: var(--correct); }
+  .option-btn.wrong .opt-label   { color: var(--incorrect); }
+  .option-btn.reveal .opt-label  { color: var(--correct); }
+
+  /* ── EXPLANATION ── */
+  .explanation {
+    margin-top: 0.9rem;
+    background: rgba(129,140,248,0.07);
+    border: 1px solid rgba(129,140,248,0.2);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--text2);
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .explanation strong { color: var(--text); }
+  .explanation .correct-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--correct);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .footer-inner { max-width: 900px; margin: 0 auto; }
+  .footer-credit { font-size: 0.75rem; color: var(--text3); line-height: 1.8; }
+  .footer-credit a { color: var(--text2); text-decoration: none; }
+  .d4-range { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text3); margin-top: 0.4rem; }
+
+  @media (max-width: 600px) {
+    .stats-inner { justify-content: center; }
+    .q-card { padding: 1rem 1.1rem; }
+    .option-btn { font-size: 0.83rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+    <a class="back-link" href="../index.html">← 目次に戻る</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="ch-badge">CHAPTER 06 — QUIZ</div>
+    <h1>プローブ操作 問題集</h1>
+    <div class="hero-meta">
+      <strong>D4.28 – D4.33</strong> &nbsp;|&nbsp; Sliding · Rocking · Sweep · Fanning · Compression · Rotation
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-val" id="stat-total">0</div>
+      <div class="stat-label">回答済み</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="stat-correct" style="color:var(--correct)">0</div>
+      <div class="stat-label">正解</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="stat-wrong" style="color:var(--danger)">0</div>
+      <div class="stat-label">不正解</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="stat-rate">—</div>
+      <div class="stat-label">正答率</div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">🔄 リセット</button>
+  </div>
+</div>
+
+<div class="filter-wrap">
+  <button class="filter-btn active" data-filter="all" onclick="filterCards(this,'all')">すべて</button>
+  <button class="filter-btn f-beginner" data-filter="beginner" onclick="filterCards(this,'beginner')">初級</button>
+  <button class="filter-btn f-mid" data-filter="mid" onclick="filterCards(this,'mid')">中級</button>
+  <button class="filter-btn f-adv" data-filter="adv" onclick="filterCards(this,'adv')">上級</button>
+</div>
+
+<main>
+
+  <!-- ═══════════════ 初級 ═══════════════ -->
+  <div class="section-header">
+    <span class="level-badge badge-beginner">初級</span>
+    <h2>基礎・定義確認</h2>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" data-level="beginner" id="q1">
+    <div class="q-header">
+      <div class="q-num">Q1</div>
+      <div class="q-text">プローブを皮膚に接触させたまま、水平・垂直・斜め方向に移動させる基本操作はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q1','A','D')"><span class="opt-label">A</span>ロック（Rocking）</button>
+      <button class="option-btn" onclick="answer(this,'q1','B','D')"><span class="opt-label">B</span>ファン（Fanning）</button>
+      <button class="option-btn" onclick="answer(this,'q1','C','D')"><span class="opt-label">C</span>回転（Rotation）</button>
+      <button class="option-btn" onclick="answer(this,'q1','D','D')"><span class="opt-label">D</span>スライド（Sliding）</button>
+    </div>
+    <div class="explanation" id="exp-q1">
+      <span class="correct-label">✓ 正解：D — スライド（Sliding）</span>
+      スライドはプローブを皮膚に接触させたまま、面を平行に移動させる最も基本的な位置変更操作です。ロックは接触点固定で走査面に沿って揺らす操作、ファンは走査面に直交する方向に傾ける操作、回転は中心軸を固定して向きを変える操作です。それぞれ目的と方向性が異なります。
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" data-level="beginner" id="q2">
+    <div class="q-header">
+      <div class="q-num">Q2</div>
+      <div class="q-text">深部静脈血栓症（DVT）の診断において最も重要なプローブ操作はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q2','A','C')"><span class="opt-label">A</span>スライド</button>
+      <button class="option-btn" onclick="answer(this,'q2','B','C')"><span class="opt-label">B</span>ロック</button>
+      <button class="option-btn" onclick="answer(this,'q2','C','C')"><span class="opt-label">C</span>圧迫（Compression）</button>
+      <button class="option-btn" onclick="answer(this,'q2','D','C')"><span class="opt-label">D</span>ファン</button>
+    </div>
+    <div class="explanation" id="exp-q2">
+      <span class="correct-label">✓ 正解：C — 圧迫（Compression）</span>
+      DVT診断における圧迫超音波検査（CUS）の核心は「静脈が完全に虚脱するか否か」の確認です。正常静脈は薄壁で圧迫により完全に潰れますが、血栓が存在すると管腔が固定されて虚脱しません。この圧迫操作がDVT診断のゴールドスタンダードとされています。
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" data-level="beginner" id="q3">
+    <div class="q-header">
+      <div class="q-num">Q3</div>
+      <div class="q-text">プローブを時計回りまたは反時計回りに回す操作により、最も効果的に行えることはどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q3','A','B')"><span class="opt-label">A</span>DVTの評価</button>
+      <button class="option-btn" onclick="answer(this,'q3','B','B')"><span class="opt-label">B</span>長軸像から短軸像への切り替え</button>
+      <button class="option-btn" onclick="answer(this,'q3','C','B')"><span class="opt-label">C</span>肺のlung slidingの評価</button>
+      <button class="option-btn" onclick="answer(this,'q3','D','B')"><span class="opt-label">D</span>心窩部から観察範囲を広げる</button>
+    </div>
+    <div class="explanation" id="exp-q3">
+      <span class="correct-label">✓ 正解：B — 長軸像から短軸像への切り替え</span>
+      回転操作はプローブの接触点（中心軸）を固定したまま走査面の向きを変えるため、長軸像（構造物と平行）と短軸像（直交）をシームレスに切り替えられます。90度回転が長軸↔短軸の基本です。DVT評価は圧迫、lung sliding評価はスライド、心窩部での範囲拡張はロックが主な手段です。
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" data-level="beginner" id="q4">
+    <div class="q-header">
+      <div class="q-num">Q4</div>
+      <div class="q-text">「うちわで仰ぐ」ような動作に例えられる操作はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q4','A','B')"><span class="opt-label">A</span>ロック</button>
+      <button class="option-btn" onclick="answer(this,'q4','B','B')"><span class="opt-label">B</span>ファン（チルト）</button>
+      <button class="option-btn" onclick="answer(this,'q4','C','B')"><span class="opt-label">C</span>圧迫</button>
+      <button class="option-btn" onclick="answer(this,'q4','D','B')"><span class="opt-label">D</span>スイープ</button>
+    </div>
+    <div class="explanation" id="exp-q4">
+      <span class="correct-label">✓ 正解：B — ファン（チルト）</span>
+      ファン操作は走査面に直交する方向にプローブを傾ける動作で、「うちわで仰ぐ」ような前後の揺動に例えられます。接触点を固定したまま隣接する断面へ切り替えるために使用します。ロックは「揺り椅子（揺り椅子は走査面方向）」、圧迫は「押し込む」、スイープは「連続的になぞる」操作です。
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" data-level="beginner" id="q5">
+    <div class="q-header">
+      <div class="q-num">Q5</div>
+      <div class="q-text">スイープ（Sweep）操作の正しい説明はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q5','A','C')"><span class="opt-label">A</span>プローブの中心軸を固定したまま傾ける操作</button>
+      <button class="option-btn" onclick="answer(this,'q5','B','C')"><span class="opt-label">B</span>組織の圧縮性を評価するために垂直に押す操作</button>
+      <button class="option-btn" onclick="answer(this,'q5','C','C')"><span class="opt-label">C</span>短軸像を維持しながら構造物の走行に沿って連続的にスライドする操作</button>
+      <button class="option-btn" onclick="answer(this,'q5','D','C')"><span class="opt-label">D</span>走査面に沿って揺り椅子のように揺らす操作</button>
+    </div>
+    <div class="explanation" id="exp-q5">
+      <span class="correct-label">✓ 正解：C</span>
+      スイープは「短軸（または長軸）の断面を維持しながら、構造物の全長を連続的になぞるスキャン手順」です。スライド操作の目的指向型応用であり、血管DVT評価や腱の連続性評価で重要です。A はファン/チルト、B は圧迫、D はロッキングの説明です。
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" data-level="beginner" id="q6">
+    <div class="q-header">
+      <div class="q-num">Q6</div>
+      <div class="q-text">ロック（Rocking）操作の説明として正しいのはどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q6','A','D')"><span class="opt-label">A</span>プローブを水平方向に移動させる</button>
+      <button class="option-btn" onclick="answer(this,'q6','B','D')"><span class="opt-label">B</span>走査面に直交する方向にプローブを傾ける</button>
+      <button class="option-btn" onclick="answer(this,'q6','C','D')"><span class="opt-label">C</span>プローブを垂直に押し込む</button>
+      <button class="option-btn" onclick="answer(this,'q6','D','D')"><span class="opt-label">D</span>接触点を固定したまま走査面（プローブ長軸方向）に沿って揺らす</button>
+    </div>
+    <div class="explanation" id="exp-q6">
+      <span class="correct-label">✓ 正解：D</span>
+      ロックは皮膚との接触点を支点にし、走査面の長軸方向（プローブ長軸方向）に揺りかご様に揺らす操作です。A はスライド、B はファン（チルト）、C は圧迫です。ロックとファンは「どの方向に傾けるか」が異なる重要な鑑別点です。
+    </div>
+  </div>
+
+  <!-- ═══════════════ 中級 ═══════════════ -->
+  <div class="section-header">
+    <span class="level-badge badge-mid">中級</span>
+    <h2>メカニズム・臨床応用</h2>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" data-level="mid" id="q7">
+    <div class="q-header">
+      <div class="q-num">Q7</div>
+      <div class="q-text">ロック（Rocking）操作が特に有効な臨床状況はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q7','A','B')"><span class="opt-label">A</span>DVTの圧迫テストを行うとき</button>
+      <button class="option-btn" onclick="answer(this,'q7','B','B')"><span class="opt-label">B</span>剣状突起下など限られた音響窓から観察範囲を広げたいとき</button>
+      <button class="option-btn" onclick="answer(this,'q7','C','B')"><span class="opt-label">C</span>長軸像から短軸像に断面を切り替えたいとき</button>
+      <button class="option-btn" onclick="answer(this,'q7','D','B')"><span class="opt-label">D</span>異方性アーチファクトを確認したいとき</button>
+    </div>
+    <div class="explanation" id="exp-q7">
+      <span class="correct-label">✓ 正解：B</span>
+      ロックは接触点固定のまま走査面内で揺動するため、骨・肋骨など移動できない狭い音響窓（剣状突起下・肋間）から、スライドせずに観察範囲を広げる際に特に有用です。A は圧迫、C は回転、D は意図的なファン操作で対応します。
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" data-level="mid" id="q8">
+    <div class="q-header">
+      <div class="q-num">Q8</div>
+      <div class="q-text">腱・靭帯の超音波評価において、ファン（チルト）操作を行う主な理由はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q8','A','A')"><span class="opt-label">A</span>異方性（Anisotropy）アーチファクトの確認と病変との鑑別のため</button>
+      <button class="option-btn" onclick="answer(this,'q8','B','A')"><span class="opt-label">B</span>血流信号を評価するため</button>
+      <button class="option-btn" onclick="answer(this,'q8','C','A')"><span class="opt-label">C</span>腱の圧縮性を評価するため</button>
+      <button class="option-btn" onclick="answer(this,'q8','D','A')"><span class="opt-label">D</span>長軸像から短軸像に切り替えるため</button>
+    </div>
+    <div class="explanation" id="exp-q8">
+      <span class="correct-label">✓ 正解：A — 異方性（Anisotropy）の確認</span>
+      腱・靭帯はコラーゲン繊維の方向に対する超音波入射角が変化すると輝度が大きく変わる（異方性）。ファン操作で意図的に角度を変えると、真の病変は角度によらず低エコーのままですが、異方性によるアーチファクトは角度変化で輝度が正常化します。これにより両者を鑑別できます。
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" data-level="mid" id="q9">
+    <div class="q-header">
+      <div class="q-num">Q9</div>
+      <div class="q-text">圧迫超音波検査（CUS）でDVT陰性と判断する所見はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q9','A','C')"><span class="opt-label">A</span>静脈内に輝度の高い（高エコー）構造物が見える</button>
+      <button class="option-btn" onclick="answer(this,'q9','B','C')"><span class="opt-label">B</span>圧迫しても静脈の形状が変わらない</button>
+      <button class="option-btn" onclick="answer(this,'q9','C','C')"><span class="opt-label">C</span>圧迫により静脈が完全に虚脱（対側壁が接触）する</button>
+      <button class="option-btn" onclick="answer(this,'q9','D','C')"><span class="opt-label">D</span>静脈径が動脈より大きい</button>
+    </div>
+    <div class="explanation" id="exp-q9">
+      <span class="correct-label">✓ 正解：C — 完全虚脱</span>
+      CUSでは「完全圧迫（complete compressibility）」—対側壁が完全に接触する—が確認できれば、その部位の血栓陰性と判断します。B（圧迫しても変形しない）は血栓の存在を示唆するDVT陽性所見です。A（高エコー構造）は一参考所見ですが、新鮮血栓は低エコーのこともあり、圧縮性が主な診断基準です。
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" data-level="mid" id="q10">
+    <div class="q-header">
+      <div class="q-num">Q10</div>
+      <div class="q-text">FASTエコーで少量の腹腔内出血を見落とさないために、プローブを大きく動かさずに観察範囲を広げる最適な操作はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q10','A','B')"><span class="opt-label">A</span>回転</button>
+      <button class="option-btn" onclick="answer(this,'q10','B','B')"><span class="opt-label">B</span>ファン（チルト）</button>
+      <button class="option-btn" onclick="answer(this,'q10','C','B')"><span class="opt-label">C</span>圧迫</button>
+      <button class="option-btn" onclick="answer(this,'q10','D','B')"><span class="opt-label">D</span>スイープ</button>
+    </div>
+    <div class="explanation" id="exp-q10">
+      <span class="correct-label">✓ 正解：B — ファン（チルト）</span>
+      FAST評価では各ポイントでプローブを大きく移動せず、ファン操作で隣接する断面を確認することで少量の腹水・出血を見落としにくくします。例えばモリソン窩では、頭側・尾側へのファン操作で出血が貯留しやすい空間を丁寧に確認します。スイープはプローブを移動させるため別の操作です。
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" data-level="mid" id="q11">
+    <div class="q-header">
+      <div class="q-num">Q11</div>
+      <div class="q-text">肥満患者で心エコーの描出が不良な場合、圧迫操作による描出改善のメカニズムとして正しいものはどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q11','A','C')"><span class="opt-label">A</span>圧迫により心拍数が増加し、画像の更新頻度が上がる</button>
+      <button class="option-btn" onclick="answer(this,'q11','B','C')"><span class="opt-label">B</span>圧迫によって患者が呼吸を止めやすくなる</button>
+      <button class="option-btn" onclick="answer(this,'q11','C','C')"><span class="opt-label">C</span>肺ガスを排除・変形させて音響窓を改善し、ビームが心臓に届きやすくなる</button>
+      <button class="option-btn" onclick="answer(this,'q11','D','C')"><span class="opt-label">D</span>プローブの周波数が圧迫により自動的に低下し、深達度が増す</button>
+    </div>
+    <div class="explanation" id="exp-q11">
+      <span class="correct-label">✓ 正解：C</span>
+      肥満や肺気腫では肺ガスが心臓前面に介在し描出を妨げます。強めの圧迫でプローブを肋間に押し込み、肺ガスを横に押しのけることで音響窓が改善します。プローブ周波数は圧迫では変化しません（D は誤り）。A・B に超音波物理的な根拠はありません。
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" data-level="mid" id="q12">
+    <div class="q-header">
+      <div class="q-num">Q12</div>
+      <div class="q-text">血管穿刺の際、針先を超音波画面上で常に捉え続けるために用いられるプローブ操作の組み合わせとして最も適切なものはどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q12','A','B')"><span class="opt-label">A</span>圧迫と回転</button>
+      <button class="option-btn" onclick="answer(this,'q12','B','B')"><span class="opt-label">B</span>スライドとロック</button>
+      <button class="option-btn" onclick="answer(this,'q12','C','B')"><span class="opt-label">C</span>ファンと圧迫</button>
+      <button class="option-btn" onclick="answer(this,'q12','D','B')"><span class="opt-label">D</span>回転とスイープ</button>
+    </div>
+    <div class="explanation" id="exp-q12">
+      <span class="correct-label">✓ 正解：B — スライドとロック</span>
+      短軸アプローチ（out-of-plane）では、針の進行に合わせて血管（スライス）を前進方向へスライドさせて追跡します。また、ロックにより針先が画面端に消えた際に少し揺らして再捉することができます。圧迫はDVT評価向き、ファンは断面切り替え、回転は向き変更であり、針先追跡の主役はスライド＋ロックです。
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" data-level="mid" id="q13">
+    <div class="q-header">
+      <div class="q-num">Q13</div>
+      <div class="q-text">スライド操作とスイープ操作の違いとして最も正確な記述はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q13','A','D')"><span class="opt-label">A</span>スイープは接触点を固定し、スライドは移動させる</button>
+      <button class="option-btn" onclick="answer(this,'q13','B','D')"><span class="opt-label">B</span>スライドは圧力を加えながら移動し、スイープは圧力をかけない</button>
+      <button class="option-btn" onclick="answer(this,'q13','C','D')"><span class="opt-label">C</span>両者はまったく同じ操作であり区別しない</button>
+      <button class="option-btn" onclick="answer(this,'q13','D','D')"><span class="opt-label">D</span>スライドは位置移動の汎用操作、スイープは特定断面を維持して構造全体を連続的になぞる目的指向型の手順</button>
+    </div>
+    <div class="explanation" id="exp-q13">
+      <span class="correct-label">✓ 正解：D</span>
+      スライドは「プローブを動かす」という動作全般を指す汎用語です。スイープはその応用で、短軸（または長軸）断面を一定に保ちながら対象構造物の始点から終点まで系統的に移動するスキャン「手順」です。A は逆（スイープもプローブを移動させる）、B・C は誤りです。
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" data-level="mid" id="q14">
+    <div class="q-header">
+      <div class="q-num">Q14</div>
+      <div class="q-text">ロックとファンを区別する最も重要な概念はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q14','A','C')"><span class="opt-label">A</span>圧力の強さ</button>
+      <button class="option-btn" onclick="answer(this,'q14','B','C')"><span class="opt-label">B</span>プローブを移動させるかどうか</button>
+      <button class="option-btn" onclick="answer(this,'q14','C','C')"><span class="opt-label">C</span>走査面に沿った方向か、走査面に直交する方向かの違い</button>
+      <button class="option-btn" onclick="answer(this,'q14','D','C')"><span class="opt-label">D</span>時計回りか反時計回りかの方向</button>
+    </div>
+    <div class="explanation" id="exp-q14">
+      <span class="correct-label">✓ 正解：C</span>
+      ロックは走査面（プローブ長軸方向）<strong>に沿って</strong>揺らす操作（同一断面の端を見る）、ファンは走査面<strong>に直交する</strong>方向に傾ける操作（隣接断面への移行）です。この方向の違い（90度の差）が最大の鑑別点です。D（時計回り）は回転操作の特徴です。
+    </div>
+  </div>
+
+  <!-- ═══════════════ 上級 ═══════════════ -->
+  <div class="section-header">
+    <span class="level-badge badge-adv">上級</span>
+    <h2>鑑別・臨床シナリオ・応用</h2>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" data-level="adv" id="q15">
+    <div class="q-header">
+      <div class="q-num">Q15</div>
+      <div class="q-text">【臨床シナリオ】救急外来でDVTが疑われる患者の大腿静脈を評価する。プローブを短軸で当てると静脈様の低エコー管腔構造が見えた。次に行うべき最適な操作の組み合わせはどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q15','A','C')"><span class="opt-label">A</span>ファンで隣断面を確認し、次にスライドで遠位へ移動する</button>
+      <button class="option-btn" onclick="answer(this,'q15','B','C')"><span class="opt-label">B</span>回転で長軸像に切り替えて血管径を計測する</button>
+      <button class="option-btn" onclick="answer(this,'q15','C','C')"><span class="opt-label">C</span>圧迫で虚脱性を確認し、次にスイープで遠位へ追跡しながら複数点で圧迫テストを繰り返す</span></button>
+      <button class="option-btn" onclick="answer(this,'q15','D','C')"><span class="opt-label">D</span>ロックで走査範囲を広げ、カラードプラを使用する</button>
+    </div>
+    <div class="explanation" id="exp-q15">
+      <span class="correct-label">✓ 正解：C</span>
+      DVT評価のプロトコルは①短軸での圧迫テスト（虚脱確認）→②スイープで遠位へ移動しながら複数箇所で圧迫テストを繰り返す、が標準です。圧迫で虚脱しない＝血栓の可能性。スイープで大腿〜膝窩を系統的に評価します。B（回転・径計測）は補助的、カラードプラは補助的情報ですが主診断基準ではありません。
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" data-level="adv" id="q16">
+    <div class="q-header">
+      <div class="q-num">Q16</div>
+      <div class="q-text">アキレス腱を超音波で評価中、腱の一部が周囲と比べて著明な低エコーを示した。腱炎か否かを判断するために最初に行うべき操作はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q16','A','B')"><span class="opt-label">A</span>圧迫してその部分が虚脱するか確認する</button>
+      <button class="option-btn" onclick="answer(this,'q16','B','B')"><span class="opt-label">B</span>ファン（チルト）操作で角度を変えて、低エコーが消えるか確認する</button>
+      <button class="option-btn" onclick="answer(this,'q16','C','B')"><span class="opt-label">C</span>プローブを大きくスライドして別の部位を観察する</button>
+      <button class="option-btn" onclick="answer(this,'q16','D','B')"><span class="opt-label">D</span>回転して短軸像に切り替える</button>
+    </div>
+    <div class="explanation" id="exp-q16">
+      <span class="correct-label">✓ 正解：B — ファンで角度変化を確認</span>
+      腱の低エコー所見が「異方性アーチファクト（anisotropy）」か「真の病変（腱炎・断裂）」かを鑑別するために、ファン操作で入射角を変えます。異方性なら角度を垂直に近づけると輝度が正常化（高エコーに戻る）しますが、真の病変は角度を変えても低エコーが持続します。これが腱エコーにおける「ヒールトー操作」の原理です。
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" data-level="adv" id="q17">
+    <div class="q-header">
+      <div class="q-num">Q17</div>
+      <div class="q-text">【臨床シナリオ】中心静脈カテーテル挿入のため、右内頸静脈を超音波ガイド下で穿刺しようとしている。穿刺中に針先が見えなくなった場合の対処として正しいプローブ操作はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q17','A','D')"><span class="opt-label">A</span>プローブを強く圧迫して血管を安定させる</button>
+      <button class="option-btn" onclick="answer(this,'q17','B','D')"><span class="opt-label">B</span>プローブを大きくスライドして針を探す</button>
+      <button class="option-btn" onclick="answer(this,'q17','C','D')"><span class="opt-label">C</span>ファンで隣断面を見る</button>
+      <button class="option-btn" onclick="answer(this,'q17','D','D')"><span class="opt-label">D</span>ロック操作で微調整し、針先を走査面内に捉え直す</button>
+    </div>
+    <div class="explanation" id="exp-q17">
+      <span class="correct-label">✓ 正解：D — ロックで針先を捉え直す</span>
+      out-of-plane（短軸）アプローチで針先が消えた場合、ロック操作（走査面内での微揺動）で針先が走査面内に入るよう調整するのが安全で精緻な手技です。大きなスライドは血管から視野が外れるリスクがあり、圧迫は血管を変形させ穿刺を困難にします。頸部への過度な圧迫は迷走神経反射のリスクもあります。
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" data-level="adv" id="q18">
+    <div class="q-header">
+      <div class="q-num">Q18</div>
+      <div class="q-text">スライス幅アーチファクト（Slice thickness artifact）の疑いがある場合に、プローブ操作でアーチファクトを確認する方法はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q18','A','B')"><span class="opt-label">A</span>プローブを強く圧迫して再確認する</button>
+      <button class="option-btn" onclick="answer(this,'q18','B','B')"><span class="opt-label">B</span>プローブを90度回転させて別断面で確認する</button>
+      <button class="option-btn" onclick="answer(this,'q18','C','B')"><span class="opt-label">C</span>スイープで隣接部を連続的に観察する</button>
+      <button class="option-btn" onclick="answer(this,'q18','D','B')"><span class="opt-label">D</span>ロックで走査面内を広く観察する</button>
+    </div>
+    <div class="explanation" id="exp-q18">
+      <span class="correct-label">✓ 正解：B — 90度回転</span>
+      スライス幅アーチファクト（elevation方向のビーム幅限界による偽像）は、回転操作で断面を90度変えて観察すると、アーチファクトが位置や形を変えることで確認できます。真の病変は回転後も存在しますが、スライス幅アーチファクトは断面変更で消えるか移動します。圧迫ではアーチファクトの種類を鑑別できません。
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" data-level="adv" id="q19">
+    <div class="q-header">
+      <div class="q-num">Q19</div>
+      <div class="q-text">多重反射（リバーブレーション）アーチファクトを軽減するための圧迫操作の原則として正しいものはどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q19','A','C')"><span class="opt-label">A</span>プローブを強く圧迫するほど多重反射は減少する</button>
+      <button class="option-btn" onclick="answer(this,'q19','B','C')"><span class="opt-label">B</span>圧迫は多重反射に影響を与えない</button>
+      <button class="option-btn" onclick="answer(this,'q19','C','C')"><span class="opt-label">C</span>プローブの圧迫を軽くする（または角度調整する）ことで多重反射が軽減することがある</button>
+      <button class="option-btn" onclick="answer(this,'q19','D','C')"><span class="opt-label">D</span>圧迫は必ず多重反射を増加させる</button>
+    </div>
+    <div class="explanation" id="exp-q19">
+      <span class="correct-label">✓ 正解：C</span>
+      直感に反しますが、リバーブレーションアーチファクトは「強く圧迫」ではなく「圧迫を軽くする」「プローブを少し傾ける」ことで軽減することがあります。強圧迫はプローブ表面と組織の間で反射が繰り返されるため、むしろ増悪する場合があります。これはよくある誤解であり、出題されやすい重要な概念です。
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" data-level="adv" id="q20">
+    <div class="q-header">
+      <div class="q-num">Q20</div>
+      <div class="q-text">【臨床シナリオ】心エコー検査を施行中、胸骨傍短軸断面で大動脈弁レベルの断面を得た後、乳頭筋レベルの断面を確認したい。最も適切な操作の組み合わせはどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q20','A','B')"><span class="opt-label">A</span>プローブをスライドして尾側に移動し、圧迫を強める</button>
+      <button class="option-btn" onclick="answer(this,'q20','B','B')"><span class="opt-label">B</span>ファン（チルト）で心尖方向に傾け、必要に応じて微小な回転調整を加える</button>
+      <button class="option-btn" onclick="answer(this,'q20','C','B')"><span class="opt-label">C</span>ロックで走査面を広げ、乳頭筋を探す</button>
+      <button class="option-btn" onclick="answer(this,'q20','D','B')"><span class="opt-label">D</span>90度回転して長軸像に切り替える</button>
+    </div>
+    <div class="explanation" id="exp-q20">
+      <span class="correct-label">✓ 正解：B — ファン（心尖方向傾け）＋微小回転調整</span>
+      胸骨傍短軸断面では、プローブを大動脈弁レベルから乳頭筋レベルへ「切り替える」際、主にファン操作（心尖方向に傾ける）で行います。同一肋間でプローブを傾けることで連続した短軸断面を得られます。必要に応じて微細な回転で断面の傾きを調整します。90度回転（D）は短軸→長軸への切り替えです。
+    </div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-card" data-level="adv" id="q21">
+    <div class="q-header">
+      <div class="q-num">Q21</div>
+      <div class="q-text">DVT疑いの患者の腸骨部静脈を評価しようとしたが、腸管ガスで描出不良であった。最も適切な対処法はどれか。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q21','A','B')"><span class="opt-label">A</span>プローブを側方にスライドして腸管ガスを避け、別の音響窓から再試行する</button>
+      <button class="option-btn" onclick="answer(this,'q21','B','B')"><span class="opt-label">B</span>ゆっくりとした圧迫で腸管ガスを排除しながら描出を改善し、複数ポジションから試みる</button>
+      <button class="option-btn" onclick="answer(this,'q21','C','B')"><span class="opt-label">C</span>プローブを素早く強く圧迫して血栓を確認する</button>
+      <button class="option-btn" onclick="answer(this,'q21','D','B')"><span class="opt-label">D</span>ロック操作のみで描出を改善する</button>
+    </div>
+    <div class="explanation" id="exp-q21">
+      <span class="correct-label">✓ 正解：B</span>
+      腸管ガスによる描出障害には「ゆっくりとした圧迫でガスを横に排除しながら描出改善」が有効です。またプローブ位置をわずかにスライドして別のウィンドウから試みることも重要です（A も部分的に正しいが、B の方が直接的な対処）。C（素早く強い圧迫）はDVT疑いでは血栓遊離のリスクがあり不適切。ロックのみ（D）ではガスは排除できません。
+    </div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card" data-level="adv" id="q22">
+    <div class="q-header">
+      <div class="q-num">Q22</div>
+      <div class="q-text">超音波ガイド下穿刺で in-plane 法（長軸像）から out-of-plane 法（短軸像）に切り替えたい場合に用いる操作はどれか。また、その際の主な注意点はどれか。正しい組み合わせを選べ。</div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'q22','A','C')"><span class="opt-label">A</span>ファン操作で切り替え、深さが変わることに注意する</button>
+      <button class="option-btn" onclick="answer(this,'q22','B','C')"><span class="opt-label">B</span>圧迫で切り替え、血管が虚脱しないよう注意する</button>
+      <button class="option-btn" onclick="answer(this,'q22','C','C')"><span class="opt-label">C</span>回転操作（90度）で切り替え、中心軸がズレると観察対象を見失うことに注意する</button>
+      <button class="option-btn" onclick="answer(this,'q22','D','C')"><span class="opt-label">D</span>スイープで切り替え、断面速度に注意する</button>
+    </div>
+    <div class="explanation" id="exp-q22">
+      <span class="correct-label">✓ 正解：C</span>
+      in-plane（長軸）からout-of-plane（短軸）への切り替えは回転操作（約90度）で行います。回転時の最大の注意点は「中心軸のズレ」です。初心者はプローブを回す際に軸がブレやすく、血管などの観察対象が画面から消えてしまいます。指先でプローブの中心点を固定することを意識しながら回転させることが重要です。
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-credit">
+      参考文献：Hoppmann et al. (2022) "Point-of-care ultrasound education"<br>
+      <a href="../index.html">POCUS-LOOP</a> — Structured POCUS e-learning &nbsp;|&nbsp; <a href="../input/ch06_input.html">← 解説ページに戻る</a>
+    </div>
+    <div class="d4-range">D4.28 Sliding &nbsp;|&nbsp; D4.29 Rocking &nbsp;|&nbsp; D4.30 Sweep &nbsp;|&nbsp; D4.31 Fanning/Tilting &nbsp;|&nbsp; D4.32 Compression &nbsp;|&nbsp; D4.33 Rotation</div>
+  </div>
+</footer>
+
+<script>
+  let stats = { total: 0, correct: 0, wrong: 0 };
+  const answered = {};
+
+  function answer(btn, qId, chosen, correct) {
+    if (answered[qId]) return;
+    answered[qId] = true;
+
+    const card = document.getElementById(qId);
+    const exp = document.getElementById('exp-' + qId);
+    const buttons = btn.closest('.options').querySelectorAll('.option-btn');
+
+    buttons.forEach(b => {
+      b.disabled = true;
+      const label = b.querySelector('.opt-label').textContent.trim();
+      if (label === correct) {
+        b.classList.add(chosen === correct ? 'correct' : 'reveal');
+      }
+    });
+
+    if (chosen === correct) {
+      btn.classList.add('correct');
+      card.classList.add('answered-correct');
+      stats.correct++;
+    } else {
+      btn.classList.add('wrong');
+      card.classList.add('answered-wrong');
+      stats.wrong++;
+    }
+
+    stats.total++;
+    exp.classList.add('show');
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('stat-total').textContent = stats.total;
+    document.getElementById('stat-correct').textContent = stats.correct;
+    document.getElementById('stat-wrong').textContent = stats.wrong;
+    const rate = stats.total > 0 ? Math.round(stats.correct / stats.total * 100) + '%' : '—';
+    document.getElementById('stat-rate').textContent = rate;
+  }
+
+  function resetAll() {
+    stats = { total: 0, correct: 0, wrong: 0 };
+    Object.keys(answered).forEach(k => delete answered[k]);
+    updateStats();
+
+    document.querySelectorAll('.q-card').forEach(card => {
+      card.classList.remove('answered-correct', 'answered-wrong');
+    });
+    document.querySelectorAll('.option-btn').forEach(btn => {
+      btn.disabled = false;
+      btn.classList.remove('correct', 'wrong', 'reveal');
+    });
+    document.querySelectorAll('.explanation').forEach(e => {
+      e.classList.remove('show');
+    });
+  }
+
+  function filterCards(btn, level) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.q-card').forEach(card => {
+      if (level === 'all' || card.dataset.level === level) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    document.querySelectorAll('.section-header').forEach(h => {
+      if (level === 'all') {
+        h.style.display = '';
+        return;
+      }
+      const lvlMap = { beginner: '初級', mid: '中級', adv: '上級' };
+      h.style.display = h.textContent.includes(lvlMap[level]) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

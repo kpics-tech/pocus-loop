@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch05 問題集：プローブの取り扱い | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --bg2: #ece8df;
+    --surface: #ffffff;
+    --accent: #c0392b;
+    --accent2: #e74c3c;
+    --accent-soft: #fdecea;
+    --teal: #1a7f74;
+    --teal-soft: #e6f4f3;
+    --gold: #b8860b;
+    --gold-soft: #fdf8e1;
+    --navy: #1c2b4a;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --border: #d9d4c7;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.08);
+    --green: #27ae60;
+    --green-soft: #eafaf0;
+    --orange: #e67e22;
+    --orange-soft: #fff4e6;
+    --purple: #8e44ad;
+    --purple-soft: #f5eafa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 400;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--navy);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.3rem; color: #fff; }
+  .logo span { color: var(--accent2); }
+  .back-link {
+    color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.82rem;
+    display: flex; align-items: center; gap: 6px; transition: color 0.2s;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .back-link:hover { color: #fff; }
+
+  .hero {
+    background: var(--navy);
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(192,57,43,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(26,127,116,0.2) 0%, transparent 60%);
+  }
+  .hero-inner { position: relative; }
+  .chapter-badge {
+    display: inline-block; background: var(--accent); color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    padding: 4px 14px; border-radius: 100px; letter-spacing: 0.1em; margin-bottom: 16px;
+  }
+  .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 5vw, 2.5rem); color: #fff; font-weight: 300; margin-bottom: 12px; }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: 0.9rem; font-family: 'JetBrains Mono', monospace; }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 60px;
+    z-index: 90;
+    box-shadow: var(--shadow);
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 700; color: var(--navy); }
+  .stat-label { font-size: 0.72rem; color: var(--text-muted); display: block; }
+  .stat-num.correct { color: var(--green); }
+  .stat-num.wrong { color: var(--accent); }
+  .progress-wrap { width: 200px; }
+  .progress-bar {
+    height: 6px; background: var(--border); border-radius: 100px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--teal); border-radius: 100px; width: 0%; transition: width 0.4s; }
+  .progress-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* ─── MAIN ─── */
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* ─── FILTER ─── */
+  .filter-row {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+  }
+  .filter-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-muted); font-size: 0.8rem; padding: 6px 16px;
+    border-radius: 100px; cursor: pointer; transition: all 0.2s;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* ─── QUESTION CARD ─── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: opacity 0.3s;
+  }
+  .q-card.hidden { display: none; }
+  .q-card.answered-correct { border-left: 4px solid var(--green); }
+  .q-card.answered-wrong   { border-left: 4px solid var(--accent); }
+
+  .q-header {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    background: var(--bg2); color: var(--text-muted);
+    padding: 3px 10px; border-radius: 100px; white-space: nowrap; margin-top: 2px;
+  }
+  .q-difficulty {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    padding: 3px 10px; border-radius: 100px; white-space: nowrap; margin-top: 2px;
+  }
+  .diff-basic   { background: var(--green-soft);  color: var(--green); }
+  .diff-mid     { background: var(--orange-soft); color: var(--orange); }
+  .diff-adv     { background: var(--purple-soft); color: var(--purple); }
+  .q-text { font-size: 0.95rem; line-height: 1.8; flex: 1; font-weight: 500; }
+
+  .q-options { padding: 16px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); cursor: pointer; text-align: left;
+    font-family: 'Noto Sans JP', sans-serif; font-size: 0.9rem; line-height: 1.7;
+    transition: all 0.15s; color: var(--text); width: 100%;
+  }
+  .option-btn:hover:not(:disabled) { background: var(--bg2); border-color: var(--navy); }
+  .option-btn:disabled { cursor: default; }
+  .option-key {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700;
+    min-width: 24px; height: 24px; border-radius: 50%; background: var(--border);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .option-btn.correct-ans { background: var(--green-soft); border-color: var(--green); }
+  .option-btn.correct-ans .option-key { background: var(--green); color: #fff; }
+  .option-btn.wrong-ans   { background: var(--accent-soft); border-color: var(--accent); }
+  .option-btn.wrong-ans .option-key   { background: var(--accent); color: #fff; }
+
+  /* ─── ANSWER REVEAL ─── */
+  .reveal-btn {
+    margin: 0 24px 16px;
+    display: flex; align-items: center; gap: 8px;
+    background: var(--navy); color: #fff; border: none;
+    padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+    font-family: 'Noto Sans JP', sans-serif; transition: background 0.2s;
+  }
+  .reveal-btn:hover { background: #2c3e6a; }
+  .reveal-btn.revealed { background: var(--bg2); color: var(--text-muted); cursor: default; }
+
+  .answer-block {
+    display: none;
+    margin: 0 24px 24px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+  .answer-block.visible { display: block; }
+  .answer-block .correct-label {
+    font-family: 'JetBrains Mono', monospace; font-weight: 700;
+    color: var(--green); font-size: 0.85rem; margin-bottom: 10px; display: block;
+  }
+  .answer-block h4 { color: var(--navy); font-size: 0.88rem; margin-bottom: 6px; }
+  .answer-block p { color: var(--text-muted); }
+
+  /* ─── RESET ─── */
+  .reset-bar {
+    text-align: center; margin-top: 40px;
+  }
+  .reset-btn {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text-muted); padding: 10px 28px; border-radius: 100px;
+    cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .reset-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .input-cta {
+    text-align: center; margin-top: 32px; padding: 28px;
+    background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+  }
+  .input-cta h3 { font-family: 'Fraunces', serif; color: var(--navy); margin-bottom: 12px; }
+  .input-cta a {
+    display: inline-block; background: var(--teal); color: #fff; text-decoration: none;
+    padding: 12px 32px; border-radius: 100px; font-weight: 700; font-size: 0.95rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .input-cta a:hover { background: #14635a; transform: translateY(-2px); }
+
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 28px 24px; font-size: 0.78rem; line-height: 1.9;
+  }
+  footer a { color: rgba(255,255,255,0.7); }
+
+  @media (max-width: 600px) {
+    .q-header { padding: 16px 18px; }
+    .q-options { padding: 12px 18px; }
+    .reveal-btn { margin: 0 18px 14px; }
+    .answer-block { margin: 0 18px 18px; }
+    .stats-bar { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">POCUS<span>—</span>LOOP</div>
+  <a href="../index.html" class="back-link">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="chapter-badge">CHAPTER 05 QUIZ</div>
+    <h1>プローブの取り扱い</h1>
+    <div class="hero-sub">D4.24 — D4.27 ｜ 全18問</div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num" id="total-num">18</span><span class="stat-label">総問題数</span></div>
+  <div class="stat"><span class="stat-num correct" id="correct-num">0</span><span class="stat-label">正解</span></div>
+  <div class="stat"><span class="stat-num wrong" id="wrong-num">0</span><span class="stat-label">不正解</span></div>
+  <div class="stat progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">0 / 18 回答済み</div>
+  </div>
+</div>
+
+<main>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterQ('all', this)">すべて</button>
+    <button class="filter-btn" onclick="filterQ('basic', this)">🟢 初級</button>
+    <button class="filter-btn" onclick="filterQ('mid', this)">🟠 中級</button>
+    <button class="filter-btn" onclick="filterQ('adv', this)">🟣 上級</button>
+    <button class="filter-btn" onclick="filterQ('unanswered', this)">未回答のみ</button>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q1 初級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="basic" data-answered="false" id="qc1">
+    <div class="q-header">
+      <span class="q-num">Q1</span>
+      <span class="q-difficulty diff-basic">初級</span>
+      <div class="q-text">プローブを体表に当てたまま、超音波ビームの出射方向を扇状に変化させる動作はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',1,'C')"><span class="option-key">A</span><span>Sliding（スライド）</span></button>
+      <button class="option-btn" onclick="answer(this,'B',1,'C')"><span class="option-key">B</span><span>Rotating（回転）</span></button>
+      <button class="option-btn" onclick="answer(this,'C',1,'C')"><span class="option-key">C</span><span>Tilting（傾け）</span></button>
+      <button class="option-btn" onclick="answer(this,'D',1,'C')"><span class="option-key">D</span><span>Compression（圧迫）</span></button>
+    </div>
+    <button class="reveal-btn" id="rb1" onclick="reveal(1)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab1">
+      <span class="correct-label">✓ 正解：C（Tilting）</span>
+      <h4>解説</h4>
+      <p>Tiltingは、プローブの接触面を体表に固定したまま、底面に対して垂直方向にプローブを傾ける動作です。これにより超音波ビームの出射角が変化し、走査面が扇を仰ぐように移動します。深部構造の描出角度を微調整するのに使います。</p>
+      <p style="margin-top:8px;"><strong>各選択肢：</strong><br>
+      A. Slidingはプローブ全体を体表面に沿って平行移動させる動作。<br>
+      B. Rotatingはプローブの中心軸を固定して回転させる動作（長軸↔短軸の切り替え）。<br>
+      D. Compressionは垂直方向に圧力をかける動作（DVT評価で重要）。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q2 初級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="basic" data-answered="false" id="qc2">
+    <div class="q-header">
+      <span class="q-num">Q2</span>
+      <span class="q-difficulty diff-basic">初級</span>
+      <div class="q-text">深部静脈血栓症（DVT）のスクリーニングで特に重要なプローブ操作はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',2,'D')"><span class="option-key">A</span><span>Sliding</span></button>
+      <button class="option-btn" onclick="answer(this,'B',2,'D')"><span class="option-key">B</span><span>Rotating</span></button>
+      <button class="option-btn" onclick="answer(this,'C',2,'D')"><span class="option-key">C</span><span>Rocking</span></button>
+      <button class="option-btn" onclick="answer(this,'D',2,'D')"><span class="option-key">D</span><span>Compression</span></button>
+    </div>
+    <button class="reveal-btn" id="rb2" onclick="reveal(2)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab2">
+      <span class="correct-label">✓ 正解：D（Compression）</span>
+      <h4>解説</h4>
+      <p>DVTスクリーニングでは、静脈をプローブで垂直に圧迫し、静脈壁が完全に潰れるか（blood vessel compressibility）を確認します。血栓があると静脈は潰れません。Compressionという操作そのものが診断ツールとなる点がユニークです。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q3 初級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="basic" data-answered="false" id="qc3">
+    <div class="q-header">
+      <span class="q-num">Q3</span>
+      <span class="q-difficulty diff-basic">初級</span>
+      <div class="q-text">使用前点検でプローブヘッドを確認する主な目的はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',3,'A')"><span class="option-key">A</span><span>ひび割れ・剥離による漏れ電流（感電リスク）の防止</span></button>
+      <button class="option-btn" onclick="answer(this,'B',3,'A')"><span class="option-key">B</span><span>画像の解像度が低下していないか確認するため</span></button>
+      <button class="option-btn" onclick="answer(this,'C',3,'A')"><span class="option-key">C</span><span>ゲルが固まっていないか確認するため</span></button>
+      <button class="option-btn" onclick="answer(this,'D',3,'A')"><span class="option-key">D</span><span>プローブの重量バランスを確認するため</span></button>
+    </div>
+    <button class="reveal-btn" id="rb3" onclick="reveal(3)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab3">
+      <span class="correct-label">✓ 正解：A</span>
+      <h4>解説</h4>
+      <p>プローブ外装（音響レンズ含む）はIEC 60601規格上の「患者装着部」として機能し、絶縁体の役割を担います。ひび割れや剥離があると内部電気回路が露出し、患者に漏れ電流が流れるリスク（最悪の場合、心室細動）が生じます。外観点検は感電事故防止のための必須手順です。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q4 初級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="basic" data-answered="false" id="qc4">
+    <div class="q-header">
+      <span class="q-num">Q4</span>
+      <span class="q-difficulty diff-basic">初級</span>
+      <div class="q-text">Spaulding分類において、損傷のない皮膚に接触するプローブ（Non-critical）に必要な消毒レベルはどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',4,'A')"><span class="option-key">A</span><span>低水準消毒（LLD）</span></button>
+      <button class="option-btn" onclick="answer(this,'B',4,'A')"><span class="option-key">B</span><span>中水準消毒（MLD）</span></button>
+      <button class="option-btn" onclick="answer(this,'C',4,'A')"><span class="option-key">C</span><span>高水準消毒（HLD）</span></button>
+      <button class="option-btn" onclick="answer(this,'D',4,'A')"><span class="option-key">D</span><span>滅菌</span></button>
+    </div>
+    <button class="reveal-btn" id="rb4" onclick="reveal(4)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab4">
+      <span class="correct-label">✓ 正解：A（LLD）</span>
+      <h4>解説</h4>
+      <p>Spaulding分類のNon-critical（低リスク）は、損傷のない皮膚との接触です。この場合、低水準消毒（LLD）が適切とされます。一方、粘膜・損傷皮膚（Semi-critical）はHLD、無菌組織（Critical）は滅菌が必要です。腹部・心臓エコーがNon-criticalの代表例です。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q5 初級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="basic" data-answered="false" id="qc5">
+    <div class="q-header">
+      <span class="q-num">Q5</span>
+      <span class="q-difficulty diff-basic">初級</span>
+      <div class="q-text">プローブ保管時に最も注意すべき事項として正しいのはどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',5,'B')"><span class="option-key">A</span><span>プローブを縦置きにすると圧電素子が変形するため、必ず横置きにする</span></button>
+      <button class="option-btn" onclick="answer(this,'B',5,'B')"><span class="option-key">B</span><span>ケーブルを装置の車輪で踏まないよう、床に垂らしたままにしない</span></button>
+      <button class="option-btn" onclick="answer(this,'C',5,'B')"><span class="option-key">C</span><span>プローブヘッドを常に上向きに保管する</span></button>
+      <button class="option-btn" onclick="answer(this,'D',5,'B')"><span class="option-key">D</span><span>冷暗所での保管が義務づけられている</span></button>
+    </div>
+    <button class="reveal-btn" id="rb5" onclick="reveal(5)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab5">
+      <span class="correct-label">✓ 正解：B</span>
+      <h4>解説</h4>
+      <p>プローブ故障の最多原因は「ケーブルへの車輪踏み」です。移動時にケーブルが床に垂れていると、装置のキャスターに巻き込まれ、内部の数百本の細線が断線します。保管・移動前に必ずケーブルをホルダーにまとめる習慣が重要です。他の選択肢はいずれも根拠のない誤った記述です。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q6 初級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="basic" data-answered="false" id="qc6">
+    <div class="q-header">
+      <span class="q-num">Q6</span>
+      <span class="q-difficulty diff-basic">初級</span>
+      <div class="q-text">使用後のプローブに付着したゲル（超音波ゼリー）を放置した場合のリスクとして誤っているのはどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',6,'C')"><span class="option-key">A</span><span>プローブの音響レンズの劣化</span></button>
+      <button class="option-btn" onclick="answer(this,'B',6,'C')"><span class="option-key">B</span><span>細菌の温床となり感染源になりうる</span></button>
+      <button class="option-btn" onclick="answer(this,'C',6,'C')"><span class="option-key">C</span><span>ゲルが固化すると圧電素子の発振周波数が変化する</span></button>
+      <button class="option-btn" onclick="answer(this,'D',6,'C')"><span class="option-key">D</span><span>衛生管理上の問題となる</span></button>
+    </div>
+    <button class="reveal-btn" id="rb6" onclick="reveal(6)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab6">
+      <span class="correct-label">✓ 正解：C（誤りの選択肢）</span>
+      <h4>解説</h4>
+      <p>C「圧電素子の発振周波数が変化する」は誤りです。ゲルの固化は外部レンズ面や外装に影響しますが、密封された内部の圧電素子に直接影響を与えることはありません。正しいリスクは、A（音響レンズの劣化）・B（感染源）・D（衛生問題）です。ゲルを速やかに清拭することはプローブの寿命延長と感染管理の両面で重要です。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q7 中級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="mid" data-answered="false" id="qc7">
+    <div class="q-header">
+      <span class="q-num">Q7</span>
+      <span class="q-difficulty diff-mid">中級</span>
+      <div class="q-text">TiltingとRockingの違いについて正しい記述はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',7,'B')"><span class="option-key">A</span><span>Tiltingは走査面に沿った揺れで、Rockingは走査面に直交する揺れである</span></button>
+      <button class="option-btn" onclick="answer(this,'B',7,'B')"><span class="option-key">B</span><span>Tiltingは走査面を扇状に変化させ（ビーム出射角変化）、Rockingは長軸方向に走査面を揺らす微調整である</span></button>
+      <button class="option-btn" onclick="answer(this,'C',7,'B')"><span class="option-key">C</span><span>Tiltingはプローブを持ち上げる操作で、Rockingは圧力をかける操作である</span></button>
+      <button class="option-btn" onclick="answer(this,'D',7,'B')"><span class="option-key">D</span><span>両者の違いは速度のみで、ゆっくりがTilting、素早くがRockingである</span></button>
+    </div>
+    <button class="reveal-btn" id="rb7" onclick="reveal(7)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab7">
+      <span class="correct-label">✓ 正解：B</span>
+      <h4>解説</h4>
+      <p><strong>Tilting：</strong>プローブの接触面を固定し、底面に対して垂直方向に傾ける。超音波ビームの出射角が変化し、走査面が扇を仰ぐように移動する（断面の「深さ方向」の角度を変える）。</p>
+      <p style="margin-top:8px;"><strong>Rocking：</strong>接触面を固定し、走査面に沿ってプローブを揺らす（揺りかごのような動作）。長軸方向の角度微調整に使用され、同じ断面を保ちながらビームの角度をわずかに変化させる。</p>
+      <p style="margin-top:8px;">簡単に言うと：Tiltingは「走査面を変える」、Rockingは「走査面を保ちながら微調整する」というイメージです。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q8 中級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="mid" data-answered="false" id="qc8">
+    <div class="q-header">
+      <span class="q-num">Q8</span>
+      <span class="q-difficulty diff-mid">中級</span>
+      <div class="q-text">経腟プローブ（transvaginal probe）はSpaulding分類のどのカテゴリに属し、どの消毒レベルが必要か。正しい組み合わせを選べ。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',8,'C')"><span class="option-key">A</span><span>Non-critical → 低水準消毒（LLD）</span></button>
+      <button class="option-btn" onclick="answer(this,'B',8,'C')"><span class="option-key">B</span><span>Non-critical → 高水準消毒（HLD）</span></button>
+      <button class="option-btn" onclick="answer(this,'C',8,'C')"><span class="option-key">C</span><span>Semi-critical → 高水準消毒（HLD）</span></button>
+      <button class="option-btn" onclick="answer(this,'D',8,'C')"><span class="option-key">D</span><span>Critical → 滅菌</span></button>
+    </div>
+    <button class="reveal-btn" id="rb8" onclick="reveal(8)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab8">
+      <span class="correct-label">✓ 正解：C</span>
+      <h4>解説</h4>
+      <p>経腟プローブは粘膜（膣粘膜）に直接接触するため、Spaulding分類のSemi-criticalに分類されます。Semi-criticalには高水準消毒（HLD）が必要です（ただし専用カバー使用下でも消毒省略は不可）。</p>
+      <p style="margin-top:8px;">なお、術中に無菌組織に直接接触する場合（Critical）は滅菌が必要ですが、経腟プローブは通常Semi-criticalとして管理されます。HLDの代表例：グルタルアルデヒド・過酢酸・次亜塩素酸製剤など（メーカー指定に従う）。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q9 中級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="mid" data-answered="false" id="qc9">
+    <div class="q-header">
+      <span class="q-num">Q9</span>
+      <span class="q-difficulty diff-mid">中級</span>
+      <div class="q-text">消毒の前に必ず「洗浄」を行う理由として最も適切なのはどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',9,'B')"><span class="option-key">A</span><span>消毒剤をプローブ表面に均一に塗布するための前処理として</span></button>
+      <button class="option-btn" onclick="answer(this,'B',9,'B')"><span class="option-key">B</span><span>有機物（血液・ゲル等）が残存すると消毒効果が著しく阻害されるため</span></button>
+      <button class="option-btn" onclick="answer(this,'C',9,'B')"><span class="option-key">C</span><span>消毒剤がプローブ素材を劣化させないようにするための中和処理として</span></button>
+      <button class="option-btn" onclick="answer(this,'D',9,'B')"><span class="option-key">D</span><span>洗浄により芽胞も除去できるため、消毒を一部省略できるから</span></button>
+    </div>
+    <button class="reveal-btn" id="rb9" onclick="reveal(9)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab9">
+      <span class="correct-label">✓ 正解：B</span>
+      <h4>解説</h4>
+      <p>血液・ゲル・分泌物などの有機物は、消毒剤の有効成分と反応して不活化させたり、微生物を「保護」するバリアとなります。このため、洗浄で有機物を物理的に除去してから消毒を行わないと、規定の消毒レベルに達しません。「洗浄なくして消毒なし」は感染管理の鉄則です。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q10 中級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="mid" data-answered="false" id="qc10">
+    <div class="q-header">
+      <span class="q-num">Q10</span>
+      <span class="q-difficulty diff-mid">中級</span>
+      <div class="q-text">プローブのオリエンテーション（方向確認）に関して正しい記述はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',10,'C')"><span class="option-key">A</span><span>プローブマーカーは常に患者の右側に向けるのが国際標準である</span></button>
+      <button class="option-btn" onclick="answer(this,'B',10,'C')"><span class="option-key">B</span><span>スクリーンマーカーの位置はユーザーが任意に設定できるため、プローブマーカーとの一致確認は不要である</span></button>
+      <button class="option-btn" onclick="answer(this,'C',10,'C')"><span class="option-key">C</span><span>プローブマーカーとスクリーンマーカーを一致させることで、画面上の空間と患者の解剖学的位置関係が正確に対応する</span></button>
+      <button class="option-btn" onclick="answer(this,'D',10,'C')"><span class="option-key">D</span><span>穿刺手技においてはプローブのマーカーの向きは画像の方向性に影響しない</span></button>
+    </div>
+    <button class="reveal-btn" id="rb10" onclick="reveal(10)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab10">
+      <span class="correct-label">✓ 正解：C</span>
+      <h4>解説</h4>
+      <p>プローブマーカー（物理的な凹凸・溝）とスクリーンマーカー（モニタ上のロゴ・ドット）を一致させることで、画面の右側が患者の特定の方向と対応するよう保証されます。これが崩れると、特に穿刺手技で「画面の動き」と「実際の針の動き」が逆になり、重大事故に繋がります。プローブマーカーを常に「頭側」「右側」などに固定する施設もありますが、スクリーンマーカーとの対応確認が本質です。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q11 中級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="mid" data-answered="false" id="qc11">
+    <div class="q-header">
+      <span class="q-num">Q11</span>
+      <span class="q-difficulty diff-mid">中級</span>
+      <div class="q-text">プローブ保管後の再汚染防止として、高水準消毒（HLD）後のプローブに推奨される保管方法はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',11,'D')"><span class="option-key">A</span><span>使用直前まで消毒液に漬けておく</span></button>
+      <button class="option-btn" onclick="answer(this,'B',11,'D')"><span class="option-key">B</span><span>乾燥を防ぐためゲルを塗布した状態で保管する</span></button>
+      <button class="option-btn" onclick="answer(this,'C',11,'D')"><span class="option-key">C</span><span>紫外線照射ボックスに入れて保管する（機種によっては）</span></button>
+      <button class="option-btn" onclick="answer(this,'D',11,'D')"><span class="option-key">D</span><span>カバーをかけて清潔区域に保管し、再汚染を防ぐ</span></button>
+    </div>
+    <button class="reveal-btn" id="rb11" onclick="reveal(11)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab11">
+      <span class="correct-label">✓ 正解：D</span>
+      <h4>解説</h4>
+      <p>HLD後は、カバー（清潔な袋やドレッシング）をかけて清潔区域に保管することで再汚染を防ぎます。消毒液に漬けたままでは長時間接触による素材劣化リスクがあります。ゲル塗布は不衛生であり誤りです。紫外線照射ボックスは補助的手段として用いられる場合もありますが、「推奨される基本的保管方法」としてはDが最も適切です。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q12 中級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="mid" data-answered="false" id="qc12">
+    <div class="q-header">
+      <span class="q-num">Q12</span>
+      <span class="q-difficulty diff-mid">中級</span>
+      <div class="q-text">プローブ使用前の温度確認（発熱チェック）の目的として正しいのはどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',12,'C')"><span class="option-key">A</span><span>プローブが冷えていると超音波の伝播速度が低下するため</span></button>
+      <button class="option-btn" onclick="answer(this,'B',12,'C')"><span class="option-key">B</span><span>ゲルが冷たいと患者に不快感を与えるため</span></button>
+      <button class="option-btn" onclick="answer(this,'C',12,'C')"><span class="option-key">C</span><span>異常発熱は内部圧電素子の不具合を示唆し、患者（特に新生児・意識障害患者）の低温熱傷リスクがあるため</span></button>
+      <button class="option-btn" onclick="answer(this,'D',12,'C')"><span class="option-key">D</span><span>熱によりゲルが皮膚に浸透し、診断精度が向上するため</span></button>
+    </div>
+    <button class="reveal-btn" id="rb12" onclick="reveal(12)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab12">
+      <span class="correct-label">✓ 正解：C</span>
+      <h4>解説</h4>
+      <p>プローブヘッドの異常発熱は、内部の圧電素子や電子回路の不具合（絶縁不良・素子損傷など）のサインです。通常の使用では熱くなりません。異常発熱したプローブを患者（特に感覚のない新生児・意識障害患者・麻酔中の患者）に長時間当て続けると低温熱傷を引き起こす危険があります。異常発熱を発見した場合は直ちに使用を中止します。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q13 上級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="adv" data-answered="false" id="qc13">
+    <div class="q-header">
+      <span class="q-num">Q13</span>
+      <span class="q-difficulty diff-adv">上級</span>
+      <div class="q-text">【臨床シナリオ】救急外来で胸痛患者の心エコーを施行した後、同一プローブで即座に腹部エコーを行う際、消毒管理として最も適切な対応はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',13,'A')"><span class="option-key">A</span><span>心エコー後にゲルを清拭し、施設プロトコルに沿った低水準消毒を行ってから腹部エコーを施行する</span></button>
+      <button class="option-btn" onclick="answer(this,'B',13,'A')"><span class="option-key">B</span><span>心エコーと腹部エコーはいずれも皮膚接触なので、ゲル清拭のみで消毒は省略できる</span></button>
+      <button class="option-btn" onclick="answer(this,'C',13,'A')"><span class="option-key">C</span><span>同一患者への使用であれば消毒は不要で、そのまま使用してよい</span></button>
+      <button class="option-btn" onclick="answer(this,'D',13,'A')"><span class="option-key">D</span><span>緊急時は消毒より速度を優先し、清拭なしで使用してよい</span></button>
+    </div>
+    <button class="reveal-btn" id="rb13" onclick="reveal(13)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab13">
+      <span class="correct-label">✓ 正解：A</span>
+      <h4>解説</h4>
+      <p>心エコー・腹部エコーはいずれも損傷のない皮膚への接触（Non-critical）であり、低水準消毒（LLD）が必要です。「同一患者だから消毒不要」は誤りです。患者自身の皮膚常在菌や汚れが別部位に移行したり、次の患者への交叉汚染の起点となりえます。</p>
+      <p style="margin-top:8px;">また「緊急時は消毒省略可」という規定はありません。LLDは通常、アルコールウェットティッシュで1分程度で完了するため、速度と安全性は両立できます。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q14 上級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="adv" data-answered="false" id="qc14">
+    <div class="q-header">
+      <span class="q-num">Q14</span>
+      <span class="q-difficulty diff-adv">上級</span>
+      <div class="q-text">外装に微細なひびを発見したプローブを使用した場合、電気的安全性の観点から危険な理由として最も正確な記述はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',14,'B')"><span class="option-key">A</span><span>ひびから空気が侵入し超音波の伝播効率が著しく低下するため</span></button>
+      <button class="option-btn" onclick="answer(this,'B',14,'B')"><span class="option-key">B</span><span>外装は患者装着部の絶縁体として機能しており、損傷により内部電気回路からの漏れ電流が患者に流れるリスクが生じるため</span></button>
+      <button class="option-btn" onclick="answer(this,'C',14,'B')"><span class="option-key">C</span><span>ひびから消毒液が侵入してプローブが短絡し、使用者が感電するリスクがあるため</span></button>
+      <button class="option-btn" onclick="answer(this,'D',14,'B')"><span class="option-key">D</span><span>外装ひびは圧電素子の振動数を変化させ、診断精度が低下するため</span></button>
+    </div>
+    <button class="reveal-btn" id="rb14" onclick="reveal(14)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab14">
+      <span class="correct-label">✓ 正解：B</span>
+      <h4>解説</h4>
+      <p>IEC 60601（医用電気機器安全規格）では、患者に直接触れる部位（患者装着部：Applied Part）に対して厳格な電気的絶縁を規定しています。プローブ外装はこの絶縁体として機能しており、損傷があると内部の電気回路（高周波電圧が印加されている）から患者体内への漏れ電流が生じます。この漏れ電流は心室細動を引き起こす可能性があり、特にカテーテルが留置されているなど心臓に直接電流が届きやすい状態では微小電流（マイクロショック）でも致死的になりえます。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q15 上級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="adv" data-answered="false" id="qc15">
+    <div class="q-header">
+      <span class="q-num">Q15</span>
+      <span class="q-difficulty diff-adv">上級</span>
+      <div class="q-text">【臨床シナリオ】ICUで中心静脈カテーテル挿入を超音波ガイド下で行う。プローブカバー（滅菌）を使用したが、挿入後に消毒を省略しようとする研修医に対して、正しい指導はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',15,'C')"><span class="option-key">A</span><span>カバーを使用した場合はSemi-criticalではなくNon-criticalに格下げされるため、消毒省略は許容される</span></button>
+      <button class="option-btn" onclick="answer(this,'B',15,'C')"><span class="option-key">B</span><span>CVC挿入はCriticalであり滅菌が必要だが、カバー使用後はカバーの消毒のみでプローブ本体は不要</span></button>
+      <button class="option-btn" onclick="answer(this,'C',15,'C')"><span class="option-key">C</span><span>プローブカバーはあくまで補助手段であり、カバー破損のリスクを考慮して使用後も適切な消毒（少なくともLLD）を行う必要がある</span></button>
+      <button class="option-btn" onclick="answer(this,'D',15,'C')"><span class="option-key">D</span><span>ICUは清潔区域なのでプローブカバー使用時の消毒は不要である</span></button>
+    </div>
+    <button class="reveal-btn" id="rb15" onclick="reveal(15)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab15">
+      <span class="correct-label">✓ 正解：C</span>
+      <h4>解説</h4>
+      <p>プローブカバーは感染リスクを低減する補助手段ですが、カバーの破損率は実測で約1〜2%との報告もあります。このため、カバー使用後もプローブ本体の消毒は省略できません。CVC挿入部位の皮膚は消毒後ですが、プローブカバーを含む術野では適切な清潔操作が必要です。</p>
+      <p style="margin-top:8px;">また「ICU＝清潔区域だから消毒不要」という考え方は誤りです。ICUは多剤耐性菌が多い環境であり、より厳格な消毒管理が求められます。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q16 上級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="adv" data-answered="false" id="qc16">
+    <div class="q-header">
+      <span class="q-num">Q16</span>
+      <span class="q-difficulty diff-adv">上級</span>
+      <div class="q-text">プローブの消毒に市販のアルコールウェットティッシュを使用した際、翌日にプローブ表面が白濁・剥離した。最も考えられる原因はどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',16,'D')"><span class="option-key">A</span><span>アルコール濃度が高すぎたため圧電素子が変性した</span></button>
+      <button class="option-btn" onclick="answer(this,'B',16,'D')"><span class="option-key">B</span><span>アルコールが超音波ゲルと反応して化学変化を起こした</span></button>
+      <button class="option-btn" onclick="answer(this,'C',16,'D')"><span class="option-key">C</span><span>アルコール消毒後の乾燥が不十分で水分が残ったため</span></button>
+      <button class="option-btn" onclick="answer(this,'D',16,'D')"><span class="option-key">D</span><span>使用したアルコール製品がメーカー非推奨の成分を含み、音響レンズ素材（ポリウレタン等）を化学的に膨潤・劣化させた</span></button>
+    </div>
+    <button class="reveal-btn" id="rb16" onclick="reveal(16)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab16">
+      <span class="correct-label">✓ 正解：D</span>
+      <h4>解説</h4>
+      <p>プローブの音響レンズはポリウレタン・シリコン等の素材が使われており、特定の化学物質（一部のアルコール製品・界面活性剤・アセトンなど）によって膨潤・白濁・剥離を起こします。「アルコールなら大丈夫」は誤りです。必ずメーカーの消毒剤適合リストを確認し、承認された製品のみを使用する必要があります。</p>
+      <p style="margin-top:8px;">なお、アルコールが圧電素子に直接作用することはありません（密封されているため）。白濁・剥離は外層（音響レンズ・ケース）の素材劣化によるものです。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q17 上級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="adv" data-answered="false" id="qc17">
+    <div class="q-header">
+      <span class="q-num">Q17</span>
+      <span class="q-difficulty diff-adv">上級</span>
+      <div class="q-text">【臨床シナリオ】研修医がDVT疑いの患者の大腿静脈をCompressionで評価した。静脈は圧迫に対して一部しか潰れず、血栓を疑った。しかし圧迫が過度だった場合に生じうる問題として正しいのはどれか。</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',17,'C')"><span class="option-key">A</span><span>静脈が過度に潰れて画像が乱れ、診断が困難になる（画像アーティファクト）</span></button>
+      <button class="option-btn" onclick="answer(this,'B',17,'C')"><span class="option-key">B</span><span>過度な圧迫は静脈内の血流を加速させ、偽陰性（血栓なし）と判断される</span></button>
+      <button class="option-btn" onclick="answer(this,'C',17,'C')"><span class="option-key">C</span><span>動脈も圧迫・変形させてしまい誤判定のリスクがある。また理論上、血栓の遊離・肺塞栓化のリスクも否定できない</span></button>
+      <button class="option-btn" onclick="answer(this,'D',17,'C')"><span class="option-key">D</span><span>圧迫力に上限はなく、過度な圧迫によるリスクは報告されていない</span></button>
+    </div>
+    <button class="reveal-btn" id="rb17" onclick="reveal(17)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab17">
+      <span class="correct-label">✓ 正解：C</span>
+      <h4>解説</h4>
+      <p>DVT評価のCompressionでは適切な圧力が重要です。過度な圧迫では：(1) 隣接する動脈まで変形・潰れてしまい「動脈が潰れた＝静脈の圧潰と混同」という誤判定リスク。(2) 理論的には、不安定な急性血栓に対する強い機械的刺激が血栓の遊離を促す可能性（肺塞栓化）があります。</p>
+      <p style="margin-top:8px;">一般的なDVTスクリーニングにおける通常のCompressionは許容されており、「静脈が完全に潰れるかどうか」を確認できる最小限の力が推奨されます。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Q18 上級 -->
+  <!-- ============================================================ -->
+  <div class="q-card" data-diff="adv" data-answered="false" id="qc18">
+    <div class="q-header">
+      <span class="q-num">Q18</span>
+      <span class="q-difficulty diff-adv">上級</span>
+      <div class="q-text">COVID-19感染者を診察した後のプローブ管理として、Spaulding分類に基づいた最も適切な対応の組み合わせはどれか。（腹部エコー施行、皮膚に創傷なし）</div>
+    </div>
+    <div class="q-options">
+      <button class="option-btn" onclick="answer(this,'A',18,'B')"><span class="option-key">A</span><span>COVID-19患者は常にSemi-criticalとして扱い、HLDを施行する</span></button>
+      <button class="option-btn" onclick="answer(this,'B',18,'B')"><span class="option-key">B</span><span>分類上はNon-critical（LLD）だが、COVID-19の感染対策として速やかにゲルを清拭し、メーカー推奨消毒剤で丁寧に清拭消毒を行う。装置のノブ・画面も同様に消毒する</span></button>
+      <button class="option-btn" onclick="answer(this,'C',18,'B')"><span class="option-key">C</span><span>COVID-19ウイルスはプローブ表面では数秒で不活化するため、通常通りの清拭のみで十分</span></button>
+      <button class="option-btn" onclick="answer(this,'D',18,'B')"><span class="option-key">D</span><span>COVID-19患者に使用したプローブは廃棄する</span></button>
+    </div>
+    <button class="reveal-btn" id="rb18" onclick="reveal(18)">▶ 答えと解説を見る</button>
+    <div class="answer-block" id="ab18">
+      <span class="correct-label">✓ 正解：B</span>
+      <h4>解説</h4>
+      <p>Spaulding分類上、傷のない皮膚への接触はNon-criticalであり、LLDが基本です。COVID-19だからといって自動的にSemi-criticalに格上げされるわけではありません（A は誤り）。ただし、プローブ表面でのウイルス生存が最大3日間に及ぶ報告を踏まえ、速やかな清拭と丁寧な消毒、そして装置全体（ノブ・キーボード含む）の消毒が推奨されます。</p>
+      <p style="margin-top:8px;">C（数秒で不活化）は誤りです。D（廃棄）は非現実的かつ不要です。感染管理と医療資源の適切な利用を両立する実践的な対応がBです。</p>
+    </div>
+  </div>
+
+  <!-- RESET -->
+  <div class="reset-bar">
+    <button class="reset-btn" onclick="resetAll()">🔄 すべてリセットして再挑戦</button>
+  </div>
+
+  <div class="input-cta" style="margin-top:40px;">
+    <h3>📖 解説ページに戻る</h3>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">間違えた問題の概念を復習しましょう。</p>
+    <a href="../input/ch05_input.html">← 解説ページへ</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>POCUS-LOOP | Point-of-Care Ultrasound E-Learning Platform</p>
+  <p style="margin-top:6px;">参考文献：Hoppmann et al. (2022) Point-of-Care Ultrasound Curriculum</p>
+  <p style="margin-top:6px;">D4.24 プローブ基本操作 ／ D4.25 使用前点検 ／ D4.26 清掃・消毒 ／ D4.27 保管</p>
+</footer>
+
+<script>
+const TOTAL = 18;
+let correctCount = 0;
+let wrongCount = 0;
+let answeredCount = 0;
+
+function answer(btn, chosen, qNum, correct) {
+  const card = document.getElementById('qc' + qNum);
+  if (card.dataset.answered === 'true') return;
+
+  const opts = card.querySelectorAll('.option-btn');
+  opts.forEach(b => b.disabled = true);
+
+  const keys = ['A','B','C','D'];
+  opts.forEach((b, i) => {
+    if (keys[i] === correct) b.classList.add('correct-ans');
+    else if (keys[i] === chosen) b.classList.add('wrong-ans');
+  });
+
+  card.dataset.answered = 'true';
+  answeredCount++;
+
+  if (chosen === correct) {
+    correctCount++;
+    card.classList.add('answered-correct');
+    document.getElementById('correct-num').textContent = correctCount;
+  } else {
+    wrongCount++;
+    card.classList.add('answered-wrong');
+    document.getElementById('wrong-num').textContent = wrongCount;
+    // Auto-reveal on wrong
+    reveal(qNum);
+  }
+
+  document.getElementById('progress-fill').style.width = (answeredCount / TOTAL * 100) + '%';
+  document.getElementById('progress-label').textContent = answeredCount + ' / ' + TOTAL + ' 回答済み';
+}
+
+function reveal(qNum) {
+  const ab = document.getElementById('ab' + qNum);
+  const rb = document.getElementById('rb' + qNum);
+  ab.classList.add('visible');
+  rb.classList.add('revealed');
+  rb.textContent = '✓ 解説表示中';
+}
+
+function filterQ(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.q-card').forEach(card => {
+    if (type === 'all') {
+      card.classList.remove('hidden');
+    } else if (type === 'unanswered') {
+      card.classList.toggle('hidden', card.dataset.answered === 'true');
+    } else {
+      const diffMap = { basic: 'basic', mid: 'mid', adv: 'adv' };
+      card.classList.toggle('hidden', card.dataset.diff !== diffMap[type]);
+    }
+  });
+}
+
+function resetAll() {
+  if (!confirm('すべての回答をリセットしますか？')) return;
+  correctCount = 0; wrongCount = 0; answeredCount = 0;
+  document.getElementById('correct-num').textContent = 0;
+  document.getElementById('wrong-num').textContent = 0;
+  document.getElementById('progress-fill').style.width = '0%';
+  document.getElementById('progress-label').textContent = '0 / ' + TOTAL + ' 回答済み';
+
+  document.querySelectorAll('.q-card').forEach(card => {
+    card.dataset.answered = 'false';
+    card.classList.remove('answered-correct','answered-wrong','hidden');
+    card.querySelectorAll('.option-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct-ans','wrong-ans');
+    });
+  });
+  document.querySelectorAll('.answer-block').forEach(ab => ab.classList.remove('visible'));
+  document.querySelectorAll('.reveal-btn').forEach((rb, i) => {
+    rb.classList.remove('revealed');
+    rb.textContent = '▶ 答えと解説を見る';
+  });
+
+  // reset filter
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+}
+</script>
+</body>
+</html>

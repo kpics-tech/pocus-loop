@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch08 エコー輝度・組織性状 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --surface: #ffffff;
+    --surface2: #faf8f4;
+    --border: #e2ddd4;
+    --text-primary: #1c1a16;
+    --text-secondary: #5c5648;
+    --text-muted: #9c9285;
+    --accent: #2d6a4f;
+    --accent-light: #d8f3dc;
+    --accent2: #b5451b;
+    --accent2-light: #fce4dc;
+    --accent3: #1d4e89;
+    --accent3-light: #dce8f7;
+    --accent4: #7b5ea7;
+    --accent4-light: #ede8f5;
+    --accent5: #b5830f;
+    --accent5-light: #fef3cd;
+    --anechoic: #1a1a2e;
+    --hyperechoic: #f8f0d8;
+    --hypoechoic: #5a6a7a;
+    --isoechoic: #8a8a8a;
+    --mixed: linear-gradient(135deg, #1a1a2e 0%, #8a8a8a 50%, #f8f0d8 100%);
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--text-primary);
+    color: #fff;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fff;
+  }
+  .logo span { color: #74c69d; }
+
+  .back-link {
+    font-size: 0.8rem;
+    color: #aaa;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: var(--text-primary);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(45,106,79,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(29,78,137,0.25) 0%, transparent 55%);
+  }
+  .hero-inner { position: relative; max-width: 700px; margin: 0 auto; }
+  .chapter-badge {
+    display: inline-block;
+    background: rgba(116,198,157,0.2);
+    border: 1px solid rgba(116,198,157,0.5);
+    color: #74c69d;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+  }
+
+  /* ECHO VISUAL STRIP */
+  .echo-strip {
+    display: flex;
+    height: 8px;
+    width: 100%;
+  }
+  .echo-strip div { flex: 1; }
+
+  /* MAIN */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* SECTION LABELS */
+  .section-intro {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    border-left: 4px solid var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .section-intro p { color: var(--text-secondary); font-size: 0.95rem; }
+
+  /* ACCORDION ITEM */
+  .accordion-item {
+    background: var(--surface);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+  .accordion-item:hover { box-shadow: var(--shadow-lg); }
+
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  .d4-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .echo-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid var(--border);
+  }
+
+  .accordion-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    flex: 1;
+    color: var(--text-primary);
+  }
+  .accordion-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .accordion-arrow {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s, background 0.2s;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .accordion-item.open .accordion-arrow {
+    transform: rotate(180deg);
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .accordion-body {
+    display: none;
+    padding: 0 24px 28px;
+    border-top: 1px solid var(--border);
+  }
+  .accordion-item.open .accordion-body { display: block; }
+
+  /* SECTION BLOCKS */
+  .section-block {
+    margin-top: 20px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+  }
+  .section-label .icon { font-size: 1rem; }
+
+  .section-block p, .section-block li {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+  }
+  .section-block ul {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+  .section-block li { margin-bottom: 4px; }
+
+  .highlight-box {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+  .highlight-box.warn { border-left-color: var(--accent2); background: var(--accent2-light); }
+  .highlight-box.info { border-left-color: var(--accent3); background: var(--accent3-light); }
+  .highlight-box.purple { border-left-color: var(--accent4); background: var(--accent4-light); }
+  .highlight-box.gold { border-left-color: var(--accent5); background: var(--accent5-light); }
+
+  /* ANALOGY BOX */
+  .analogy-box {
+    background: linear-gradient(135deg, #f0fdf4, #d1fae5);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .analogy-box::before {
+    content: '💡 たとえ話　';
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ECHO SCALE VISUAL */
+  .echo-scale {
+    display: flex;
+    align-items: stretch;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 16px 0;
+    height: 48px;
+  }
+  .echo-scale-seg {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* CLINICAL TAG */
+  .clinical-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ctag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .ctag.red { background: var(--accent2-light); color: var(--accent2); }
+  .ctag.blue { background: var(--accent3-light); color: var(--accent3); }
+  .ctag.purple { background: var(--accent4-light); color: var(--accent4); }
+
+  /* SUPPLEMENT BLOCK */
+  .supplement {
+    background: linear-gradient(135deg, #1c1a16, #2d2a24);
+    color: #e8e3d8;
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .supplement::before {
+    content: 'Claude補足';
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.15em;
+  }
+  .supplement h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: #74c69d;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .supplement-item {
+    margin-bottom: 18px;
+    padding-left: 16px;
+    border-left: 2px solid rgba(116,198,157,0.4);
+  }
+  .supplement-item strong {
+    display: block;
+    color: #a8d5c0;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .supplement-item p {
+    font-size: 0.88rem;
+    color: #c8c0b0;
+    line-height: 1.75;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-primary);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+  footer a { color: rgba(255,255,255,0.5); }
+
+  /* DIVIDER */
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+  }
+
+  @media (max-width: 600px) {
+    .accordion-header { padding: 16px; gap: 10px; }
+    .accordion-body { padding: 0 16px 20px; }
+    .accordion-title { font-size: 0.95rem; }
+    main { padding: 24px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">POCUS<span>—</span>LOOP</div>
+  <a href="../index.html" class="back-link">← 目次に戻る</a>
+</header>
+
+<!-- ECHO VISUAL STRIP -->
+<div class="echo-strip">
+  <div style="background:#0a0a0a;"></div>
+  <div style="background:#2a2a2a;"></div>
+  <div style="background:#555;"></div>
+  <div style="background:#888;"></div>
+  <div style="background:#bbb;"></div>
+  <div style="background:#e0d8c0;"></div>
+  <div style="background:#f5f0e0;"></div>
+  <div style="background:#fffdf5;"></div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="chapter-badge">Ch08 · D4.41–D4.49</div>
+    <h1>エコー輝度・組織性状</h1>
+    <p>超音波画像の「白・黒・灰色」を読み解く基礎理論</p>
+  </div>
+</div>
+
+<main>
+
+  <div class="section-intro">
+    <p>超音波画像の輝度（明るさ）は、組織内の音響インピーダンスの差と反射強度によって決まります。このチャプターでは、<strong>無エコー・高エコー・低エコー・等エコー・混在エコー</strong>の5つのエコー輝度と、<strong>均質・不均質・実質性・嚢胞性</strong>の4つの組織性状を系統的に学びます。</p>
+  </div>
+
+  <!-- ========== D4.41 無エコー ========== -->
+  <div class="accordion-item" id="d441">
+    <div class="accordion-header" onclick="toggle('d441')">
+      <div class="echo-dot" style="background:#0d0d0d;"></div>
+      <span class="d4-badge" style="background:#1a1a2e;color:#7dd3fc;">D4.41</span>
+      <div>
+        <div class="accordion-title">無エコー（エコーフリー）</div>
+        <div class="accordion-subtitle">Anechoic / Sonolucent</div>
+      </div>
+      <div class="accordion-arrow">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="analogy-box">
+        真っ暗な水槽の中に手を入れてライトを当てると、水はほとんど光を散乱せず、向こう側まで光が届きますね。超音波も同様で、液体は音波をほとんど反射せずに通り抜けさせてしまうため、画面上では「真っ黒」に映ります。
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>超音波信号が減衰あるいは消失した、信号のない領域のこと。画像上では<strong>黒く</strong>表示される。均一な成分（主に液体）で満たされた構造では、内部での音響インピーダンス差がなく、反射がほとんど生じないためにこの所見を呈する。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム</div>
+        <p>均一な液体媒質の中では音響インピーダンスがどこでも同じであるため、音波は界面で反射されず透過し続ける。結果として探触子に戻る反射波がなく、装置は「信号なし＝黒」と描出する。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <div class="clinical-tags">
+          <span class="ctag">膀胱内尿</span>
+          <span class="ctag">嚢胞</span>
+          <span class="ctag blue">血管内腔（IVC・大動脈）</span>
+          <span class="ctag blue">心腔内</span>
+          <span class="ctag red">腹水・胸水（単純性）</span>
+          <span class="ctag red">心嚢液</span>
+          <span class="ctag">水腎症（腎盂拡張）</span>
+          <span class="ctag">胆嚢内胆汁</span>
+        </div>
+        <p style="margin-top:12px;">FAST検査では、本来あるべき場所にない無エコー領域（腹腔・胸腔内）が出血・液体貯留の重要なサインとなる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="highlight-box info">
+          <strong>エコーフリースペース vs 音響陰影（Acoustic Shadow）</strong><br>
+          どちらも画像上で「黒く」なるが、エコーフリースペースは液体そのものであり、音響陰影は結石・骨などの強い反射体の後方に音が届かないことで生じる現象。音響陰影は限局した帯状の黒い領域として見られ、前方に高エコーの反射体（白い像）を伴う。
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="highlight-box warn">
+          <strong>ゲイン設定が低すぎると偽の無エコーが出現する。</strong>本来エコーがあるはずの領域が黒く見えてしまい、診断を誤る可能性がある。逆にゲインが高すぎると無エコー域に偽エコーが入り込む（スライス幅アーチファクトなど）。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== D4.42 高エコー ========== -->
+  <div class="accordion-item" id="d442">
+    <div class="accordion-header" onclick="toggle('d442')">
+      <div class="echo-dot" style="background:#f0e8c8;"></div>
+      <span class="d4-badge" style="background:#78350f;color:#fde68a;">D4.42</span>
+      <div>
+        <div class="accordion-title">高エコー（高輝度）</div>
+        <div class="accordion-subtitle">Hyperechoic / High echo</div>
+      </div>
+      <div class="accordion-arrow">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="analogy-box">
+        鏡に向かってライトを当てると、ほぼ全光量が反射して戻ってきますね。超音波も、骨・結石・空気との界面のように音響インピーダンスの差が非常に大きい境界では強い反射が起こり、画面上では「真っ白」に輝きます。
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>周囲の組織と比較して反射が強く、<strong>明るく（白く）</strong>表示される状態。音響インピーダンスの差が大きい境界、または微細な反射体（脂肪滴・線維など）が多数存在する場合に生じる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム</div>
+        <p>音響インピーダンスの差が大きい界面では、入射した音波エネルギーの大部分が反射波として探触子に戻る。また、脂肪小滴や微細な線維の散在による散乱反射（後方散乱）が増強されることでも高輝度となる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>強い反射体</strong>：結石・骨表面・石灰化、空気（肺胸膜ライン、Aライン）</li>
+          <li><strong>異物</strong>：金属・ガラス・木片・プラスチック</li>
+          <li><strong>組織</strong>：脂肪組織（脂肪肝、心膜下脂肪）、心臓弁・心膜、腱（fibrillar pattern）、横隔膜</li>
+          <li><strong>アーチファクト</strong>：Aライン（肺エコーの繰り返し高輝度エコー）、多重反射（リバーブレーション）</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="highlight-box gold">
+          <strong>高エコー＋音響陰影 → 結石・石灰化</strong><br>
+          高エコー＋後方エコー増強 → 脂肪などの散乱体<br>
+          高エコー＋繰り返しエコー → リバーブレーション・Aライン（空気）
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="highlight-box warn">
+          心膜下脂肪（pericardial fat pad）は、右室前壁に接して低〜中エコーを呈し、心嚢液と誤認されやすい。心嚢液は収縮期に消えず、心膜外側に分布するが、脂肪は心膜内側の特定部位に限局する。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== D4.43 低エコー ========== -->
+  <div class="accordion-item" id="d443">
+    <div class="accordion-header" onclick="toggle('d443')">
+      <div class="echo-dot" style="background:#5a6a7a;"></div>
+      <span class="d4-badge" style="background:#1e3a5f;color:#93c5fd;">D4.43</span>
+      <div>
+        <div class="accordion-title">低エコー（低輝度）</div>
+        <div class="accordion-subtitle">Hypoechoic / Low echo</div>
+      </div>
+      <div class="accordion-arrow">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="analogy-box">
+        曇りガラス越しに光を当てると、一部は通り抜け、一部は散乱するため、反射光は弱めの「暗い灰色」に見えます。実質臓器の組織がこれに似ています——液体（無エコー）ほど透明でも、骨（高エコー）ほど反射性でもない、中間の状態です。
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>周囲の組織や標準的な輝度と比較して反射が弱く、<strong>暗めの灰色</strong>として表示される状態。液体（無エコー）と高エコー組織の中間的な輝度を示す。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム</div>
+        <p>組織内の音響インピーダンス差が中程度であり、一部が透過・一部が反射するバランスの状態。細胞密度が高く血管が少ない腫瘍実質や、水分を多く含む組織では相対的に低エコーとなる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>正常構造</strong>：実質臓器（肝・腎実質）、軟骨（甲状軟骨、関節軟骨）、筋肉</li>
+          <li><strong>病態</strong>：腫瘍実質、新しい血栓、膿瘍、肥厚した幽門筋（肥厚性幽門狭窄症）</li>
+          <li><strong>要注意</strong>：心膜下脂肪は低〜中エコーを呈し、無エコー域（心嚢液）と間違えやすい</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="highlight-box info">
+          低エコーは<strong>相対的な概念</strong>であることに注意。同じ肝臓実質でも、脂肪肝（高エコー）の患者では腎臓が相対的に低エコーに見える。必ず「何に比べて」低エコーなのかを意識すること。
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="highlight-box warn">
+          深部の構造は超音波の減衰により本来より低エコーに見えやすい。TGC（Time Gain Compensation）で補正されているが、設定が不適切だと深部の実質が均一に評価できない。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== D4.44 等エコー ========== -->
+  <div class="accordion-item" id="d444">
+    <div class="accordion-header" onclick="toggle('d444')">
+      <div class="echo-dot" style="background:#8a8a8a;"></div>
+      <span class="d4-badge" style="background:#374151;color:#d1d5db;">D4.44</span>
+      <div>
+        <div class="accordion-title">等エコー（イソエコー）</div>
+        <div class="accordion-subtitle">Isoechoic</div>
+      </div>
+      <div class="accordion-arrow">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="analogy-box">
+        白いテーブルの上に白い紙を置いても気づきにくいですよね。等エコーとは、病変が周囲の正常組織と同じ明るさを持つ状態——紙とテーブルが同じ白なので、形の歪みや縁の影を見てはじめて「あ、ここに何かある」と気づきます。
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>周囲の組織とほぼ同じ反射強度（輝度）を持つ状態。画像上では背景と同化して見えるため、輝度差のみでの検出が困難となる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム</div>
+        <p>病変組織の音響インピーダンスが周囲の正常組織と近似しているため、反射強度に差が生じない。血栓の経過や、一部の固形腫瘍などで見られる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <p>経過した血栓は周囲の血液や組織と等エコーとなり、見落とされやすい。この場合はカラードプラや圧迫法（compression test）による間接的な評価が重要となる。形態の歪み・辺縁のハロー・輪郭の不整など<strong>二次所見</strong>に頼った診断戦略が必要。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="highlight-box purple">
+          等エコー病変の検出に有用な間接所見：<br>
+          ① 周囲臓器の形態変化・辺縁の不整<br>
+          ② ハロー（低エコーの周辺帯）<br>
+          ③ カラードプラで血流の途絶<br>
+          ④ 圧迫法での非圧縮性（DVT評価）
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="highlight-box warn">
+          等エコー病変は超音波で最も見落とされやすい病変の一つ。疑わしい臨床症状がある場合は、単に「変化なし」と判定せず、他のモダリティ（CT・MRI）や追加手技（ドプラ・造影）を検討すること。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== D4.45 混在エコー ========== -->
+  <div class="accordion-item" id="d445">
+    <div class="accordion-header" onclick="toggle('d445')">
+      <div class="echo-dot" style="background:linear-gradient(135deg,#0d0d0d,#888,#f0e8c8);"></div>
+      <span class="d4-badge" style="background:#3b1f6b;color:#c4b5fd;">D4.45</span>
+      <div>
+        <div class="accordion-title">混在エコー（不均一）</div>
+        <div class="accordion-subtitle">Mixed echo / Heterogeneous</div>
+      </div>
+      <div class="accordion-arrow">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="analogy-box">
+        イチゴ大福を切ったとき、白いもち・白いあんこ・赤いイチゴ・空気の隙間と様々な成分が混在しています。これと同様に、成分が複雑に混じり合った病変では、白・灰・黒が入り混じった「まだら」な画像になります。
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>内部に高いエコーと低いエコー（または無エコー）が混じり合い、<strong>不均一な輝度</strong>を呈する状態。複数の異なる音響特性を持つ成分が共存する場合に生じる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム</div>
+        <p>毛髪・脂肪・骨・壊死組織・ガス・液体などの異なる成分が混在することで、各成分の界面ごとに反射強度が異なり、全体として不均一な輝度パターンを呈する。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>複雑構造</strong>：皮様嚢腫（テラトーマ：毛髪・脂肪・骨の混在）、多房性嚢胞</li>
+          <li><strong>血腫・出血</strong>：凝血塊（コアグラ）が混じった腹腔内出血・血腫、硝子体出血</li>
+          <li><strong>感染・炎症</strong>：膿瘍内部（壊死組織・ガスの混在）、蜂窩織炎（皮下組織の不整輝度）</li>
+          <li><strong>精索捻転</strong>：精巣内部の不均一なエコー輝度変化</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="highlight-box purple">
+          <strong>混在エコー ≠ 不均質（Heterogeneous）</strong><br>
+          「混在エコー」は輝度の混在を指す記述語。「不均質」は組織性状の概念（D4.47）。重なる部分は多いが、後者はより広い組織評価の文脈で使用される。
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="highlight-box warn">
+          混在エコーは必ずしも悪性を意味しない。良性の皮様嚢腫も典型的な混在エコーを示す。臨床情報・形態・ドプラ所見を総合して判断すること。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== D4.46 均質 ========== -->
+  <div class="accordion-item" id="d446">
+    <div class="accordion-header" onclick="toggle('d446')">
+      <div class="echo-dot" style="background:#b0c4b8; border:2px solid #7a9e89;"></div>
+      <span class="d4-badge" style="background:#1a4731;color:#86efac;">D4.46</span>
+      <div>
+        <div class="accordion-title">均質（均一）</div>
+        <div class="accordion-subtitle">Homogeneous / Uniform</div>
+      </div>
+      <div class="accordion-arrow">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="analogy-box">
+        よく溶かした味噌汁をすくうと、どの部分も同じ色・同じ濁り方をしています。均質とはこれと同じで、組織の内部がどこも同じ音響的性質を持ち、画像の明るさが一定に見える状態です。
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>組織内部の音響インピーダンスがほぼ均一であり、エコーの輝度が全体的に一定で<strong>むらのない</strong>状態。正常な実質臓器や単純嚢胞の内部などに見られる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム</div>
+        <p>均一な一物質（媒質）からなる組織では、内部の音響インピーダンスがどこでも同じのため、反射はほぼ生じない。均一な嚢胞では減衰もわずかで、透過成分が支配的となる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <p>正常な肝臓・脾臓・腎臓・胎盤（妊娠初期〜中期）などは均質なエコー輝度として描出される。均質性の破綻（不均質化）は、炎症・変性・腫瘍などの病的プロセスを示唆する重要な所見となる。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="highlight-box info">
+          <strong>均質 vs 不均質の区別は診断の出発点。</strong><br>
+          例：精巣が健側と比較して不均質→捻転を疑う / 肝臓の均質な高エコー→脂肪肝を示唆
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="highlight-box warn">
+          TGCやゲインの設定が不適切だと、本来均質な実質が不均質に見えてしまう。装置の補正機能を適切に調整した上で評価すること。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== D4.47 不均質 ========== -->
+  <div class="accordion-item" id="d447">
+    <div class="accordion-header" onclick="toggle('d447')">
+      <div class="echo-dot" style="background:conic-gradient(#0d0d0d, #888, #f0e8c8, #5a6a7a, #0d0d0d);"></div>
+      <span class="d4-badge" style="background:#4a1942;color:#f9a8d4;">D4.47</span>
+      <div>
+        <div class="accordion-title">不均質（不均一）</div>
+        <div class="accordion-subtitle">Heterogeneous / Non-uniform</div>
+      </div>
+      <div class="accordion-arrow">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="analogy-box">
+        石ころの多い川底に手を入れるとガタガタして凸凹しています。不均質とは組織の内部に様々な性質の成分が混在し、超音波画像でも「まだらで凸凹した」輝度を呈する状態です。
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>組織内部に反射強度の異なる成分（液体・固体・脂肪・石灰化・壊死組織など）が入り混じり、<strong>輝度がバラバラ・不整</strong>な状態。病的プロセスを示唆する重要な所見。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム</div>
+        <p>性質の異なる物質が混在することで、各界面での反射係数が場所によって異なる。腫瘍・壊死・炎症・出血などの病変では組織が均一性を失い、空間的に不均一な音響特性を示す。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>腫瘍</strong>：子宮筋腫（特に変性例）、心臓粘液腫、卵巣腫瘍（皮様嚢腫）</li>
+          <li><strong>炎症・感染</strong>：急性胆嚢炎（壁の多層構造）、膿瘍内部、蜂窩織炎</li>
+          <li><strong>精索捻転</strong>：健側と比較した精巣内部エコーの不均一化</li>
+          <li><strong>産科</strong>：胎盤遺残・癒着胎盤における不均質な輝度変化</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="highlight-box warn">
+          <strong>良悪性の鑑別ポイント：</strong>嚢胞性病変の中に充実性（実質性）の不均質領域がある場合は悪性腫瘍を疑う重要サイン。壁の肥厚・内部隔壁・充実部分の血流（カラードプラ）を評価する。
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="highlight-box warn">
+          設定依存性：ゲインが高すぎると均質な組織が不均質に見え、低すぎると深部の不均質な病変が均質に見えることがある。健側との比較や複数断面での評価が重要。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== D4.48 実質性 ========== -->
+  <div class="accordion-item" id="d448">
+    <div class="accordion-header" onclick="toggle('d448')">
+      <div class="echo-dot" style="background:#7a6a5a;"></div>
+      <span class="d4-badge" style="background:#292524;color:#d6d3d1;">D4.48</span>
+      <div>
+        <div class="accordion-title">実質性（ソリッド）</div>
+        <div class="accordion-subtitle">Solid / Parenchymal</div>
+      </div>
+      <div class="accordion-arrow">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="analogy-box">
+        こんにゃくや豆腐は、中が均一に詰まっていて液体ではないですね。実質性とはこのように、細胞・線維・血管などの組織成分が充実した（詰まった）状態を指します。エコーでは全体的に「灰色」の均一な輝度で見えることが多いです。
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>内部が液体ではなく、細胞・線維・血管などの組織成分で<strong>充実</strong>している状態。腫瘍の「充実性部分」として使われることもある。肝・脾・腎など実質臓器の基本的な組織性状。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム</div>
+        <p>組織が細胞・線維成分で充填されているため、音波は組織内の微細な構造物（細胞膜・基底膜・線維など）で繰り返し散乱・反射される。これにより内部エコーが生じ、全体的に均一な灰色輝度を呈する。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>正常臓器</strong>：肝・脾・腎・甲状腺など実質臓器はすべて実質性</li>
+          <li><strong>Lung hepatization（肺の実質化）</strong>：正常肺（空気で充填）が炎症・無気肺により実質化し、肝臓に似たエコーパターンを呈する→肺炎・無気肺の診断に使用</li>
+          <li><strong>腫瘍評価</strong>：嚢胞性病変の中に実質性（充実性）部分→悪性腫瘍の示唆</li>
+          <li><strong>FAST</strong>：実質臓器（肝・脾）損傷による腹腔内出血評価</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="highlight-box info">
+          <strong>実質性 vs 嚢胞性（D4.49）</strong><br>
+          実質性：内部にエコーあり（灰色）、後方エコー増強なし<br>
+          嚢胞性：内部無エコー（黒）、後方エコー増強あり、境界平滑<br>
+          →「後方エコー増強の有無」が最大の鑑別点
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="highlight-box warn">
+          実質臓器の損傷（肝損傷・脾損傷）では、初期には損傷部が等〜低エコーで目立たない場合がある（偽陰性）。臨床状態と合わせた総合判断が不可欠。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== D4.49 嚢胞性 ========== -->
+  <div class="accordion-item" id="d449">
+    <div class="accordion-header" onclick="toggle('d449')">
+      <div class="echo-dot" style="background:radial-gradient(circle at 35% 35%, #2a4a6a, #0a1520);"></div>
+      <span class="d4-badge" style="background:#0c2340;color:#60a5fa;">D4.49</span>
+      <div>
+        <div class="accordion-title">嚢胞性（システィック）</div>
+        <div class="accordion-subtitle">Cystic</div>
+      </div>
+      <div class="accordion-arrow">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="analogy-box">
+        水風船をエコーで見ると、袋の中（液体）は真っ黒で、袋の後ろはキラッと明るく映ります。液体は音波をほとんど減衰させずに通過させるので、反対側には強い音波が届き、周囲より明るい「後方エコー増強」が現れます。これが嚢胞性構造の最大の特徴です。
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>内部が液体で満たされた袋状の構造。典型的な超音波所見として「境界が平滑・壁が薄い」「内部が無エコー」「後方エコー増強（posterior acoustic enhancement）」の3徴を呈する。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム</div>
+        <p>液体は超音波エネルギーをほとんど減衰させないため、嚢胞を透過した音波は周囲組織に比べてエネルギーが保持されたまま深部に届く。その結果、嚢胞直下の組織は周囲より強い反射（明るい帯状高エコー）として描出される（後方エコー増強）。</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>単純嚢胞（良性）</strong>：腎嚢胞、卵巣嚢胞、肝嚢胞、Baker嚢胞</li>
+          <li><strong>複雑嚢胞（要精査）</strong>：子宮内膜症性嚢胞（内部に微細散乱エコー）、多房性嚢胞、嚢胞内に実質性部分→悪性示唆</li>
+          <li><strong>病的液貯留</strong>：腹水・胸水・心嚢液（嚢胞に近い無エコー像）</li>
+          <li><strong>胆嚢</strong>：正常胆嚢は嚢胞性所見を呈するが、壁肥厚・内部エコー→病変を示唆</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="highlight-box gold">
+          <strong>後方エコー増強（Enhancement）vs 音響陰影（Shadowing）</strong><br>
+          増強：透過性の良い構造（嚢胞・液体）の後方が明るくなる現象<br>
+          陰影：透過性の悪い構造（結石・骨・気体）の後方が暗くなる現象<br>
+          →「前方に何があるか」で後方の見え方が決まると覚える
+        </div>
+        <div class="highlight-box info" style="margin-top:10px;">
+          <strong>複雑嚢胞の悪性示唆所見（ACUITY分類など参考）：</strong><br>
+          ① 内部の隔壁が厚い（>3mm）<br>
+          ② 充実性成分・乳頭状突起を伴う<br>
+          ③ 壁が不整・肥厚<br>
+          ④ カラードプラで内部に血流
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-block">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="highlight-box warn">
+          嚢胞内に古い血液・壊死組織・コレステロール結晶などが混入すると、完全な無エコーではなく内部に低〜混在エコーを呈する「複雑嚢胞」となる。装置アーチファクトによる偽エコーとの鑑別も重要（プローブ角度変更・圧迫で消えるかを確認）。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLAUDE SUPPLEMENT -->
+  <div class="supplement">
+    <h3>💡 Claude補足</h3>
+
+    <div class="supplement-item">
+      <strong>D4.41–D4.45 エコー輝度の相対性</strong>
+      <p>NotebookLMの解説は正確ですが、重要な補足として：エコー輝度（無・低・等・高）はすべて「相対的な比較概念」です。脂肪肝（肝臓が高エコー化）では、正常では等エコーに見える腎臓が相対的に低エコーに見えます。このため、同一画面内の参照臓器を意識した評価が不可欠です。国際的には腎皮質を低エコーの参照基準として用いることが多いです。</p>
+    </div>
+
+    <div class="supplement-item">
+      <strong>D4.49 後方エコー増強の過信に注意</strong>
+      <p>後方エコー増強は嚢胞性診断の重要根拠ですが、超音波の減衰特性が組織ごとに異なるため、含水率の高い充実性腫瘍（粘液産生腫瘍など）でも後方増強が見られることがあります。後方増強のみで「嚢胞性＝良性」と即断せず、内部エコーパターン・壁・血流も含めた総合評価を行うことが推奨されます。</p>
+    </div>
+
+    <div class="supplement-item">
+      <strong>D4.48 Lung hepatization（肺の実質化）の実用的意義</strong>
+      <p>POCUSにおいて、本来エコーが入らない肺野に実質臓器（肝臓）と同様のエコーパターンが見られる所見は、重症肺炎や無気肺の確定的な所見として非常に重要です。超音波では通常X線では見えにくいS6/S10領域の含気消失（肺実質化）を直接可視化できる点が臨床上大きなメリットです。</p>
+    </div>
+
+    <div class="supplement-item">
+      <strong>D4.44 等エコー病変と他モダリティの使い分け</strong>
+      <p>等エコー血栓の評価では、グレースケール（Bモード）よりもカラードプラ・パルスドプラによる血流評価が診断感度を大きく向上させます。DVT診断では圧迫法（compression ultrasonography）が標準的手技として確立しており、POCUSの文脈でも習熟が求められます。</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>POCUS—LOOP | Ch08 エコー輝度・組織性状</p>
+  <p>D4.41 無エコー ／ D4.42 高エコー ／ D4.43 低エコー ／ D4.44 等エコー ／ D4.45 混在エコー<br>
+     D4.46 均質 ／ D4.47 不均質 ／ D4.48 実質性 ／ D4.49 嚢胞性</p>
+  <p style="margin-top:8px;">参考：Hoppmann et al. <em>Point-of-Care Ultrasound</em> 2022</p>
+</footer>
+
+<script>
+function toggle(id) {
+  const item = document.getElementById(id);
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>

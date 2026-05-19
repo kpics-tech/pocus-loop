@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch08 問題集 エコー輝度・組織性状 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --surface: #ffffff;
+    --surface2: #faf8f4;
+    --border: #e2ddd4;
+    --text-primary: #1c1a16;
+    --text-secondary: #5c5648;
+    --text-muted: #9c9285;
+    --accent: #2d6a4f;
+    --accent-light: #d8f3dc;
+    --accent2: #b5451b;
+    --accent2-light: #fce4dc;
+    --accent3: #1d4e89;
+    --accent3-light: #dce8f7;
+    --correct: #065f46;
+    --correct-bg: #d1fae5;
+    --wrong: #7f1d1d;
+    --wrong-bg: #fee2e2;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--text-primary);
+    color: #fff;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .logo span { color: #74c69d; }
+  .back-link {
+    font-size: 0.8rem;
+    color: #aaa;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: #fff; }
+
+  /* ECHO STRIP */
+  .echo-strip {
+    display: flex;
+    height: 6px;
+    width: 100%;
+  }
+  .echo-strip div { flex: 1; }
+
+  /* HERO */
+  .hero {
+    background: var(--text-primary);
+    color: #fff;
+    padding: 40px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(181,69,27,0.2) 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 30%, rgba(45,106,79,0.2) 0%, transparent 55%);
+  }
+  .hero-inner { position: relative; max-width: 700px; margin: 0 auto; }
+  .chapter-badge {
+    display: inline-block;
+    background: rgba(116,198,157,0.2);
+    border: 1px solid rgba(116,198,157,0.5);
+    color: #74c69d;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+  .hero p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* FILTER TABS */
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 7px 18px;
+    border-radius: 24px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-secondary);
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--text-primary);
+    color: #fff;
+    border-color: var(--text-primary);
+  }
+  .filter-btn.beginner.active { background: #065f46; border-color: #065f46; }
+  .filter-btn.intermediate.active { background: #1d4e89; border-color: #1d4e89; }
+  .filter-btn.advanced.active { background: #7b1d1d; border-color: #7b1d1d; }
+
+  /* QUIZ CARD */
+  .quiz-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+  .quiz-card:hover { box-shadow: var(--shadow-lg); }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px 14px;
+  }
+
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 28px;
+  }
+
+  .diff-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .diff-badge.beginner { background: #d1fae5; color: #065f46; }
+  .diff-badge.intermediate { background: #dce8f7; color: #1d4e89; }
+  .diff-badge.advanced { background: #fee2e2; color: #7f1d1d; }
+
+  .d4-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .quiz-body { padding: 0 22px 20px; }
+
+  .q-text {
+    font-size: 0.97rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  /* CHOICES */
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .choice-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface2);
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--text-primary);
+  }
+  .choice-btn .choice-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    min-width: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .choice-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: var(--correct);
+    font-weight: 500;
+  }
+  .choice-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: var(--wrong);
+  }
+  .choice-btn.dim {
+    opacity: 0.45;
+  }
+  .choice-btn:disabled { cursor: default; }
+
+  /* EXPLANATION */
+  .explanation {
+    display: none;
+    background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+    border-radius: 10px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--accent);
+    margin-top: 12px;
+  }
+  .explanation.show { display: block; }
+  .explanation.wrong-exp {
+    background: linear-gradient(135deg, #fff8f6, #fef2ee);
+    border-left-color: var(--accent2);
+  }
+
+  .exp-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .exp-header.wrong-h { color: var(--accent2); }
+
+  .exp-correct-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    background: var(--correct-bg);
+    color: var(--correct);
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+
+  .exp-text {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+  }
+  .exp-text strong { color: var(--text-primary); }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    margin-bottom: 28px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #52b788);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  /* RESET BTN */
+  .reset-btn {
+    display: block;
+    margin: 32px auto 0;
+    padding: 12px 32px;
+    background: var(--text-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .reset-btn:hover { opacity: 0.8; }
+
+  /* SCORE CARD */
+  .score-card {
+    display: none;
+    background: linear-gradient(135deg, #1c1a16, #2d2a24);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .score-card.show { display: block; }
+  .score-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    color: #74c69d;
+    margin: 12px 0;
+  }
+
+  footer {
+    background: var(--text-primary);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 600px) {
+    .quiz-header { padding: 14px 16px 10px; }
+    .quiz-body { padding: 0 16px 16px; }
+    .stats-bar { gap: 20px; }
+    main { padding: 24px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">POCUS<span>—</span>LOOP</div>
+  <a href="../index.html" class="back-link">← 目次に戻る</a>
+</header>
+
+<div class="echo-strip">
+  <div style="background:#0a0a0a;"></div>
+  <div style="background:#2a2a2a;"></div>
+  <div style="background:#555;"></div>
+  <div style="background:#888;"></div>
+  <div style="background:#bbb;"></div>
+  <div style="background:#e0d8c0;"></div>
+  <div style="background:#f5f0e0;"></div>
+  <div style="background:#fffdf5;"></div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="chapter-badge">Ch08 · D4.41–D4.49 · 問題集</div>
+    <h1>エコー輝度・組織性状</h1>
+    <p>選択肢をクリックして答え合わせ。全問挑戦しよう。</p>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num" id="total-count">24</span>
+    <span class="stat-label">総問題数</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="answered-count">0</span>
+    <span class="stat-label">回答済み</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="correct-count">0</span>
+    <span class="stat-label">正解数</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="score-pct">—</span>
+    <span class="stat-label">正答率</span>
+  </div>
+</div>
+
+<main>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>進捗</span>
+      <span id="progress-text">0 / 24</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-btn active" onclick="filterQuiz('all', this)">すべて</button>
+    <button class="filter-btn beginner" onclick="filterQuiz('beginner', this)">初級</button>
+    <button class="filter-btn intermediate" onclick="filterQuiz('intermediate', this)">中級</button>
+    <button class="filter-btn advanced" onclick="filterQuiz('advanced', this)">上級</button>
+  </div>
+
+  <div class="score-card" id="score-card">
+    <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);letter-spacing:0.1em;">SCORE</p>
+    <div class="score-num" id="final-score">—</div>
+    <p style="color:rgba(255,255,255,0.6);">全問回答完了！おつかれさまでした。</p>
+  </div>
+
+  <!-- ============================
+       Q1–Q24 問題群
+  ============================= -->
+
+  <!-- Q1 -->
+  <div class="quiz-card" data-diff="beginner">
+    <div class="quiz-header">
+      <span class="q-num">Q1</span>
+      <span class="diff-badge beginner">初級</span>
+      <span class="d4-tag">D4.41</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">超音波画像で「無エコー（anechoic）」と表示されるのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','A')"><span class="choice-label">A</span> 骨の表面</button>
+        <button class="choice-btn" onclick="answer(this,'B','A')"><span class="choice-label">B</span> 膀胱内の尿</button>
+        <button class="choice-btn" onclick="answer(this,'C','A')"><span class="choice-label">C</span> 肝臓の実質</button>
+        <button class="choice-btn" onclick="answer(this,'D','A')"><span class="choice-label">D</span> 皮下脂肪</button>
+      </div>
+      <div class="explanation" id="exp-q1">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：B — 膀胱内の尿</span>
+        <p class="exp-text">液体（尿）は均一な媒質であり、内部に音響インピーダンスの差がないため、超音波はほとんど反射されずに透過します。反射波が探触子に戻らないため、画像上では<strong>真っ黒（無エコー）</strong>として描出されます。骨は高エコー（音響陰影を伴う）、肝臓実質は低〜中等度エコー、皮下脂肪は高エコーです。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-card" data-diff="beginner">
+    <div class="quiz-header">
+      <span class="q-num">Q2</span>
+      <span class="diff-badge beginner">初級</span>
+      <span class="d4-tag">D4.42</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">超音波画像で「高エコー（hyperechoic）」として白く描出されるのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-label">A</span> 筋肉</button>
+        <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-label">B</span> 血栓（新鮮）</button>
+        <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-label">C</span> 胆石</button>
+        <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-label">D</span> 腹水</button>
+      </div>
+      <div class="explanation" id="exp-q2">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：C — 胆石</span>
+        <p class="exp-text">胆石は組成が硬く、周囲の胆汁（無エコー）との音響インピーダンス差が非常に大きいため、強い反射を生じ<strong>高エコー（白く）</strong>に描出されます。また典型的に後方に音響陰影（黒い帯）を伴います。筋肉は低〜中エコー、新鮮血栓は低エコー、腹水は無エコーです。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-card" data-diff="beginner">
+    <div class="quiz-header">
+      <span class="q-num">Q3</span>
+      <span class="diff-badge beginner">初級</span>
+      <span class="d4-tag">D4.49</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">典型的な単純嚢胞（simple cyst）の超音波所見の組み合わせとして正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-label">A</span> 内部高エコー・音響陰影あり</button>
+        <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-label">B</span> 内部無エコー・後方エコー増強あり</button>
+        <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-label">C</span> 内部低エコー・後方エコー増強なし</button>
+        <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-label">D</span> 内部混在エコー・音響陰影あり</button>
+      </div>
+      <div class="explanation" id="exp-q3">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：B</span>
+        <p class="exp-text">単純嚢胞の3徴：①<strong>境界が平滑で壁が薄い</strong>、②<strong>内部が無エコー</strong>（液体のため）、③<strong>後方エコー増強</strong>（液体が音波をほとんど減衰させないため、後方が明るくなる）。音響陰影は結石・骨など強反射体の後方に生じる現象で、嚢胞では見られません。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-card" data-diff="beginner">
+    <div class="quiz-header">
+      <span class="q-num">Q4</span>
+      <span class="diff-badge beginner">初級</span>
+      <span class="d4-tag">D4.46</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">正常な肝臓実質のエコー性状として最も適切なのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-label">A</span> 無エコー・均質</button>
+        <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-label">B</span> 高エコー・不均質</button>
+        <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-label">C</span> 低〜中エコー・均質</button>
+        <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-label">D</span> 混在エコー・不均質</button>
+      </div>
+      <div class="explanation" id="exp-q4">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：C</span>
+        <p class="exp-text">正常肝臓は細胞・線維・血管が均一に分布した実質臓器であり、超音波では<strong>低〜中エコー（灰色）で均質</strong>に描出されます。脂肪肝では脂肪滴の増加により高エコー化し、均質性が保たれる場合と不均質になる場合があります。不均質化や混在エコーは炎症・腫瘍・壊死などの病的プロセスを示唆します。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-card" data-diff="beginner">
+    <div class="quiz-header">
+      <span class="q-num">Q5</span>
+      <span class="diff-badge beginner">初級</span>
+      <span class="d4-tag">D4.48</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">「Lung hepatization（肺の実質化）」とはどのような所見か。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-label">A</span> 肺が黒く無エコーに見える所見</button>
+        <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-label">B</span> 肺に石灰化が生じて白く見える所見</button>
+        <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-label">C</span> 肺に嚢胞が形成される所見</button>
+        <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-label">D</span> 正常肺が実質臓器（肝臓）のように灰色のエコーを呈する所見</button>
+      </div>
+      <div class="explanation" id="exp-q5">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：D</span>
+        <p class="exp-text">正常肺は含気しているため、超音波は胸膜面で反射され内部は描出できません。しかし肺炎・無気肺・肺挫傷などで肺の含気が消失すると、肺実質が固形（実質）化し、<strong>肝臓のような均質な低〜中エコーの灰色像</strong>として描出されます。これをLung hepatizationと呼び、肺炎・無気肺の診断に有用な重要所見です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q6</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.41 / D4.42</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">「エコーフリースペース（echo-free space）」と「音響陰影（acoustic shadow）」について正しい記述はどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-label">A</span> どちらも液体が存在することを示す</button>
+        <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-label">B</span> どちらも強反射体の後方に生じる</button>
+        <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-label">C</span> 音響陰影は液体そのものを示し、エコーフリースペースはアーチファクトである</button>
+        <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-label">D</span> エコーフリースペースは液体そのものを示し、音響陰影は強反射体後方に音が届かないアーチファクトである</button>
+      </div>
+      <div class="explanation" id="exp-q6">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：D</span>
+        <p class="exp-text"><strong>エコーフリースペース</strong>：液体（無エコー域）そのもの。腹水・嚢胞・血管内腔などが該当する実体。<br><strong>音響陰影</strong>：結石・骨・空気など強反射体の後方で超音波が届かないために生じる<strong>アーチファクト（人工産物）</strong>。前方の高エコー反射体と対になって出現する点が鑑別のポイント。両者とも画像上は「黒い領域」として見えるが、成因と解釈が全く異なる。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q7</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.44</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">等エコー（isoechoic）の病変を検出するために有用な手技・所見として最も適切でないのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','A')"><span class="choice-label">A</span> 輝度（グレースケール）の差のみによる評価</button>
+        <button class="choice-btn" onclick="answer(this,'B','A')"><span class="choice-label">B</span> カラードプラによる血流評価</button>
+        <button class="choice-btn" onclick="answer(this,'C','A')"><span class="choice-label">C</span> 圧迫法による非圧縮性の確認</button>
+        <button class="choice-btn" onclick="answer(this,'D','A')"><span class="choice-label">D</span> 形態の歪み・辺縁のハローの評価</button>
+      </div>
+      <div class="explanation" id="exp-q7">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：A</span>
+        <p class="exp-text">等エコー病変は周囲組織と<strong>輝度差がない</strong>ため、グレースケールのみの評価では検出が困難です（これが最も有用でない手技）。検出に有用なのは：①<strong>カラードプラ</strong>（血流途絶や異常血流）、②<strong>圧迫法</strong>（DVT評価：静脈が圧迫で潰れない→血栓）、③<strong>形態変化・ハロー</strong>（輝度差でなく形態差に着目）です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q8</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.43 / D4.46</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">脂肪肝の患者を超音波検査した際に起こりうる変化として正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-label">A</span> 肝臓が低エコーに見え、腎臓が相対的に高エコーに見える</button>
+        <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-label">B</span> 肝臓が無エコーに見える</button>
+        <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-label">C</span> 肝臓が高エコーに見え、腎臓が相対的に低エコーに見える</button>
+        <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-label">D</span> 腎臓も肝臓と同様に高エコーになる</button>
+      </div>
+      <div class="explanation" id="exp-q8">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：C</span>
+        <p class="exp-text">脂肪肝では肝細胞内に脂肪滴が蓄積し、脂肪と組織界面での後方散乱が増加するため肝臓が<strong>高エコー（白く）</strong>に見えます。腎臓自体の性質は変化しませんが、肝臓が明るくなる分、相対的に腎皮質が<strong>低エコー（暗く）</strong>に見えます（肝腎コントラスト）。これがエコー輝度の「相対性」の重要な臨床例であり、肝腎コントラストは脂肪肝の診断指標として使用されます。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q9</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.47</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">卵巣腫瘍の超音波所見で悪性を最も強く示唆するのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-label">A</span> 内部が均質な無エコー・単房性</button>
+        <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-label">B</span> 壁が薄く滑らか・後方エコー増強あり</button>
+        <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-label">C</span> 内部が高エコーで均質・境界明瞭</button>
+        <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-label">D</span> 内部に充実性（実質性）の部分があり、カラードプラで血流を伴う</button>
+      </div>
+      <div class="explanation" id="exp-q9">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：D</span>
+        <p class="exp-text">卵巣腫瘍の悪性示唆所見（複合所見）：①<strong>充実性（実質性）部分の存在</strong>、②<strong>内部血流（カラードプラ）</strong>、③隔壁の肥厚（>3mm）、④壁の不整・乳頭状突起、⑤腹水の合併。AおよびBは単純嚢胞（良性）の典型所見。内部高エコーで均質な単発病変は皮様嚢腫（良性テラトーマ）を含め鑑別が必要ですが、血流の有無が重要な分岐点となります。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q10</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.49</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">「後方エコー増強（posterior acoustic enhancement）」が生じる主な理由はどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-label">A</span> 強反射体が前方にあり、後方への音の透過が遮断されるから</button>
+        <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-label">B</span> 液体（嚢胞）は超音波を減衰させにくいため、通過後も音波エネルギーが保持されるから</button>
+        <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-label">C</span> 探触子が深部に向けて超音波出力を強めているから</button>
+        <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-label">D</span> 深部のゲイン（TGC）を自動補正する装置機能が過剰に働くから</button>
+      </div>
+      <div class="explanation" id="exp-q10">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：B</span>
+        <p class="exp-text">液体（嚢胞内容）は超音波エネルギーをほとんど吸収・散乱しません。そのため嚢胞を通過した音波は周囲組織を通ってきた音波に比べてエネルギーが残存し、嚢胞直下の組織からの反射が<strong>周囲より明るく</strong>描出されます。AはTGCの作用で一部補正されますが、後方増強の主因は液体の低減衰特性です。Aは音響陰影の説明、DはTGCが後方増強を「作る」のではなく、自然現象です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q11</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.45</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">皮様嚢腫（成熟奇形腫/テラトーマ）の超音波所見として正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-label">A</span> 内部は均質な無エコー・後方エコー増強あり</button>
+        <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-label">B</span> 内部は均質な低エコー・音響陰影あり</button>
+        <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-label">C</span> 内部は毛髪・脂肪・骨などを含む混在エコー（不均質）</button>
+        <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-label">D</span> 内部は均質な高エコー・境界不明瞭</button>
+      </div>
+      <div class="explanation" id="exp-q11">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：C</span>
+        <p class="exp-text">皮様嚢腫（成熟奇形腫）は毛髪・脂肪・骨・歯牙組織などの<strong>三胚葉由来の成分が混在</strong>する腫瘍です。これらの異なる音響特性を持つ成分が内部で混在するため、超音波では<strong>混在エコー（不均質）</strong>として描出されます。高輝度の脂肪成分、毛髪による特徴的なエコー、骨による音響陰影など多彩な所見が一つの腫瘍内に共存します。良性腫瘍ですが、混在エコー＝悪性とは限らない代表例です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q12</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.41 / D4.43</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">超音波装置のゲイン設定に関する記述で正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-label">A</span> ゲインを上げすぎても診断には影響しない</button>
+        <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-label">B</span> ゲインを下げすぎると本来エコーがある領域が無エコーに見え、偽の所見を作る</button>
+        <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-label">C</span> TGC（Time Gain Compensation）は近距離の減衰を補正する機能である</button>
+        <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-label">D</span> ゲインを上げると全ての組織が均質に見えるようになる</button>
+      </div>
+      <div class="explanation" id="exp-q12">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：B</span>
+        <p class="exp-text">ゲインが<strong>低すぎる</strong>と本来エコーがある組織が黒く（無エコーに）映り、病変の見落しや偽の液体貯留診断につながります。逆にゲインが<strong>高すぎる</strong>と無エコー領域（嚢胞・血管）に偽エコーが混入し、液体と固体の鑑別が困難になります。TGCは<strong>深部</strong>の超音波減衰を補正するもので、近距離ではなく深部を補正します（Cが誤り）。均質に見えるようにはなりません（Dが誤り）。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q13</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.47</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">精索捻転（testicular torsion）の超音波所見で、健側と比較して患側精巣に最も多く見られる変化はどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-label">A</span> 均質な高エコー化</button>
+        <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-label">B</span> 均質な無エコー化</button>
+        <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-label">C</span> 内部エコーの不均質化</button>
+        <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-label">D</span> 音響陰影の出現</button>
+      </div>
+      <div class="explanation" id="exp-q13">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：C</span>
+        <p class="exp-text">精索捻転では血流途絶により精巣組織が虚血・壊死に陥ります。これにより精巣内部のエコー均質性が失われ、<strong>不均質な内部エコー</strong>として描出されます。健側との比較（両側描出）が診断の基本手順です。カラードプラでは患側の血流減少・消失が見られます。音響陰影は結石・石灰化で見られる所見で、捻転とは無関係です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q14</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.49</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">子宮内膜症性嚢胞（チョコレート嚢胞）の典型的な超音波所見はどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-label">A</span> 内部完全無エコー・壁が非常に薄い単純嚢胞</button>
+        <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-label">B</span> 境界明瞭・内部に微細な散乱エコーがびまん性に分布する嚢胞（ground glass appearance）</span></button>
+        <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-label">C</span> 内部に高エコーの石灰化と音響陰影を伴う腫瘤</button>
+        <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-label">D</span> 内部均質な実質性腫瘤・カラードプラで豊富な血流</button>
+      </div>
+      <div class="explanation" id="exp-q14">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：B</span>
+        <p class="exp-text">子宮内膜症性嚢胞は古い出血（ヘモジデリン・変性血液成分）を内部に貯留するため、<strong>境界明瞭で内部に微細な低輝度散乱エコーがびまん性に分布する「すりガラス状（ground glass）」の所見</strong>を呈します。完全な無エコーでなく、均一な低輝度内部エコーがあることが単純嚢胞との鑑別点です。しばしば両側性で、月経歴・骨盤痛との臨床的関連を確認することが重要です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="quiz-card" data-diff="intermediate">
+    <div class="quiz-header">
+      <span class="q-num">Q15</span>
+      <span class="diff-badge intermediate">中級</span>
+      <span class="d4-tag">D4.42</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">心膜下脂肪（pericardial fat pad）を心嚢液と誤認しないための鑑別ポイントとして正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-label">A</span> 心膜下脂肪は高エコー・均質なので容易に鑑別できる</button>
+        <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-label">B</span> 心膜下脂肪は収縮期に消失し、拡張期に増大する</button>
+        <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-label">C</span> 心膜下脂肪は心膜の内側（右室前壁側）に限局し、後壁には回り込まない</button>
+        <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-label">D</span> 心膜下脂肪はカラードプラで血流が確認できる</button>
+      </div>
+      <div class="explanation" id="exp-q15">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：C</span>
+        <p class="exp-text">心膜下脂肪（pericardial fat pad）の鑑別ポイント：<br>①<strong>分布が右室前壁側に限局</strong>し、後壁・側壁・房室間溝には回り込まない<br>②エコー性状は低〜中程度のエコー（無エコーではない）<br>③心周期で大きく変化しない<br>一方、心嚢液はすべての心腔に均等に分布し、右室前壁だけに限局することはまれです。大量心嚢液では後壁にも確認できます。脂肪は血流（D）を持たず、エコー性は均質な無エコーではありません（A）。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="quiz-card" data-diff="advanced">
+    <div class="quiz-header">
+      <span class="q-num">Q16</span>
+      <span class="diff-badge advanced">上級</span>
+      <span class="d4-tag">D4.41–D4.49</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">【臨床シナリオ】救急外来に腹痛・発熱の30歳女性が搬入された。超音波検査で右卵巣に5cm大の腫瘤を認め、内部は均質な低輝度散乱エコーがびまん性に分布し、境界は明瞭。カラードプラで内部に血流なし。月経既往に子宮内膜症の診断歴あり。最も考えられる診断はどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-label">A</span> 卵巣癌（悪性）</button>
+        <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-label">B</span> 皮様嚢腫（成熟奇形腫）</button>
+        <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-label">C</span> 子宮内膜症性嚢胞（チョコレート嚢胞）</button>
+        <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-label">D</span> 単純性卵巣嚢胞</button>
+      </div>
+      <div class="explanation" id="exp-q16">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：C</span>
+        <p class="exp-text">本症例の所見：①境界明瞭、②内部に均質な低輝度散乱エコー（ground glass）、③カラードプラで内部血流なし、④子宮内膜症の既往→これらは<strong>子宮内膜症性嚢胞（チョコレート嚢胞）</strong>の典型像。卵巣癌（A）は充実性成分・内部血流・腹水を伴いやすい。皮様嚢腫（B）は毛髪・脂肪・骨成分による<strong>混在エコー</strong>が特徴。単純嚢胞（D）は<strong>完全な無エコー</strong>で散乱エコーがない。子宮内膜症の既往＋ground glass echoが本症例の診断鍵です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="quiz-card" data-diff="advanced">
+    <div class="quiz-header">
+      <span class="q-num">Q17</span>
+      <span class="diff-badge advanced">上級</span>
+      <span class="d4-tag">D4.44</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">【臨床シナリオ】下肢腫脹・疼痛の60歳男性。左大腿静脈を超音波で観察したが、グレースケール（Bモード）では内腔が均質に見え、明確な内部エコーを確認できない。深部静脈血栓症（DVT）を除外するための次の最適な手技の組み合わせはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-label">A</span> ゲインを最大に上げてBモードのみで再評価</button>
+        <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-label">B</span> プローブを変更してBモードのみで再評価</button>
+        <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-label">C</span> カラードプラのみで血流評価</button>
+        <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-label">D</span> 圧迫法（compression test）とカラードプラを組み合わせた評価</button>
+      </div>
+      <div class="explanation" id="exp-q17">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：D</span>
+        <p class="exp-text">等エコー血栓はBモードでは血液と区別がつかず見落とされやすいことが知られています。DVT診断の標準的アプローチは：<br>①<strong>圧迫法（compression ultrasonography）</strong>：プローブで静脈を圧迫し、血栓があると圧縮されない（non-compressible）→DVT陽性<br>②<strong>カラードプラ</strong>：血流の途絶・充填欠損を確認<br>この2手技の組み合わせが最も感度・特異度が高く、Bモードのみ（A・B）は等エコー血栓の見落としリスクがあります。カラードプラ単独（C）では偽陰性が生じる場合があります。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="quiz-card" data-diff="advanced">
+    <div class="quiz-header">
+      <span class="q-num">Q18</span>
+      <span class="diff-badge advanced">上級</span>
+      <span class="d4-tag">D4.48</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">【臨床シナリオ】発熱・呼吸困難の75歳女性。胸部X線で右下葉に浸潤影。POCUSで右下肺野を観察すると、通常見られない「肝臓に似た灰色の均質なエコー」が見られた。この超音波所見を何と呼ぶか、また何を示唆するか。正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-label">A</span> Aライン：正常肺の所見</button>
+        <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-label">B</span> Bライン：間質性肺疾患または肺水腫</button>
+        <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-label">C</span> 胸水：液体貯留による無エコー</button>
+        <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-label">D</span> Lung hepatization（肺の実質化）：肺炎・無気肺による含気消失</button>
+      </div>
+      <div class="explanation" id="exp-q18">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：D</span>
+        <p class="exp-text">正常肺は含気のため超音波が内部に入れず、胸膜面のみが描出されます（Aライン）。しかし肺炎・無気肺など含気消失が起きると肺実質が固形（実質性）となり、<strong>肝臓に類似した均質な灰色のエコーパターン（Lung hepatization、肺の実質化）</strong>として観察されます。本症例は高齢・発熱・呼吸困難＋X線の浸潤影と矛盾せず、肺炎による肺実質化と判断されます。Bラインは彗星尾状の垂直の高エコー線で間質性変化を示します。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="quiz-card" data-diff="advanced">
+    <div class="quiz-header">
+      <span class="q-num">Q19</span>
+      <span class="diff-badge advanced">上級</span>
+      <span class="d4-tag">D4.42 / D4.49</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">超音波で「前方に高エコーの構造物＋後方に黒い帯状陰影」と「無エコー構造物＋後方エコー増強」の2パターンが見られた場合、それぞれ最も考えられるのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-label">A</span> 前者：嚢胞、後者：結石</button>
+        <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-label">B</span> 前者：血管、後者：脂肪腫</button>
+        <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-label">C</span> 前者：結石（音響陰影）、後者：嚢胞（後方エコー増強）</button>
+        <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-label">D</span> 前者：肝臓、後者：筋肉</button>
+      </div>
+      <div class="explanation" id="exp-q19">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：C</span>
+        <p class="exp-text"><strong>パターン1（高エコー＋後方陰影）</strong>：前方の結石・骨・石灰化などの強反射体が音波の大部分を反射するため、後方に音波が届かず黒い帯（音響陰影）が生じる。→結石・石灰化の典型像。<br><strong>パターン2（無エコー＋後方増強）</strong>：前方の液体（嚢胞）が音波をほとんど減衰させないため、後方には周囲より強い音波が届き明るい帯（後方エコー増強）が生じる。→嚢胞・液体貯留の典型像。<br>この2パターンは超音波の基本アーチファクトとして、病変の性状推定に非常に重要です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="quiz-card" data-diff="advanced">
+    <div class="quiz-header">
+      <span class="q-num">Q20</span>
+      <span class="diff-badge advanced">上級</span>
+      <span class="d4-tag">D4.46 / D4.47</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">胎盤の均質性についての記述で正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-label">A</span> 胎盤は全妊娠期間を通じて均質なエコーを呈する</button>
+        <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-label">B</span> 妊娠初期〜中期は均質なエコーを呈するが、末期には成熟に伴い不均質化することがある</button>
+        <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-label">C</span> 胎盤は常に不均質であり均質に見えることはない</button>
+        <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-label">D</span> 胎盤の不均質化は流産の唯一の診断根拠となる</button>
+      </div>
+      <div class="explanation" id="exp-q20">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：B</span>
+        <p class="exp-text">胎盤は妊娠初期から中期にかけて<strong>均質な均一エコー輝度</strong>として描出されます（Grannum分類 Grade 0〜I）。妊娠末期（34週以降）には胎盤が成熟し、石灰化・無エコー域などが出現して<strong>不均質化</strong>します（Grade II〜III）。異常な不均質化（胎盤遺残・癒着胎盤）では不整な高エコーや無エコー域の混在が見られますが、胎盤の不均質化のみが流産の唯一の診断根拠にはなりません（D が誤り）。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="quiz-card" data-diff="advanced">
+    <div class="quiz-header">
+      <span class="q-num">Q21</span>
+      <span class="diff-badge advanced">上級</span>
+      <span class="d4-tag">D4.41 / D4.43</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">スライス幅アーチファクト（slice thickness artifact）の説明で正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-label">A</span> 深部の構造が本来より高エコーに見えるアーチファクト</button>
+        <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-label">B</span> 嚢胞（無エコー）の内部に周囲組織のエコーが混入して見える偽エコー</button>
+        <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-label">C</span> 高エコーの結石の後方が明るく見えるアーチファクト</button>
+        <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-label">D</span> 均質な組織が不均質に見えるゲインの過剰設定</button>
+      </div>
+      <div class="explanation" id="exp-q21">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：B</span>
+        <p class="exp-text">スライス幅アーチファクトは、超音波ビームが厚さ（スライス幅）を持つため、嚢胞（無エコー）と隣接する実質組織が同一平面に取り込まれてしまうことで生じます。結果として<strong>本来無エコーであるはずの嚢胞内部に周囲の実質エコーが混入して見える</strong>偽エコーです。これにより嚢胞が「複雑嚢胞」に誤診されるリスクがあります。プローブ角度を変えると消えることが多いため、体位変換や角度変更で確認します。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="quiz-card" data-diff="advanced">
+    <div class="quiz-header">
+      <span class="q-num">Q22</span>
+      <span class="diff-badge advanced">上級</span>
+      <span class="d4-tag">D4.48 / D4.49</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">実質性病変と嚢胞性病変を鑑別する際の超音波所見の組み合わせとして正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-label">A</span> 実質性：後方エコー増強あり、嚢胞性：内部エコーあり</button>
+        <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-label">B</span> 実質性：境界平滑・内部無エコー、嚢胞性：境界不整・内部エコーあり</button>
+        <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-label">C</span> 実質性：内部エコーあり・後方エコー増強なし、嚢胞性：内部無エコー・後方エコー増強あり</button>
+        <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-label">D</span> 実質性と嚢胞性は超音波では鑑別できない</button>
+      </div>
+      <div class="explanation" id="exp-q22">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：C</span>
+        <p class="exp-text">超音波による実質性・嚢胞性の基本鑑別：<br><strong>実質性</strong>：組織成分で充実→内部に散乱エコーあり（灰色）、液体と違い音波を減衰するので後方エコー増強なし<br><strong>嚢胞性</strong>：液体充填→内部無エコー（黒）、液体の低減衰特性により後方エコー増強あり、境界平滑<br>「後方エコー増強の有無」が最大の鑑別点です。ただし含水率の高い実質腫瘍では後方増強が見られることがあるため（粘液産生腫瘍など）、内部エコーと合わせた総合評価が必要です。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="quiz-card" data-diff="advanced">
+    <div class="quiz-header">
+      <span class="q-num">Q23</span>
+      <span class="diff-badge advanced">上級</span>
+      <span class="d4-tag">D4.41–D4.49 総合</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">【臨床シナリオ】外傷後に腹部超音波（FAST）を施行した40歳男性。モリソン窩（肝腎間）に無エコー領域を認めた。この所見の解釈として最も適切なのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-label">A</span> 腎臓の嚢胞が偶然発見された</button>
+        <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-label">B</span> 正常所見である</button>
+        <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-label">C</span> 肝臓の実質損傷を意味する</button>
+        <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-label">D</span> 腹腔内出血（血腹症）を示唆する異常所見</button>
+      </div>
+      <div class="explanation" id="exp-q23">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：D</span>
+        <p class="exp-text">FAST（Focused Assessment with Sonography for Trauma）では、正常なモリソン窩（肝腎間隙）に液体（無エコー域）は存在しません。外傷後にこの部位に<strong>無エコー領域</strong>が出現することは、<strong>腹腔内出血（血腹症）</strong>の強いサインです。出血は血液（無エコー〜低エコー）として描出されます。肝臓の実質損傷（C）は肝臓内部の不均質エコーとして見られますが、モリソン窩の液体はむしろ血腹症のサインです。外傷文脈で「本来あるべきでない場所の無エコー域」＝出血として対応します。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="quiz-card" data-diff="advanced">
+    <div class="quiz-header">
+      <span class="q-num">Q24</span>
+      <span class="diff-badge advanced">上級</span>
+      <span class="d4-tag">D4.42 / D4.47</span>
+    </div>
+    <div class="quiz-body">
+      <p class="q-text">急性胆嚢炎の超音波所見の組み合わせとして正しいのはどれか。</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-label">A</span> 胆嚢壁の菲薄化・内部均質な無エコー・音響陰影なし</button>
+        <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-label">B</span> 胆嚢壁の肥厚・多層構造（striation）・胆石（高エコー＋音響陰影）・Sonographic Murphy sign</button>
+        <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-label">C</span> 胆嚢壁の均質な低エコー・内部に後方エコー増強あり</button>
+        <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-label">D</span> 胆嚢壁が高エコー・均質・胆汁は混在エコー</span></button>
+      </div>
+      <div class="explanation" id="exp-q24">
+        <div class="exp-header">✅ 正解</div>
+        <span class="exp-correct-label">正解：B</span>
+        <p class="exp-text">急性胆嚢炎の超音波所見：<br>①<strong>胆嚢壁肥厚</strong>（>3mm）<br>②<strong>壁の多層構造（striation）</strong>：浮腫による内外層の不均質な層状構造（不均質所見）<br>③<strong>胆石</strong>：高エコー＋後方音響陰影（結石の特徴）<br>④<strong>Sonographic Murphy sign</strong>：プローブで胆嚢を圧迫した際の最大圧痛（感度高）<br>⑤胆嚢周囲の液体貯留（無エコー域）<br>これらの組み合わせが急性胆嚢炎の診断根拠として重要です。壁菲薄化（A）は正常胆嚢の所見です。</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">🔄 リセットしてやり直す</button>
+
+</main>
+
+<footer>
+  <p>POCUS—LOOP | Ch08 エコー輝度・組織性状 — 問題集</p>
+  <p>D4.41 無エコー ／ D4.42 高エコー ／ D4.43 低エコー ／ D4.44 等エコー ／ D4.45 混在エコー<br>
+     D4.46 均質 ／ D4.47 不均質 ／ D4.48 実質性 ／ D4.49 嚢胞性</p>
+  <p style="margin-top:8px;">参考：Hoppmann et al. <em>Point-of-Care Ultrasound</em> 2022</p>
+</footer>
+
+<script>
+  const TOTAL = 24;
+  let answered = 0;
+  let correct = 0;
+  const answeredSet = new Set();
+
+  function answer(btn, chosen, correctAns) {
+    const card = btn.closest('.quiz-card');
+    const qIdx = [...document.querySelectorAll('.quiz-card')].indexOf(card);
+    if (answeredSet.has(qIdx)) return;
+    answeredSet.add(qIdx);
+
+    const buttons = card.querySelectorAll('.choice-btn');
+    const isCorrect = chosen === correctAns;
+
+    buttons.forEach(b => {
+      b.disabled = true;
+      const label = b.querySelector('.choice-label').textContent;
+      if (label === correctAns) {
+        b.classList.add('correct');
+      } else if (label === chosen && !isCorrect) {
+        b.classList.add('wrong');
+      } else {
+        b.classList.add('dim');
+      }
+    });
+
+    const expEl = card.querySelector('.explanation');
+    expEl.classList.add('show');
+    if (!isCorrect) {
+      expEl.classList.add('wrong-exp');
+      expEl.querySelector('.exp-header').textContent = '❌ 不正解';
+      expEl.querySelector('.exp-header').classList.add('wrong-h');
+    }
+
+    if (isCorrect) correct++;
+    answered++;
+
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('answered-count').textContent = answered;
+    document.getElementById('correct-count').textContent = correct;
+    const pct = answered > 0 ? Math.round(correct / answered * 100) : 0;
+    document.getElementById('score-pct').textContent = answered > 0 ? pct + '%' : '—';
+
+    const fill = (answered / TOTAL * 100).toFixed(1);
+    document.getElementById('progress-fill').style.width = fill + '%';
+    document.getElementById('progress-text').textContent = answered + ' / ' + TOTAL;
+
+    if (answered === TOTAL) {
+      const sc = document.getElementById('score-card');
+      sc.classList.add('show');
+      document.getElementById('final-score').textContent = correct + ' / ' + TOTAL;
+      sc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function resetAll() {
+    answeredSet.clear();
+    answered = 0;
+    correct = 0;
+    document.querySelectorAll('.choice-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct','wrong','dim');
+    });
+    document.querySelectorAll('.explanation').forEach(e => {
+      e.classList.remove('show','wrong-exp');
+      const h = e.querySelector('.exp-header');
+      if (h) { h.textContent = '✅ 正解'; h.classList.remove('wrong-h'); }
+    });
+    document.getElementById('score-card').classList.remove('show');
+    updateStats();
+    document.getElementById('answered-count').textContent = 0;
+    document.getElementById('correct-count').textContent = 0;
+    document.getElementById('score-pct').textContent = '—';
+    document.getElementById('progress-fill').style.width = '0%';
+    document.getElementById('progress-text').textContent = '0 / ' + TOTAL;
+  }
+
+  function filterQuiz(diff, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.quiz-card').forEach(card => {
+      if (diff === 'all' || card.dataset.diff === diff) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Count visible cards for total
+  document.getElementById('total-count').textContent = TOTAL;
+</script>
+</body>
+</html>
