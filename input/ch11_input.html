@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch11 各モードの適応 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface2: #faf9f7;
+    --border: #e8e4dd;
+    --text: #1c1a17;
+    --text-muted: #6b6560;
+    --accent: #2d5a3d;
+    --accent-light: #e8f2eb;
+    --accent2: #8b4513;
+    --accent2-light: #fdf0e8;
+    --b-mode: #1a3a5c;
+    --b-mode-light: #e8f0f8;
+    --m-mode: #4a1a6e;
+    --m-mode-light: #f3eaf8;
+    --cfm: #8b1a1a;
+    --cfm-light: #fdeaea;
+    --power: #7a4500;
+    --power-light: #fdf3e8;
+    --spectral: #1a5c3a;
+    --spectral-light: #e8f5ee;
+    --bm-mode: #1a4a5c;
+    --bm-mode-light: #e8f4f8;
+    --tdi: #5c3a1a;
+    --tdi-light: #f8f0e8;
+    --total: #2d3a1a;
+    --total-light: #eef3e8;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(45,90,61,0.3);
+  }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .logo span { color: #a8d4b3; }
+  .back-link {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--accent) 0%, #1e4a2d 60%, #2d5a3d 100%);
+    color: #fff;
+    padding: 48px 24px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -20px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-inner { max-width: 760px; margin: 0 auto; position: relative; }
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 99px;
+    padding: 4px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 28px;
+  }
+  .d4-range {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  /* MODE OVERVIEW CARD */
+  .overview-strip {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+  }
+  .overview-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .mode-chip {
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .mode-chip .icon { font-size: 18px; display: block; margin-bottom: 4px; }
+
+  /* MAIN CONTENT */
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  /* ITEMS */
+  .item-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .item-card:hover { box-shadow: var(--shadow-lg); }
+
+  .item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+  }
+  .item-header::-webkit-details-marker { display: none; }
+  details[open] .item-header { border-bottom: 1px solid var(--border); }
+
+  .item-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+  .mode-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .item-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .d4-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .chevron {
+    font-size: 18px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+  details[open] .chevron { transform: rotate(180deg); }
+
+  .item-body { padding: 22px 20px; }
+
+  /* SECTION BLOCKS */
+  .section-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .section-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .section-label.beginner  { background: #fff7e0; color: #7a5a00; }
+  .section-label.def       { background: #e8f0fe; color: #1a3a8c; }
+  .section-label.mech      { background: #e8f5ee; color: #1a5c2a; }
+  .section-label.clinical  { background: #fde8e8; color: #8b1a1a; }
+  .section-label.related   { background: #f3eaf8; color: #4a1a6e; }
+  .section-label.caution   { background: #fff0e0; color: #7a4000; }
+
+  .section-text {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #2a2620;
+  }
+  .section-text ul { padding-left: 18px; margin-top: 6px; }
+  .section-text li { margin-bottom: 5px; }
+  .section-text strong { color: var(--text); }
+
+  /* CLINICAL TABLE */
+  .clin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .clin-table th {
+    background: var(--surface2);
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .clin-table td {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .clin-table tr:nth-child(even) td { background: var(--surface2); }
+
+  /* SUPPLEMENT */
+  .supplement {
+    background: #fffbf0;
+    border: 1px solid #f0d990;
+    border-left: 4px solid #d4a000;
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    margin-top: 32px;
+  }
+  .supplement-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #7a5a00;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .supplement-item {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed #f0d990;
+  }
+  .supplement-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .supplement-item h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #5a4200;
+    margin-bottom: 6px;
+  }
+  .supplement-item p {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #4a3a10;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #1c1a17;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+
+  /* MODE COLORS */
+  .b-mode   { --mc: var(--b-mode);   --mc-l: var(--b-mode-light); }
+  .m-mode   { --mc: var(--m-mode);   --mc-l: var(--m-mode-light); }
+  .cfm      { --mc: var(--cfm);      --mc-l: var(--cfm-light); }
+  .power    { --mc: var(--power);    --mc-l: var(--power-light); }
+  .spectral { --mc: var(--spectral); --mc-l: var(--spectral-light); }
+  .bm-mode  { --mc: var(--bm-mode);  --mc-l: var(--bm-mode-light); }
+  .tdi      { --mc: var(--tdi);      --mc-l: var(--tdi-light); }
+  .total    { --mc: var(--total);    --mc-l: var(--total-light); }
+
+  .item-card.b-mode   { border-top: 3px solid var(--b-mode); }
+  .item-card.m-mode   { border-top: 3px solid var(--m-mode); }
+  .item-card.cfm      { border-top: 3px solid var(--cfm); }
+  .item-card.power    { border-top: 3px solid var(--power); }
+  .item-card.spectral { border-top: 3px solid var(--spectral); }
+  .item-card.bm-mode  { border-top: 3px solid var(--bm-mode); }
+  .item-card.tdi      { border-top: 3px solid var(--tdi); }
+  .item-card.total    { border-top: 3px solid var(--total); }
+
+  .mode-dot.b-mode   { background: var(--b-mode); }
+  .mode-dot.m-mode   { background: var(--m-mode); }
+  .mode-dot.cfm      { background: var(--cfm); }
+  .mode-dot.power    { background: var(--power); }
+  .mode-dot.spectral { background: var(--spectral); }
+  .mode-dot.bm-mode  { background: var(--bm-mode); }
+  .mode-dot.tdi      { background: var(--tdi); }
+  .mode-dot.total    { background: var(--total); }
+
+  .d4-badge.b-mode   { background: var(--b-mode-light); color: var(--b-mode); }
+  .d4-badge.m-mode   { background: var(--m-mode-light); color: var(--m-mode); }
+  .d4-badge.cfm      { background: var(--cfm-light); color: var(--cfm); }
+  .d4-badge.power    { background: var(--power-light); color: var(--power); }
+  .d4-badge.spectral { background: var(--spectral-light); color: var(--spectral); }
+  .d4-badge.bm-mode  { background: var(--bm-mode-light); color: var(--bm-mode); }
+  .d4-badge.tdi      { background: var(--tdi-light); color: var(--tdi); }
+  .d4-badge.total    { background: var(--total-light); color: var(--total); }
+
+  .mode-chip.b-mode   { background: var(--b-mode-light); color: var(--b-mode); }
+  .mode-chip.m-mode   { background: var(--m-mode-light); color: var(--m-mode); }
+  .mode-chip.cfm      { background: var(--cfm-light); color: var(--cfm); }
+  .mode-chip.power    { background: var(--power-light); color: var(--power); }
+  .mode-chip.spectral { background: var(--spectral-light); color: var(--spectral); }
+  .mode-chip.bm-mode  { background: var(--bm-mode-light); color: var(--bm-mode); }
+  .mode-chip.tdi      { background: var(--tdi-light); color: var(--tdi); }
+  .mode-chip.total    { background: var(--total-light); color: var(--total); }
+
+  /* QUIZ LINK BUTTON */
+  .quiz-cta {
+    display: block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 15px;
+    margin: 32px 0 0;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(45,90,61,0.25);
+  }
+  .quiz-cta:hover { background: #234d33; transform: translateY(-1px); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 36px 16px 44px; }
+    main { padding: 20px 14px 48px; }
+    .item-header { padding: 14px 16px; }
+    .item-body { padding: 16px; }
+    .clin-table { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="../index.html">POCUS<span>—LOOP</span></a>
+  <a class="back-link" href="../index.html">← 目次に戻る</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="chapter-badge">Ch 11 &nbsp;／&nbsp; D4.66–D4.73</div>
+    <h1>各モードの適応</h1>
+    <p class="hero-sub">B・M・CFM・パワードプラ・スペクトラルドプラ・TDI それぞれの役割と使い分けを理解する</p>
+    <div class="d4-range">📋 D4.66 〜 D4.73 &nbsp;｜&nbsp; 8項目</div>
+  </div>
+</section>
+
+<div class="overview-strip">
+  <div class="overview-inner">
+    <div style="font-size:13px; font-weight:600; color:var(--text-muted);">このチャプターで扱うモード</div>
+    <div class="mode-grid">
+      <div class="mode-chip b-mode"><span class="icon">🖼️</span>Bモード<br>D4.66</div>
+      <div class="mode-chip m-mode"><span class="icon">〰️</span>Mモード<br>D4.67</div>
+      <div class="mode-chip cfm"><span class="icon">🔴</span>CFM<br>D4.68</div>
+      <div class="mode-chip power"><span class="icon">🟠</span>パワードプラ<br>D4.69</div>
+      <div class="mode-chip spectral"><span class="icon">📈</span>スペクトラル<br>D4.70</div>
+      <div class="mode-chip bm-mode"><span class="icon">📊</span>B/Mモード<br>D4.71</div>
+      <div class="mode-chip tdi"><span class="icon">❤️</span>TDI<br>D4.72</div>
+      <div class="mode-chip total"><span class="icon">🗂️</span>総論<br>D4.73</div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- D4.66 Bモード -->
+  <details class="item-card b-mode">
+    <summary class="item-header">
+      <div class="item-title-wrap">
+        <span class="mode-dot b-mode"></span>
+        <span class="item-title">Bモードの適応</span>
+      </div>
+      <span class="d4-badge b-mode">D4.66</span>
+      <span class="chevron">▾</span>
+    </summary>
+    <div class="item-body">
+      <div class="section-block">
+        <span class="section-label beginner">🔰 初学者向け説明</span>
+        <p class="section-text">スマートフォンのカメラに例えると、Bモードは<strong>「普通の写真を撮る」</strong>機能です。体の中の「今この瞬間の形」をそのまま白黒写真として記録します。診断の出発点となるすべての検査で最初に使うモードです。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label def">📖 定義</span>
+        <p class="section-text">超音波の反射強度（振幅）を輝度（明るさ）に変換して2次元断層像として表示するモード。Bは<strong>Brightness（輝度）</strong>の略。すべての超音波検査の基本となるグレースケール画像。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label mech">⚙️ メカニズム</span>
+        <p class="section-text">パルス波を送信し、反射波が戻るまでの時間を距離に換算して輝点を配置。ビームを走査（スキャン）することで2次元断面を構築。音響インピーダンス差が大きい境界ほど強反射→<strong>白く表示</strong>。液体（血液・尿・腹水）はインピーダンス差が少なく→<strong>黒く（無エコー）</strong>表示される。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label clinical">🏥 臨床的意義</span>
+        <p class="section-text">
+        <ul>
+          <li>臓器の形態・サイズ・位置の評価</li>
+          <li>液体貯留（血胸・腹水・心嚢液）の検出</li>
+          <li>腫瘤・結石・異物の同定</li>
+          <li>針先誘導（穿刺・ルート確保）のリアルタイムガイド</li>
+          <li>ほぼ全POCUSプロトコル（FAST、BLUE、RUSH等）の<strong>第一ステップ</strong></li>
+        </ul>
+        </p>
+      </div>
+      <div class="section-block">
+        <span class="section-label related">🔍 関連概念・鑑別</span>
+        <p class="section-text">他の全モードの「<strong>土台</strong>」となる。Mモードはカーソルを設定するためにまずBモードを使用。カラーフロー・スペクトラルドプラのROI設定もBモードで行う。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label caution">⚠️ 注意点</span>
+        <p class="section-text">TGC・ゲインの調整不足により偽の高輝度・低輝度が生じ、病変の見落としや過剰診断の原因となる。深度設定が深すぎると分解能が低下する。</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- D4.67 Mモード -->
+  <details class="item-card m-mode">
+    <summary class="item-header">
+      <div class="item-title-wrap">
+        <span class="mode-dot m-mode"></span>
+        <span class="item-title">Mモードの適応</span>
+      </div>
+      <span class="d4-badge m-mode">D4.67</span>
+      <span class="chevron">▾</span>
+    </summary>
+    <div class="item-body">
+      <div class="section-block">
+        <span class="section-label beginner">🔰 初学者向け説明</span>
+        <p class="section-text">心電図と同じ発想で「動き」を時間軸に記録する機能です。<strong>1点を決めてずっとそこだけ見続ける</strong>ので、心臓の弁が何mm動いたか、肺が呼吸に合わせてどう動くかを精密に記録できます。Mは <strong>Motion（動き）</strong>の略です。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label def">📖 定義</span>
+        <p class="section-text">Bモード上に設定した1本の走査線（カーソル）上のエコー変化を、<strong>縦軸＝深さ・横軸＝時間</strong>のグラフとして記録するモード。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label mech">⚙️ メカニズム</span>
+        <p class="section-text">プローブ位置を固定したまま同一走査線上で繰り返し送受信。各時点の輝度情報を横方向（時間軸）に並べることで、構造物の変位を波形として可視化する。通常はBモード像と並べて「B/Mモード表示」として使用。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label clinical">🏥 臨床的意義</span>
+        <p class="section-text">
+        <ul>
+          <li>僧帽弁・大動脈弁の開閉運動の評価</li>
+          <li>左室壁運動（収縮・拡張の振れ幅）の計測</li>
+          <li>肺エコー：<strong>Seashoreサイン</strong>（正常）vs <strong>Stratosphereサイン</strong>（気胸）の判別</li>
+          <li>Lung pulse（胸膜の心拍動）の検出による無気肺の示唆</li>
+          <li>心拍数の簡易測定（時間軸上の周期から算出）</li>
+        </ul>
+        </p>
+      </div>
+      <div class="section-block">
+        <span class="section-label related">🔍 関連概念・鑑別</span>
+        <p class="section-text">スペクトラルドプラも時間軸表示だが、ドプラは「<strong>血流速度</strong>」、Mモードは「<strong>構造物の変位</strong>」を表す点が異なる。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label caution">⚠️ 注意点</span>
+        <p class="section-text">走査線が評価したい構造物を<strong>正確に通っていないと</strong>、壁運動などを過小評価する。Bモード上でカーソル位置を十分に確認してから記録すること。</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- D4.68 CFM -->
+  <details class="item-card cfm">
+    <summary class="item-header">
+      <div class="item-title-wrap">
+        <span class="mode-dot cfm"></span>
+        <span class="item-title">カラードプラ（CFM）の適応</span>
+      </div>
+      <span class="d4-badge cfm">D4.68</span>
+      <span class="chevron">▾</span>
+    </summary>
+    <div class="item-body">
+      <div class="section-block">
+        <span class="section-label beginner">🔰 初学者向け説明</span>
+        <p class="section-text">白黒の地図の上に「川の流れる方向と速さ」を色で塗るイメージです。プローブに向かってくる血流は<span style="color:#b30000;font-weight:700;">赤</span>、遠ざかる血流は<span style="color:#0033cc;font-weight:700;">青</span>。乱れている（狭窄や逆流）と赤と青が混ざったモザイクカラーになります。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label def">📖 定義</span>
+        <p class="section-text">ドプラ効果を利用し、Bモード像上のROI内の血流方向・平均流速を色彩情報としてリアルタイムに重畳表示するモード。<strong>BART則</strong>（Blue Away, Red Towards）が基本原則。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label mech">⚙️ メカニズム</span>
+        <p class="section-text">同一ライン上で複数回送受信し「<strong>自己相関法</strong>」で平均流速を算出。方向（赤/青）・速度（輝度）・乱れ（分散表示：モザイク）の3要素を色情報として符号化。流れの乱れが大きいと緑成分が加わり<strong>黄色・シアンのモザイクパターン</strong>を呈する。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label clinical">🏥 臨床的意義</span>
+        <p class="section-text">
+        <ul>
+          <li>弁逆流（MR・ARなど）のスクリーニング</li>
+          <li>動静脈シャントの検出</li>
+          <li>門脈血流方向の確認（門脈圧亢進症での逆流）</li>
+          <li>ルート確保時の動静脈同定補助</li>
+          <li>卵巣捻転・異所性妊娠での血流消失確認</li>
+        </ul>
+        </p>
+      </div>
+      <div class="section-block">
+        <span class="section-label related">🔍 関連概念・鑑別</span>
+        <p class="section-text">パワードプラとの比較：CFMは「<strong>方向と速さ</strong>」がわかるが角度依存性あり。パワードプラは「<strong>存在量</strong>」のみで方向はわからないが感度が高く角度の影響を受けにくい。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label caution">⚠️ 注意点</span>
+        <p class="section-text">ビームと血流が直交（<strong>90°</strong>）すると信号消失。<strong>エイリアシング</strong>（PRF設定不足で速い血流が逆色に折り返す）に注意。カラーゲイン過多でノイズが血流に見える偽陽性も生じる。</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- D4.69 パワードプラ -->
+  <details class="item-card power">
+    <summary class="item-header">
+      <div class="item-title-wrap">
+        <span class="mode-dot power"></span>
+        <span class="item-title">パワードプラの適応</span>
+      </div>
+      <span class="d4-badge power">D4.69</span>
+      <span class="chevron">▾</span>
+    </summary>
+    <div class="item-body">
+      <div class="section-block">
+        <span class="section-label beginner">🔰 初学者向け説明</span>
+        <p class="section-text">「どっちに流れているか」は無視して「<strong>そこに血液がいるかどうか</strong>」だけを最大感度で映す機能です。非常に細い血管や極めてゆっくりした流れも、オレンジ色のシグナルとして浮かび上がります。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label def">📖 定義</span>
+        <p class="section-text">ドプラ信号の振幅（パワー）情報のみをもとに血流の存在を表示するモード。方向・速度情報は持たず、信号量（血球量）を輝度として<strong>単色（オレンジ/黄色）</strong>表示する。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label mech">⚙️ メカニズム</span>
+        <p class="section-text">十数回の加算平均処理によりSNRを高め、CFMでは検出困難な低速・微細血流を捉える。角度依存性が極めて低く、<strong>90°方向の血流も描出可能</strong>（ただし0ではない）。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label clinical">🏥 臨床的意義</span>
+        <p class="section-text">
+        <ul>
+          <li>腎臓・肝臓などの実質内微細血流評価</li>
+          <li>炎症部位の充血確認（虫垂炎・腱炎など）</li>
+          <li>腫瘤の血流評価（悪性腫瘍のneovascularization）</li>
+          <li><strong>精巣捻転</strong>（血流消失）vs 副睾丸炎（血流増加）の鑑別</li>
+          <li>末梢動脈疾患での遠位血流確認</li>
+        </ul>
+        </p>
+      </div>
+      <div class="section-block">
+        <span class="section-label related">🔍 関連概念・鑑別</span>
+        <p class="section-text">CFMと並べて使うことが多い。CFMで大まかな血流を把握→パワードプラで微細血流を追加確認、という使い分けが実践的。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label caution">⚠️ 注意点</span>
+        <p class="section-text"><strong>モーションアーチファクト</strong>に弱い（患者の動き・呼吸で偽信号が出やすい）。血流の「方向」は判断できないため、逆流の評価にはCFMを使用する。</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- D4.70 スペクトラルドプラ -->
+  <details class="item-card spectral">
+    <summary class="item-header">
+      <div class="item-title-wrap">
+        <span class="mode-dot spectral"></span>
+        <span class="item-title">スペクトラルドプラの適応</span>
+      </div>
+      <span class="d4-badge spectral">D4.70</span>
+      <span class="chevron">▾</span>
+    </summary>
+    <div class="item-body">
+      <div class="section-block">
+        <span class="section-label beginner">🔰 初学者向け説明</span>
+        <p class="section-text">血流の「<strong>スピードメーター</strong>」です。ある地点の血流速度をグラフとして連続記録し、最高速度・平均速度・流れのパターンを数値で定量評価できます。スピード違反の取り締まりと同じ原理（ドプラ効果）を使います。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label def">📖 定義</span>
+        <p class="section-text">ドプラ信号をFFT（高速フーリエ変換）で周波数解析し、<strong>縦軸＝流速・横軸＝時間</strong>のスペクトル波形として表示するモード。PW（パルス波ドプラ）とCW（連続波ドプラ）の2種類がある。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label mech">⚙️ メカニズム</span>
+        <p class="section-text"><strong>PW法：</strong>サンプルゲートを設置して特定深度の血流を選択的に計測。最大計測速度はNyquist限界（PRFの½）で制限→高速血流でエイリアシング発生。<br><strong>CW法：</strong>送受信を同時連続で行い、ライン上全深度の最大速度を計測。エイリアシングなし、位置特定不能のトレードオフ。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label clinical">🏥 臨床的意義</span>
+        <p class="section-text">
+        <ul>
+          <li>大動脈弁狭窄症のPSV測定（重症度判定）</li>
+          <li>DVT評価での静脈血流パターン（呼吸性変動）確認</li>
+          <li>門脈・肝静脈の血流波形評価</li>
+          <li><strong>RI（抵抗指数）・PI（拍動指数）</strong>算出による腎動脈・臍帯動脈評価</li>
+          <li>IVCの呼吸性虚脱による右房圧推定（補助）</li>
+        </ul>
+        </p>
+      </div>
+      <div class="section-block">
+        <span class="section-label related">🔍 関連概念・鑑別</span>
+        <p class="section-text">CFMは「どこに異常血流があるか」を見つける<strong>探索ツール</strong>、スペクトラルドプラはその「重症度を数値化」する<strong>精密ツール</strong>という役割分担が典型的。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label caution">⚠️ 注意点</span>
+        <p class="section-text">ドプラ<strong>角度補正が不可欠</strong>（理想的には60°以下）。角度が90°に近いと著しい過小評価となる。PW法では高速血流時のエイリアシングに注意し、必要に応じてCW法に切り替える。</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- D4.71 B/Mモード -->
+  <details class="item-card bm-mode">
+    <summary class="item-header">
+      <div class="item-title-wrap">
+        <span class="mode-dot bm-mode"></span>
+        <span class="item-title">B/Mモード（複合表示）の適応</span>
+      </div>
+      <span class="d4-badge bm-mode">D4.71</span>
+      <span class="chevron">▾</span>
+    </summary>
+    <div class="item-body">
+      <div class="section-block">
+        <span class="section-label beginner">🔰 初学者向け説明</span>
+        <p class="section-text">BモードとMモードを同時に表示する「<strong>B/Mモード</strong>」のことです。心臓の断面図（Bモード）を見ながら、特定の部位の動きをリアルタイムで波形記録（Mモード）できます。「形を確認しながら動きを記録」できる便利な複合表示です。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label def">📖 定義</span>
+        <p class="section-text">Bモード断層像上にMモードカーソルを設定し、断面画像とM波形を同時並列表示する複合表示モード。構造の位置確認と動態記録を同時に行う。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label mech">⚙️ メカニズム</span>
+        <p class="section-text">Bモードスキャンと同一プローブで1ライン上のM波形を並列取得。通常、<strong>画面上半分にBモード・下半分にMモード波形</strong>を表示。カーソル位置をBモード上で確認しながら目的構造にアライン可能。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label clinical">🏥 臨床的意義</span>
+        <p class="section-text">
+        <ul>
+          <li>心エコー：乳頭筋レベルでの左室内径（LVEDD・LVESD）の計測</li>
+          <li>弁の開閉を確認しながら波形の質を担保した記録</li>
+          <li>肺エコーでのM波形取得位置の正確な設定</li>
+          <li>POCUS初心者がMモードの走査線位置を視覚的に確認しながら記録する際に特に有用</li>
+        </ul>
+        </p>
+      </div>
+      <div class="section-block">
+        <span class="section-label related">🔍 関連概念・鑑別</span>
+        <p class="section-text">単純なMモードは走査線位置がBモード像なしでは確認しにくい。B/Mモードは<strong>位置の可視化</strong>という教育・臨床両面での優位性がある。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label caution">⚠️ 注意点</span>
+        <p class="section-text">画面が2分割されるため各表示領域が小さくなる。詳細な形態評価にはBモード単独表示に切り替えることを推奨。</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- D4.72 TDI -->
+  <details class="item-card tdi">
+    <summary class="item-header">
+      <div class="item-title-wrap">
+        <span class="mode-dot tdi"></span>
+        <span class="item-title">ティッシュドプライメージング（TDI）の適応</span>
+      </div>
+      <span class="d4-badge tdi">D4.72</span>
+      <span class="chevron">▾</span>
+    </summary>
+    <div class="item-body">
+      <div class="section-block">
+        <span class="section-label beginner">🔰 初学者向け説明</span>
+        <p class="section-text">通常のドプラが「速い血流」を計測するのに対し、TDIは「<strong>ゆっくり動く心筋</strong>」の速度を精密に測る特殊なドプラです。心臓の筋肉が縮んだり緩んだりする速度（e'など）を数値化し、心不全の機能評価に使われます。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label def">📖 定義</span>
+        <p class="section-text">心筋などの<strong>低速・高振幅運動をドプラ法で定量評価</strong>するモード。高速フィルターで血液信号を除去し、組織（心筋）の速度・変位を計測する。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label mech">⚙️ メカニズム</span>
+        <p class="section-text">通常のドプラと逆に<strong>高速フィルター（ハイパスフィルター）を適用して血流シグナルを除去</strong>し、低速（数cm/s）で動く心筋組織のドプラシフトを捉える。PW-TDI・カラーTDI・組織追跡の3形式がある。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label clinical">🏥 臨床的意義</span>
+        <p class="section-text">
+        <ul>
+          <li><strong>僧帽弁輪速度（e'）</strong>測定→E/e'比による左室充満圧推定（心不全の非侵襲的評価）</li>
+          <li>局所壁運動異常の定量評価（虚血性心疾患）</li>
+          <li>拡張機能評価（HFpEFの診断補助）</li>
+          <li>右室機能評価（TAPSEとの比較）</li>
+        </ul>
+        </p>
+      </div>
+      <div class="section-block">
+        <span class="section-label related">🔍 関連概念・鑑別</span>
+        <p class="section-text">スペクトラルドプラとの区別：同じ波形表示だが、スペクトラルドプラは「<strong>高速・低振幅の血流</strong>」を、TDIは「<strong>低速・高振幅の心筋運動</strong>」を計測する。フィルター設定が正反対。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label caution">⚠️ 注意点</span>
+        <p class="section-text">角度依存性がある（ビームと心筋運動方向が一致している必要）。<strong>サンプルゲートの位置が数mm変わるだけで値が大きく変動</strong>するため、標準部位での計測が重要。</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- D4.73 総論 -->
+  <details class="item-card total">
+    <summary class="item-header">
+      <div class="item-title-wrap">
+        <span class="mode-dot total"></span>
+        <span class="item-title">各モードの使い分け総論</span>
+      </div>
+      <span class="d4-badge total">D4.73</span>
+      <span class="chevron">▾</span>
+    </summary>
+    <div class="item-body">
+      <div class="section-block">
+        <span class="section-label beginner">🔰 初学者向け説明</span>
+        <p class="section-text">診察道具に例えると、Bモードは「聴診器（まず全体を聞く）」、Mモードは「心電図（時間を追う）」、CFMは「血流の地図」、パワードプラは「血流の虫眼鏡」、スペクトラルドプラは「精密な血圧計」。それぞれの役割を理解して組み合わせることが、正確な診断への近道です。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label def">📖 定義</span>
+        <p class="section-text">各超音波モードは情報の種類と精度が異なるため、臨床課題（スクリーニング・定量評価・鑑別）に応じて適切に選択・組み合わせて使用することが求められる。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label mech">⚙️ メカニズム的な使い分けの根拠</span>
+        <p class="section-text">各モードの物理的特性（空間分解能・時間分解能・角度依存性・速度計測範囲）が使い分けの根拠。複数モードの同時使用は処理負荷を高め、フレームレートが低下する点も考慮する。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label clinical">🏥 臨床的意義：モード別早見表</span>
+        <table class="clin-table">
+          <tr>
+            <th>モード</th>
+            <th>主な用途</th>
+            <th>強み</th>
+            <th>弱み</th>
+          </tr>
+          <tr>
+            <td><strong>Bモード</strong></td>
+            <td>形態・スクリーニング</td>
+            <td>汎用性・空間分解能</td>
+            <td>動態・血流情報なし</td>
+          </tr>
+          <tr>
+            <td><strong>Mモード</strong></td>
+            <td>動態記録・計測</td>
+            <td>時間分解能が高い</td>
+            <td>1点しか見られない</td>
+          </tr>
+          <tr>
+            <td><strong>CFM</strong></td>
+            <td>血流探索</td>
+            <td>リアルタイム・直感的</td>
+            <td>角度依存性・エイリアシング</td>
+          </tr>
+          <tr>
+            <td><strong>パワードプラ</strong></td>
+            <td>微細・低速血流</td>
+            <td>感度高い・角度非依存</td>
+            <td>方向不明・動きに弱い</td>
+          </tr>
+          <tr>
+            <td><strong>スペクトラル</strong></td>
+            <td>定量評価</td>
+            <td>速度精度・数値化</td>
+            <td>角度補正必須・PW限界速度</td>
+          </tr>
+          <tr>
+            <td><strong>TDI</strong></td>
+            <td>心筋機能評価</td>
+            <td>組織速度の定量</td>
+            <td>角度依存性・位置精度要求</td>
+          </tr>
+        </table>
+      </div>
+      <div class="section-block">
+        <span class="section-label related">🔍 関連概念・典型的なワークフロー</span>
+        <p class="section-text">POCUSの典型的な流れ：<br>①<strong>Bモード</strong>で形態確認 → ②<strong>CFM</strong>で血流スクリーニング → ③<strong>スペクトラルドプラ</strong>で定量評価。<br>異常が疑われる部位・目的に応じてMモードやパワードプラを追加する。</p>
+      </div>
+      <div class="section-block">
+        <span class="section-label caution">⚠️ 注意点</span>
+        <p class="section-text">複数モードを切り替える際、それぞれの「制限」を忘れないこと。特にドプラ系は全て角度依存性を持つ（パワードプラは比較的低いが0ではない）。また、高度なモード使用は処理時間を消費し、<strong>フレームレートが低下</strong>する点に注意。</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- SUPPLEMENT -->
+  <div class="supplement">
+    <div class="supplement-title">💡 Claude補足 — 試験対策・臨床上の重要ポイント</div>
+
+    <div class="supplement-item">
+      <h4>① 音速の標準値について</h4>
+      <p>NotebookLMの出力では「1,530 m/s」と記載されています。一般的な超音波診断装置が内部計算に使用する標準値は <strong>1,540 m/s</strong>（軟部組織平均）であり、教科書・装置設定の多くはこちらを採用しています。1,530 m/sは水中音速に近い値です。試験対策上は <strong>1,540 m/s</strong> を標準値として記憶することを推奨します。</p>
+    </div>
+
+    <div class="supplement-item">
+      <h4>② BART則の覚え方</h4>
+      <p>「近づく血流＝赤、遠ざかる血流＝青」の原則は頭文字をとって <strong>BART（Blue Away, Red Towards）</strong> と覚えます。試験では略語での出題もあるため確認しておくこと。</p>
+    </div>
+
+    <div class="supplement-item">
+      <h4>③ エイリアシングの条件（Nyquist定理）</h4>
+      <p>エイリアシングはPRF（パルス繰り返し周波数）の<strong>½以上の周波数偏移</strong>が生じたとき（Nyquist限界超過）に発生します。資料では「設定の限界を超えると反転表示」と記載されていますが、より正確にはNyquist定理による制限です。PW法はこの制限を受け、CW法は受けないという違いを明確に押さえること。</p>
+    </div>
+
+    <div class="supplement-item">
+      <h4>④ D4.71〜D4.73について</h4>
+      <p>NotebookLMの出力にはD4.71〜D4.73の明示的な記述がありませんでした。B/Mモード（D4.71）・TDI（D4.72）・モード選択総論（D4.73）は、POCUSコアカリキュラムの標準的内容に基づいてClaude独自に補完しています。</p>
+    </div>
+  </div>
+
+  <a class="quiz-cta" href="../quiz/ch11_quiz.html">📝 Ch11 問題集を解く →</a>
+
+</main>
+
+<footer>
+  <p>POCUS-LOOP &nbsp;|&nbsp; 参考: Hoppmann et al. 2022 &nbsp;|&nbsp; D4.66–D4.73: 各モードの適応</p>
+  <p style="margin-top:6px;font-size:11px;">D4番号は POCUS カリキュラム分類番号を示す。本資料は教育目的のみ。臨床判断は必ず指導医と相談のこと。</p>
+</footer>
+
+<script>
+  // Close other details when one opens
+  document.querySelectorAll('details').forEach(detail => {
+    detail.addEventListener('toggle', function() {
+      if (this.open) {
+        document.querySelectorAll('details').forEach(other => {
+          if (other !== this && other.open) other.open = false;
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>

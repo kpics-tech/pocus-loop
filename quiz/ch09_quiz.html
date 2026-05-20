@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch09 問題集 画像最適化 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1923;
+    --bg2: #162030;
+    --bg3: #1c2a3a;
+    --card: #1a2b3c;
+    --border: #2a3f55;
+    --accent: #00c8a0;
+    --accent2: #00a8ff;
+    --accent3: #f5a623;
+    --text: #e8f0f8;
+    --text2: #8ba8c4;
+    --text3: #5c7a96;
+    --badge-bg: #0d1e2e;
+    --beginner: #7ecfb3;
+    --intermediate: #f5a623;
+    --advanced: #e87070;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d1e2e 0%, #0f2540 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--accent); letter-spacing: 0.05em; text-decoration: none; }
+  .logo span { color: var(--text2); font-style: italic; }
+  .back-link { font-size: 0.78rem; color: var(--text2); text-decoration: none; display: flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; transition: all 0.2s; }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #0d2035 0%, #0f1923 60%);
+    padding: 48px 24px 36px;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .hero::before { content:''; position:absolute; top:-60px; right:-60px; width:300px; height:300px; background:radial-gradient(circle, rgba(0,200,160,0.06) 0%, transparent 70%); pointer-events:none; }
+  .hero-inner { max-width: 860px; margin: 0 auto; }
+  .chapter-badge { font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:700; color:var(--accent); background:rgba(0,200,160,0.1); border:1px solid rgba(0,200,160,0.3); padding:3px 12px; border-radius:12px; display:inline-block; margin-bottom:14px; letter-spacing:0.1em; }
+  .hero h1 { font-family:'DM Serif Display',serif; font-size:clamp(1.6rem,4vw,2.4rem); color:#fff; line-height:1.2; margin-bottom:12px; }
+  .hero-sub { color:var(--text2); font-size:0.9rem; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .hero-sub span { font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--text3); background:var(--badge-bg); padding:2px 10px; border-radius:4px; }
+
+  /* ── CONTROLS ── */
+  .controls { max-width:860px; margin:0 auto; padding:20px 20px 0; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .filter-btn { font-size:0.78rem; padding:5px 14px; border-radius:16px; border:1px solid var(--border); background:transparent; color:var(--text2); cursor:pointer; transition:all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background:rgba(0,200,160,0.1); border-color:var(--accent); color:var(--accent); }
+  .filter-btn.f-beginner.active { background:rgba(126,207,179,0.12); border-color:var(--beginner); color:var(--beginner); }
+  .filter-btn.f-intermediate.active { background:rgba(245,166,35,0.12); border-color:var(--intermediate); color:var(--intermediate); }
+  .filter-btn.f-advanced.active { background:rgba(232,112,112,0.12); border-color:var(--advanced); color:var(--advanced); }
+  .q-count { font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text3); margin-left:auto; }
+
+  /* ── MAIN ── */
+  main { max-width:860px; margin:0 auto; padding:24px 20px 60px; }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: rgba(0,200,160,0.25); }
+
+  .q-card-header {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 18px 20px 14px;
+  }
+
+  .diff-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .diff-badge.beginner { background:rgba(126,207,179,0.15); color:var(--beginner); border:1px solid rgba(126,207,179,0.3); }
+  .diff-badge.intermediate { background:rgba(245,166,35,0.15); color:var(--intermediate); border:1px solid rgba(245,166,35,0.3); }
+  .diff-badge.advanced { background:rgba(232,112,112,0.15); color:var(--advanced); border:1px solid rgba(232,112,112,0.3); }
+
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--text3);
+    white-space: nowrap; flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .q-text { font-size: 0.92rem; color: var(--text); line-height: 1.85; flex:1; }
+
+  /* ── OPTIONS ── */
+  .q-options { padding: 0 20px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px; background: var(--bg3);
+    border: 1px solid var(--border); border-radius: 8px;
+    font-size: 0.875rem; color: var(--text2); line-height: 1.7;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .option:hover { border-color: rgba(0,200,160,0.35); color: var(--text); }
+  .option-label { font-family:'JetBrains Mono',monospace; font-size:0.75rem; font-weight:700; color:var(--text3); flex-shrink:0; margin-top:1px; }
+
+  /* ── ANSWER REVEAL ── */
+  .answer-toggle {
+    margin: 4px 20px 16px;
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--text3);
+    text-align: left;
+    width: calc(100% - 40px);
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .answer-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .answer-toggle::before { content:'▶'; font-size:0.6rem; transition: transform 0.2s; }
+  .answer-toggle.open::before { transform: rotate(90deg); }
+
+  .answer-body {
+    display: none;
+    margin: 0 20px 18px;
+    background: linear-gradient(135deg, rgba(0,200,160,0.04), rgba(0,168,255,0.04));
+    border: 1px solid rgba(0,200,160,0.18);
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 0.875rem;
+    line-height: 1.9;
+    color: var(--text2);
+  }
+  .answer-body.open { display: block; }
+  .correct-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .correct-label::before { content:'✓'; }
+  .answer-body strong { color: var(--text); font-weight: 500; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap { max-width:860px; margin:0 auto; padding:12px 20px 0; }
+  .progress-bar-bg { background: var(--bg3); border-radius: 8px; height: 6px; overflow: hidden; }
+  .progress-bar-fill { height:100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius:8px; width:0%; transition: width 0.4s; }
+  .progress-text { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text3); margin-top:5px; }
+
+  /* ── STUDY LINK ── */
+  .study-banner { margin-top:36px; background:linear-gradient(135deg,#0d2035,#0f2a20); border:1px solid rgba(0,200,160,0.25); border-radius:12px; padding:20px 26px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .study-banner p { font-size:0.88rem; color:var(--text2); }
+  .study-btn { background:var(--bg3); color:var(--text); font-size:0.85rem; padding:10px 20px; border-radius:8px; text-decoration:none; border:1px solid var(--border); transition:all 0.2s; }
+  .study-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+  /* ── FOOTER ── */
+  footer { background:#0a1520; border-top:1px solid var(--border); padding:28px 24px; text-align:center; font-size:0.78rem; color:var(--text3); line-height:1.8; }
+  footer strong { color: var(--text2); }
+
+  /* hidden for filtering */
+  .q-card.hidden { display: none; }
+
+  @media (max-width:600px) {
+    .hero { padding:32px 16px 24px; }
+    main { padding:16px 12px 48px; }
+    .controls { padding:14px 12px 0; }
+    .q-card-header { padding:14px 14px 10px; }
+    .q-options { padding: 0 14px 10px; }
+    .answer-toggle { margin: 4px 14px 12px; width: calc(100% - 28px); }
+    .answer-body { margin: 0 14px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+  <a class="back-link" href="../index.html">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="chapter-badge">CHAPTER 09 — QUIZ</div>
+    <h1>画像最適化 問題集</h1>
+    <div class="hero-sub">
+      <span>D4.50 — D4.56</span>
+      <span id="total-count">20 questions</span>
+      <span>3 levels</span>
+    </div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+  <div class="progress-text" id="progress-text">0 / 0 問 解答済み</div>
+</div>
+
+<div class="controls">
+  <button class="filter-btn active" data-filter="all">すべて</button>
+  <button class="filter-btn f-beginner" data-filter="beginner">🟢 初級</button>
+  <button class="filter-btn f-intermediate" data-filter="intermediate">🟡 中級</button>
+  <button class="filter-btn f-advanced" data-filter="advanced">🔴 上級</button>
+  <span class="q-count" id="visible-count"></span>
+</div>
+
+<main id="quiz-main">
+
+  <!-- Q1 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-card-header">
+      <span class="q-num">Q1</span>
+      <span class="diff-badge beginner">初級</span>
+      <div class="q-text">プリセット（Preset）の説明として最も適切なものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>受信したエコー信号全体の増幅度を調節する機能</div>
+      <div class="option"><span class="option-label">B</span>深さに応じて個別に増幅度を調節する機能</div>
+      <div class="option"><span class="option-label">C</span>観察臓器・目的に合わせてあらかじめ装置に登録された推奨設定のセット</div>
+      <div class="option"><span class="option-label">D</span>超音波ビームを特定の深さで最も細く絞る機能</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：C</div>
+      プリセットとは、「Abdomen」「Cardiac」「Lung」などの標的臓器に合わせてあらかじめ登録された<strong>設定セット</strong>のことです。プローブ種類・周波数・ゲイン・TGC・フォーカスなどが一括して設定されます。A はゲイン（D4.51）、B はTGC/STC（D4.52）、D はフォーカス（D4.55）の説明です。
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-card-header">
+      <span class="q-num">Q2</span>
+      <span class="diff-badge beginner">初級</span>
+      <div class="q-text">ゲイン（Gain）を時計回りに回すと、Bモード画像はどのように変化するか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>画面全体が暗く（黒く）なる</div>
+      <div class="option"><span class="option-label">B</span>画面全体が明るく（白く）なる</div>
+      <div class="option"><span class="option-label">C</span>深部のみが明るくなる</div>
+      <div class="option"><span class="option-label">D</span>フレームレートが低下する</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      ゲインは受信信号の増幅度であり、<strong>時計回りで全体が明るく（白く）</strong>なります。反時計回りで暗く（黒く）なります。Cは TGC の役割、D はフォーカス点を増やした場合やドプラ機能で生じる変化です。
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-card-header">
+      <span class="q-num">Q3</span>
+      <span class="diff-badge beginner">初級</span>
+      <div class="q-text">TGC（Time Gain Compensation）の主な目的はどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>画面全体の明るさを一括して調節する</div>
+      <div class="option"><span class="option-label">B</span>深部ほど強く減衰するエコー信号を深さごとに補正し、均一な輝度を得る</div>
+      <div class="option"><span class="option-label">C</span>超音波ビームを特定の深さで絞る</div>
+      <div class="option"><span class="option-label">D</span>カラードプラのノイズを除去する</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      TGC（STC）は、超音波が深部ほど<strong>減衰</strong>することで生じる画像の暗さを補正するために、深さ（往復時間）に応じて増幅率を変化させる機能です。A はゲイン、C はフォーカス、D はカラーゲインの役割です。
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-card-header">
+      <span class="q-num">Q4</span>
+      <span class="diff-badge beginner">初級</span>
+      <div class="q-text">超音波診断に使用される周波数の一般的な範囲はどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>0.1〜1 MHz</div>
+      <div class="option"><span class="option-label">B</span>2〜20 MHz</div>
+      <div class="option"><span class="option-label">C</span>50〜100 MHz</div>
+      <div class="option"><span class="option-label">D</span>200〜500 MHz</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      臨床診断用超音波の周波数は<strong>約2〜20 MHz</strong>の範囲が使用されます。低周波（2〜5 MHz）は腹部や心臓の深部、高周波（7〜20 MHz）は血管・表在・筋骨格などの浅部に用いられます。
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-card-header">
+      <span class="q-num">Q5</span>
+      <span class="diff-badge beginner">初級</span>
+      <div class="q-text">プローブマーカーの役割として最も適切なものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>超音波の送受信周波数を調節する</div>
+      <div class="option"><span class="option-label">B</span>超音波断面のオリエンテーション（方向）を決定するための基準点</div>
+      <div class="option"><span class="option-label">C</span>ゲインを調節するための操作部位</div>
+      <div class="option"><span class="option-label">D</span>フォーカス位置を示すマーカー</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      プローブマーカーはプローブ上の物理的な目印であり、画面上のスクリーンマーカーと対応させることで<strong>解剖学的方向（左右・頭尾）</strong>を正しく認識するために使用されます。周波数・ゲイン・フォーカスとは無関係です。
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-card-header">
+      <span class="q-num">Q6</span>
+      <span class="diff-badge intermediate">中級</span>
+      <div class="q-text">肺エコーでBラインを評価する際、空間コンパウンドイメージングをオフにするか「Lung」プリセットを選択する理由として正しいものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>空間コンパウンドをオンにするとBラインの輝度が低下して見えなくなるため</div>
+      <div class="option"><span class="option-label">B</span>空間コンパウンドをオンにすると1本のBラインが複数本に描出され偽陽性が生じるため</div>
+      <div class="option"><span class="option-label">C</span>空間コンパウンドをオンにするとフレームレートが過剰に上昇するため</div>
+      <div class="option"><span class="option-label">D</span>空間コンパウンドをオンにするとゲインが自動的に上がりすぎるため</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      空間コンパウンドイメージング（Spatial Compound Imaging）は複数角度からの送受信を合成してノイズを低減する機能です。しかし、肺エコーでは<strong>本来1本のBラインが複数本として描出される偽陽性</strong>を引き起こすため、この機能をオフにするか、オフ設定が内包されたLungプリセットを使用する必要があります。
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-card-header">
+      <span class="q-num">Q7</span>
+      <span class="diff-badge intermediate">中級</span>
+      <div class="q-text">高周波プローブと低周波プローブのトレードオフとして正しい組み合わせはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>高周波：分解能↑、透過深度↑　／　低周波：分解能↓、透過深度↓</div>
+      <div class="option"><span class="option-label">B</span>高周波：分解能↑、透過深度↓　／　低周波：分解能↓、透過深度↑</div>
+      <div class="option"><span class="option-label">C</span>高周波：分解能↓、透過深度↑　／　低周波：分解能↑、透過深度↓</div>
+      <div class="option"><span class="option-label">D</span>高周波・低周波ともに分解能と透過深度は同等である</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      これが超音波の最重要トレードオフです。<strong>高周波</strong>は波長が短く分解能が高いですが、生体内で減衰しやすく深部まで届きません（透過深度↓）。<strong>低周波</strong>は減衰が少なく深部まで届きますが（透過深度↑）、分解能は低くなります（分解能↓）。
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-card-header">
+      <span class="q-num">Q8</span>
+      <span class="diff-badge intermediate">中級</span>
+      <div class="q-text">深さ（Depth）設定を大きくすると生じる変化として正しいものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>フレームレートが上昇する</div>
+      <div class="option"><span class="option-label">B</span>パルス繰り返し周波数（PRF）が低下し、フレームレートが低下することがある</div>
+      <div class="option"><span class="option-label">C</span>画像の解像度が向上する</div>
+      <div class="option"><span class="option-label">D</span>ゲインが自動的に上昇する</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      深さを大きくするとエコーの往復時間が長くなるため、次のパルスを送るまでの待ち時間が必要となり<strong>PRFを下げる</strong>必要があります。PRFの低下はフレームレートの低下につながります。また、深部ほど超音波が減衰するため画像は暗くなる傾向があり、TGCによる補正が必要になります。
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-card-header">
+      <span class="q-num">Q9</span>
+      <span class="diff-badge intermediate">中級</span>
+      <div class="q-text">多段フォーカス（複数のフォーカス点設定）を増やすとどのような問題が生じるか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>ゲインが自動的に低下する</div>
+      <div class="option"><span class="option-label">B</span>フレームレートが低下する</div>
+      <div class="option"><span class="option-label">C</span>超音波ビームの焦点外での方位分解能が改善する</div>
+      <div class="option"><span class="option-label">D</span>深部への透過性が向上する</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      多段フォーカスは異なる深さでの送受信を複数回行い各最細部をつなぎ合わせる手法です。広い深さ範囲で高分解能が得られますが、<strong>送受信回数が増えるためフレームレートが低下</strong>します。心エコーなど動的評価では動きの追従が困難になるため、フォーカス点は最小限に設定することが実践的です。
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-card-header">
+      <span class="q-num">Q10</span>
+      <span class="diff-badge intermediate">中級</span>
+      <div class="q-text">一般腹部エコーにおけるプローブマーカーの標準的な方向として正しいものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>縦断像ではマーカーを足側へ、横断像では患者の左側へ向ける</div>
+      <div class="option"><span class="option-label">B</span>縦断像ではマーカーを頭側へ、横断像では患者の右側へ向けるのが一般的</div>
+      <div class="option"><span class="option-label">C</span>常にマーカーを患者の左側へ向ける</div>
+      <div class="option"><span class="option-label">D</span>腹部では心臓と同様にスクリーンマーカーを画面右に配置する</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      一般腹部・表在領域の標準では<strong>スクリーンマーカーを画面左</strong>に表示します。縦断像ではプローブマーカーを頭側へ、横断像では患者の右側へ向けるのが一般的な慣例です。心臓（循環器）領域ではスクリーンマーカーを画面右に表示する慣例があり、領域によって異なります。
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-card-header">
+      <span class="q-num">Q11</span>
+      <span class="diff-badge intermediate">中級</span>
+      <div class="q-text">ゲインとTGC/STCの違いとして最も適切な説明はどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>ゲインは深さごとの微調整、TGCは全体の底上げを行う</div>
+      <div class="option"><span class="option-label">B</span>ゲインは全体の明るさを一括調節、TGCは深さごとに個別に増幅度を調節する</div>
+      <div class="option"><span class="option-label">C</span>ゲインとTGCは全く同一の機能である</div>
+      <div class="option"><span class="option-label">D</span>ゲインはカラードプラ専用、TGCはBモード専用の機能である</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      <strong>ゲイン</strong>はすべての深さの信号を均等に増幅する「全体の底上げ」、<strong>TGC/STC</strong>はスライドスイッチを使って特定の深さごとに個別に増幅度を調節する「局所補正」です。深部だけが暗い場合はTGCで深部のスライドを上げ、全体が暗い場合はゲインを上げるという使い分けが基本です。
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-card-header">
+      <span class="q-num">Q12</span>
+      <span class="diff-badge intermediate">中級</span>
+      <div class="q-text">カラードプラのゲイン（カラーゲイン）を上げすぎた場合に生じる問題はどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>血流が全く表示されなくなる</div>
+      <div class="option"><span class="option-label">B</span>フレームレートが上昇する</div>
+      <div class="option"><span class="option-label">C</span>ランダムノイズ（混信）が発生し、実際の血流領域が過大に表示される</div>
+      <div class="option"><span class="option-label">D</span>深部の信号が自動的に補正される</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：C</div>
+      カラーゲインを上げすぎると<strong>ランダムノイズ（混信）が発生</strong>し、血流域が実際より広く表示される「ブルーミング現象」が起こります。逆に下げすぎると本来の血流シグナルが消失します。適切なカラーゲインは、ノイズを除去しながら血流を正確に表示できるバランスの取れた設定です。
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-card-header">
+      <span class="q-num">Q13</span>
+      <span class="diff-badge intermediate">中級</span>
+      <div class="q-text">焦点（フォーカス）を合わせることで主に改善される分解能はどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>距離分解能（軸方向・縦方向）</div>
+      <div class="option"><span class="option-label">B</span>方位分解能（横方向・側方向）</div>
+      <div class="option"><span class="option-label">C</span>時間分解能（フレームレート）</div>
+      <div class="option"><span class="option-label">D</span>コントラスト分解能</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      フォーカスはビームを細く絞る操作であり、<strong>方位分解能（横方向・側方向）</strong>を向上させます。距離分解能（縦方向）は主に周波数（パルス幅）に依存します。スライス分解能（厚み方向）は音響レンズに依存します。フォーカス点付近ではビームが最も細くなり、隣り合う構造を区別する能力が最大となります。
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-card-header">
+      <span class="q-num">Q14</span>
+      <span class="diff-badge advanced">上級</span>
+      <div class="q-text">振動子の共振周波数（fz）を決める要因として正しいものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>振動子の面積と素子数</div>
+      <div class="option"><span class="option-label">B</span>振動子の厚み（L）と素子中の音速（c）: fz = c / 2L</div>
+      <div class="option"><span class="option-label">C</span>ゲインの設定値とTGCスライドの位置</div>
+      <div class="option"><span class="option-label">D</span>プローブマーカーの方向と断面の種類</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      振動子の共振周波数は <strong>fz = c / 2L</strong>（c：素子中の音速、L：振動子の厚み）で表されます。すなわち素子が薄いほど共振周波数が高くなり、高周波プローブほど素子が薄く製造されます。この物理的特性がプローブの中心周波数を決定する基本原理です。
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-card-header">
+      <span class="q-num">Q15</span>
+      <span class="diff-badge advanced">上級</span>
+      <div class="q-text">TGC/STCが対数アンプを用いる理由として最も適切なものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>エコー信号の位相を補正するため</div>
+      <div class="option"><span class="option-label">B</span>生体内での音波の振幅は深さに対して対数的に減衰するため、その補正に対数アンプが適しているから</div>
+      <div class="option"><span class="option-label">C</span>カラードプラのドプラシフトを計算するため</div>
+      <div class="option"><span class="option-label">D</span>プローブマーカーの信号を画面マーカーに変換するため</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      生体内を伝播する超音波の振幅は、距離（深さ）に対して<strong>対数的に減衰</strong>します。この減衰特性に合わせて補正するには対数アンプが適切であり、弱い信号の微妙な差を表示可能な形に変換します。TGC/STCはこの対数アンプと組み合わせて、深さに応じたリアルタイム増幅補正を行います。
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-card-header">
+      <span class="q-num">Q16</span>
+      <span class="diff-badge advanced">上級</span>
+      <div class="q-text">送信フォーカスと受信フォーカス（ダイナミックフォーカス）の違いとして正しいものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>送信フォーカスは複数点設定可能、受信フォーカスは1点のみ</div>
+      <div class="option"><span class="option-label">B</span>送信フォーカスは1回の送信につき1点のみ設定可能、受信フォーカスは深さに応じてリアルタイムに複数点設定できる</div>
+      <div class="option"><span class="option-label">C</span>送信・受信フォーカスはともに固定されており、変更できない</div>
+      <div class="option"><span class="option-label">D</span>送信フォーカスはTGCで調整し、受信フォーカスはゲインで調整する</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      <strong>送信フォーカス</strong>は各振動子の送信タイミングを制御するものですが、物理的制約から<strong>1回の送信につき1点のみ</strong>設定できます（多段フォーカスは複数回の送受信を繰り返す）。<strong>受信フォーカス（ダイナミックフォーカス）</strong>は受信中に遅延回路をリアルタイムで切り替えるため、1回の受信で複数のフォーカス点を達成でき、フレームレートを損ないません。
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-card-header">
+      <span class="q-num">Q17</span>
+      <span class="diff-badge advanced">上級</span>
+      <div class="q-text">深さ設定を大きくしすぎた場合に生じうる「レンジアンビギュイティ（Range Ambiguity）」の原因として正しいものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>フォーカス点が深くなりすぎて分解能が低下するため</div>
+      <div class="option"><span class="option-label">B</span>PRFが高くなりすぎて、深部から戻る前に次のパルスを送ってしまうことで、深いエコーが浅い位置に誤表示されるため</div>
+      <div class="option"><span class="option-label">C</span>TGCの補正が追いつかず深部が暗くなるため</div>
+      <div class="option"><span class="option-label">D</span>プローブマーカーの誤認から生じる左右の誤表示のため</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      レンジアンビギュイティは、<strong>PRFが高い（パルス間隔が短い）場合</strong>に起こります。深部からのエコーが戻る前に次のパルスが送られると、深部エコーが次のパルスに対する浅部エコーとして誤認され、実際より浅い位置に表示されます。深さ設定を深くする際はPRFを下げる必要があり、これを怠るとこのアーチファクトが生じます。
+    </div>
+  </div>
+
+  <!-- Q18 臨床シナリオ -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-card-header">
+      <span class="q-num">Q18</span>
+      <span class="diff-badge advanced">上級</span>
+      <div class="q-text">【臨床シナリオ】救急外来でFASTを施行中、心窩部からの観察で心膜腔が見えにくい。画像全体は均一に暗い。適切な初期対応として最も正しいものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>TGCスライドの深部側のみを上げる</div>
+      <div class="option"><span class="option-label">B</span>ゲインを上げて画像全体を明るくする</div>
+      <div class="option"><span class="option-label">C</span>周波数を下げてプローブを変更する</div>
+      <div class="option"><span class="option-label">D</span>フォーカス点を増やす</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      「画像全体が均一に暗い」場合は、<strong>ゲインを上げる</strong>のが適切です。TGCは「特定の深さだけが暗い」場合に有効です。全体的な暗さはゲイン不足を示します。FASTでは心窩部観察時にゲインを上げることが実際に推奨される手技です。周波数変更やフォーカス追加は、この状況での第一選択ではありません。
+    </div>
+  </div>
+
+  <!-- Q19 臨床シナリオ -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-card-header">
+      <span class="q-num">Q19</span>
+      <span class="diff-badge advanced">上級</span>
+      <div class="q-text">【臨床シナリオ】肥満患者の腹部エコーで浅部の輝度は適切だが、肝後区域（深部）の観察が困難な状況。最も適切な調整方法はどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>ゲインを下げて全体を暗くする</div>
+      <div class="option"><span class="option-label">B</span>TGCスライドで深部側のみを上げ、浅部はそのままにする</div>
+      <div class="option"><span class="option-label">C</span>プローブマーカーの方向を変更する</div>
+      <div class="option"><span class="option-label">D</span>フレームレートを下げる</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：B</div>
+      「浅部は適切、深部だけが暗い」というのは TGC の適応です。<strong>深部のスライドのみを上げる</strong>ことで、浅部の画質を維持しながら深部の輝度を補正できます。肥満患者では皮下組織による超音波減衰が通常より大きいため、TGCの手動調整が特に重要になります。
+    </div>
+  </div>
+
+  <!-- Q20 臨床シナリオ -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-card-header">
+      <span class="q-num">Q20</span>
+      <span class="diff-badge advanced">上級</span>
+      <div class="q-text">【臨床シナリオ】超音波ガイド下中心静脈カテーテル留置を施行中、プローブマーカーの向きを誤認したまま穿刺しようとした場合に生じるリスクとして最も適切なものはどれか。</div>
+    </div>
+    <div class="q-options">
+      <div class="option"><span class="option-label">A</span>画像が全体的に暗くなる</div>
+      <div class="option"><span class="option-label">B</span>深部の構造が浅く表示される</div>
+      <div class="option"><span class="option-label">C</span>画面上の動きと実際の手の動きが逆になり、血管・臓器損傷などの重篤な合併症を起こしうる</div>
+      <div class="option"><span class="option-label">D</span>フォーカスが自動的にずれる</div>
+    </div>
+    <button class="answer-toggle" onclick="toggleAnswer(this)">答えと解説を見る</button>
+    <div class="answer-body">
+      <div class="correct-label">正解：C</div>
+      プローブマーカーの誤認は手技中に最も危険な状況です。マーカーが逆向きだと「画面上では針が血管に近づいている」のに、<strong>実際の手の動きは逆方向</strong>になってしまい、重要な構造（動脈・神経・胸腔など）を損傷するリスクがあります。超音波ガイド下手技の前には必ずマーカーの向きを確認することが安全管理上の基本事項です。
+    </div>
+  </div>
+
+  <!-- Study link -->
+  <div class="study-banner">
+    <p>解説に戻って知識を再確認しましょう。</p>
+    <a class="study-btn" href="../input/ch09_input.html">← 解説ページへ</a>
+  </div>
+
+</main>
+
+<footer>
+  <strong>POCUS-LOOP</strong> — Point-of-Care Ultrasound Learning Platform<br>
+  参考文献：Hoppmann et al. (2022) <em>Point-of-Care Ultrasound Curriculum</em><br>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#3a5570;">D4.50 プリセット ／ D4.51 ゲイン ／ D4.52 TGC・STC ／ D4.53 周波数 ／ D4.54 深さ ／ D4.55 焦点 ／ D4.56 プローブマーカー</span>
+</footer>
+
+<script>
+  // Toggle answer reveal
+  function toggleAnswer(btn) {
+    btn.classList.toggle('open');
+    const body = btn.nextElementSibling;
+    body.classList.toggle('open');
+    updateProgress();
+  }
+
+  // Filter buttons
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.q-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      let visible = 0;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.level === filter) {
+          card.classList.remove('hidden');
+          visible++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      document.getElementById('visible-count').textContent = visible + ' 問表示中';
+      updateProgress();
+    });
+  });
+
+  // Progress tracking
+  function updateProgress() {
+    const visibleCards = [...cards].filter(c => !c.classList.contains('hidden'));
+    const answered = visibleCards.filter(c => c.querySelector('.answer-body.open')).length;
+    const total = visibleCards.length;
+    const pct = total > 0 ? (answered / total) * 100 : 0;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = answered + ' / ' + total + ' 問 解答済み';
+  }
+
+  // Init
+  document.getElementById('visible-count').textContent = cards.length + ' 問表示中';
+  document.getElementById('total-count').textContent = cards.length + ' questions';
+  updateProgress();
+</script>
+</body>
+</html>

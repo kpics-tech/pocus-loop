@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch13 問題集 患者ケア・倫理 | POCUS-LOOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --accent: #2d6a4f;
+    --accent2: #40916c;
+    --accent3: #74c69d;
+    --warm: #b5451b;
+    --warm2: #e07a5f;
+    --gold: #c9a84c;
+    --text: #1a1a1a;
+    --text2: #4a4a4a;
+    --text3: #7a7a7a;
+    --border: #ddd8ce;
+    --correct: #1b6f3a;
+    --correct-bg: #e8f5ed;
+    --wrong: #8b1a1a;
+    --wrong-bg: #fdf0f0;
+    --shadow: rgba(45,106,79,0.10);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    gap: 16px;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--accent3); }
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%, #52b788 100%);
+    color: #fff;
+    padding: 48px 24px 38px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .hero-sub { font-size: 0.88rem; opacity: 0.8; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    position: sticky;
+    top: 56px;
+    z-index: 90;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .stats-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text2);
+  }
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  .reset-btn {
+    margin-left: auto;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.78rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    color: var(--text3);
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--warm2); color: var(--warm); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 20px 80px;
+  }
+
+  /* ── DIFFICULTY SECTION ── */
+  .difficulty-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 16px;
+  }
+  .diff-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 2px solid;
+  }
+  .diff-beginner { color: #1b6f3a; border-color: #1b6f3a; background: #e8f5ed; }
+  .diff-mid      { color: #7a5c00; border-color: #c9a84c; background: #fffbf0; }
+  .diff-adv      { color: #8b1a1a; border-color: #c0392b; background: #fdf5f5; }
+  .difficulty-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: box-shadow 0.25s;
+  }
+  .q-card:hover { box-shadow: 0 4px 18px var(--shadow); }
+
+  .q-header {
+    padding: 18px 22px 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(45,106,79,0.08);
+    border: 1px solid rgba(45,106,79,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .q-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  /* ── OPTIONS ── */
+  .options {
+    padding: 4px 22px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text2);
+    line-height: 1.65;
+    text-align: left;
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent2);
+    background: rgba(45,106,79,0.04);
+    color: var(--text);
+  }
+  .option-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    min-width: 22px;
+    padding-top: 2px;
+    color: var(--accent);
+  }
+
+  .option-btn.correct {
+    border-color: var(--correct);
+    background: var(--correct-bg);
+    color: var(--correct);
+  }
+  .option-btn.correct .option-label { color: var(--correct); }
+  .option-btn.wrong {
+    border-color: var(--wrong);
+    background: var(--wrong-bg);
+    color: var(--wrong);
+  }
+  .option-btn.wrong .option-label { color: var(--wrong); }
+  .option-btn:disabled { cursor: default; }
+
+  /* ── EXPLANATION ── */
+  .explanation {
+    display: none;
+    margin: 0 22px 20px;
+    background: #f5f9f5;
+    border: 1px solid rgba(45,106,79,0.2);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    font-size: 0.86rem;
+    color: var(--text2);
+    line-height: 1.8;
+  }
+  .explanation.show { display: block; }
+  .explanation strong { color: var(--accent); }
+  .explanation .correct-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--correct);
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+  }
+
+  /* ── D4 TAG ── */
+  .q-d4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    color: var(--text3);
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0 22px 14px;
+    display: inline-block;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: var(--border);
+    border-radius: 4px;
+    height: 6px;
+    margin: 0 22px 14px;
+    overflow: hidden;
+  }
+  /* hidden by default, shown after answer */
+
+  /* ── INPUT LINK BANNER ── */
+  .input-banner {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 28px;
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .input-banner-text { font-size: 0.9rem; color: var(--text2); font-weight: 500; }
+  .input-banner-text span { font-size: 0.8rem; color: var(--text3); display: block; margin-top: 2px; }
+  .input-link {
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 10px 22px;
+    border-radius: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+  }
+  .input-link:hover { transform: translateY(-1px); box-shadow: 0 4px 14px var(--shadow); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.75rem;
+    line-height: 1.7;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  @media (max-width: 600px) {
+    .q-header { padding: 14px 16px 10px; }
+    .options { padding: 4px 16px 14px; }
+    .explanation { margin: 0 16px 16px; }
+    .q-d4 { margin: 0 16px 12px; }
+    main { padding: 24px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">POCUS<span>—</span>LOOP</div>
+    <a href="../index.html" class="back-btn">← 目次に戻る</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">CHAPTER 13 &nbsp;/&nbsp; QUIZ</div>
+  <h1>患者ケア・倫理</h1>
+  <p class="hero-sub">D4.85 – D4.92 &nbsp;|&nbsp; 選択肢をクリックして答えを確認しましょう</p>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">問題数 <span class="stat-val" id="total-count">0</span></div>
+    <div class="stat-item">正解 <span class="stat-val" id="correct-count" style="color:var(--correct)">0</span></div>
+    <div class="stat-item">回答済み <span class="stat-val" id="answered-count">0</span></div>
+    <button class="reset-btn" onclick="resetAll()">リセット</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="quiz-main">
+
+  <!-- ==================== 初級 ==================== -->
+  <div class="difficulty-label">
+    <span class="diff-badge diff-beginner">初級</span>
+    <div class="difficulty-line"></div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" data-answer="B">
+    <div class="q-header">
+      <span class="q-num">Q1</span>
+      <span class="q-text">ALARAとはどのような原則か、最も適切に述べているのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.91</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>超音波検査は完全に安全であるため、照射時間に制限を設ける必要はない</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>診断に必要な最小限の出力・最短の照射時間で検査を行う</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>画像品質を最優先にし、出力を最大限に上げて検査する</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>放射線防護の観点から、超音波検査は年に1回以内に制限すべきである</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：B</div>
+      ALARAは「As Low As Reasonably Achievable（合理的に達成可能な限り低く）」の略。超音波は非電離放射線で相対的に安全だが、熱作用（TI）・機械的作用（MI）のリスクがゼロではないため、診断目的に最低限の曝露で検査を完了させる倫理的指針。Aは誤り（ゼロリスクではない）、Cは逆（出力を上げない）、Dは放射線との混同。
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" data-answer="C">
+    <div class="q-header">
+      <span class="q-num">Q2</span>
+      <span class="q-text">超音波ゲル（ゼリー）の主な役割はどれか。</span>
+    </div>
+    <span class="q-d4">D4.88</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>プローブを冷却し過熱を防ぐ</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>皮膚を消毒し感染を防ぐ</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>プローブと皮膚の間の空気を排除し、超音波の伝播を良くする</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>超音波の出力を増幅させる</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：C</div>
+      超音波は空気中をほとんど伝わらない（反射率が非常に高い）。ゲルはプローブと皮膚の間の空気層を排除し、音響エネルギーを効率よく生体内に伝達する媒質（音響カップリング剤）として機能する。冷却・消毒・増幅の役割はない。
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" data-answer="D">
+    <div class="q-header">
+      <span class="q-num">Q3</span>
+      <span class="q-text">FAST（外傷エコー）を行う際の標準的な患者体位はどれか。</span>
+    </div>
+    <span class="q-d4">D4.89</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>左側臥位</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>座位</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>腹臥位</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>仰臥位</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：D</div>
+      FASTは外傷患者のベッドサイドで迅速に腹腔内・心嚢内出血を評価する検査で、仰臥位（仰向け）が標準体位。剣状突起下から下腹部まで十分に露出して行う。左側臥位は心臓エコー、座位は呼吸困難患者の胸水評価に用いる。
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" data-answer="A">
+    <div class="q-header">
+      <span class="q-num">Q4</span>
+      <span class="q-text">超音波検査後の正しい対応として最も適切なのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.88 D4.90</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>皮膚に付着したゲルを濡れタオルなどで十分に拭き取り、所見をカルテに記録する</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>ゲルは自然乾燥させてよく、記録は翌日でよい</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>緊急でなければ画像保存は省略してよい</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>ゲルのアレルギーはないため清拭は不要である</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：A</div>
+      検査後はゲルを拭き取る（接触性皮膚炎予防・感染防止・プローブ保護）と、所見をカルテに記録する（情報共有・法的根拠）の両方が必要。ゲルには接触性皮膚炎（遅延型アレルギー）のリスクがある。記録なしは医療・法的観点から問題となりうる。
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" data-answer="B">
+    <div class="q-header">
+      <span class="q-num">Q5</span>
+      <span class="q-text">POCUSを「第6の身体診察」と呼ぶ理由として最も正しいのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.92</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>他の5つの診察法より優れているから</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>病歴・身体所見と統合して臨床判断に用いる身体診察の延長だから</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>6つ目の新しい国家試験科目として追加されたから</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>6種類のプローブを使用するから</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：B</div>
+      POCUSは「画像診断」ではなく「身体診察の延長」として位置付けられる。視診・触診・打診・聴診・問診（5つ）に加える「第6の診察」として、臨床情報（病歴・バイタル・身体所見）と統合して使用する点が本質。画像だけで診断を完結させない点が重要。
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" data-answer="C">
+    <div class="q-header">
+      <span class="q-num">Q6</span>
+      <span class="q-text">インフォームドコンセントの説明として正しいのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.86</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>書面への署名のみで成立する</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>緊急時は全く不要である</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>患者が内容を理解した上で自由意思で同意するプロセス全体を指す</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>医師が最善と判断した処置を患者に伝える行為である</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：C</div>
+      インフォームドコンセントは「説明→理解確認→同意」のプロセス全体を指す。署名だけでは不十分（理解が伴わなければ同意は成立しない）。緊急時は推定的同意や家族への説明で代替するが「不要」ではない。Dは「パターナリズム（父権主義）」の説明で誤り。
+    </div>
+  </div>
+
+  <!-- ==================== 中級 ==================== -->
+  <div class="difficulty-label">
+    <span class="diff-badge diff-mid">中級</span>
+    <div class="difficulty-line"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" data-answer="A">
+    <div class="q-header">
+      <span class="q-num">Q7</span>
+      <span class="q-text">装置画面に表示されるMI（Mechanical Index）は何のリスクを示す指標か。</span>
+    </div>
+    <span class="q-d4">D4.91</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>超音波による物理的衝撃（キャビテーションなど）のリスク</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>超音波エネルギーによる体内の温度上昇のリスク</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>電磁波による電離放射線被曝のリスク</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>プローブ過熱による皮膚熱傷のリスク</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：A</div>
+      MIはMechanical Index（機械的指標）で、超音波の音圧によるキャビテーション（微細気泡の生成・崩壊）など物理的・機械的な生体作用のリスクを示す。温度上昇はTI（Thermal Index）が示す。超音波は非電離放射線（C誤り）、プローブ温度はMIとは別（D誤り）。
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" data-answer="D">
+    <div class="q-header">
+      <span class="q-num">Q8</span>
+      <span class="q-text">心臓エコー（基本FoCUS）でより良好な画像を得るために推奨される体位はどれか。</span>
+    </div>
+    <span class="q-d4">D4.89</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>仰臥位（あおむけ）</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>右側臥位</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>座位（起座位）</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>左側臥位</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：D</div>
+      左側臥位（左向きに横になる）にすると心臓が重力の影響で前胸壁に近づき、肺のガスが画像に入りにくくなるため描出が改善する。仰臥位でも可能だが重症患者など体位変換困難な場合の妥協案。右側臥位・座位は心臓エコーの標準体位ではない。
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" data-answer="B">
+    <div class="q-header">
+      <span class="q-num">Q9</span>
+      <span class="q-text">超音波検査において「シネ（動画）保存」が「静止画保存」と比べて優れている点はどれか。</span>
+    </div>
+    <span class="q-d4">D4.90</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>ファイルサイズが小さく保存容量を節約できる</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>後から最適なフレームを選択でき、動態（血流・弁運動など）を評価できる</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>他医療者への説明には動画より静止画の方が分かりやすい</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>患者の個人情報保護の観点から静止画より安全である</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：B</div>
+      シネ保存ではフリーズ前の数秒間の動画を保存するため、①後から任意フレームの選択が可能、②血流・心臓弁の動き・腸蠕動などの動態情報を評価できる、という利点がある。ファイルサイズは静止画より大きい（A誤り）。個人情報保護は保存形式による差はない（D誤り）。
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" data-answer="C">
+    <div class="q-header">
+      <span class="q-num">Q10</span>
+      <span class="q-text">頸部への超音波プローブの過度な圧迫が引き起こす可能性がある有害事象はどれか。</span>
+    </div>
+    <span class="q-d4">D4.88</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>頸動脈解離</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>気管閉塞</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>迷走神経反射（徐脈・血圧低下）</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>音響外傷による難聴</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：C</div>
+      頸部には迷走神経が走行しており、強い圧迫により迷走神経反射が誘発され、徐脈（心拍数低下）や血圧低下が起こることがある。特に頸動脈洞近傍での圧迫で起きやすい。患者の顔色・脈を確認しながら優しく操作することが重要。頸動脈解離・気管閉塞は通常の診断的圧迫では起きない。
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" data-answer="A">
+    <div class="q-header">
+      <span class="q-num">Q11</span>
+      <span class="q-text">I-AIMモデルにおいて「M」が示すステップはどれか。</span>
+    </div>
+    <span class="q-d4">D4.92</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>Medical Decision-Making（臨床判断への統合）</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>Monitoring（継続的なモニタリング）</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>Measurement（計測値の算出）</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>Magnification（画像の拡大）</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：A</div>
+      I-AIMはPOCUS習得の4ステップモデル：I（Indication：適応）→ A（Acquisition：画像取得）→ I（Interpretation：解釈）→ M（Medical Decision-Making：臨床判断への統合）。最終ゴールは「画像を正しく撮れること」ではなく「臨床判断に結びつけること」である。
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" data-answer="D">
+    <div class="q-header">
+      <span class="q-num">Q12</span>
+      <span class="q-text">超音波ゲルによる接触性皮膚炎について正しいのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.88</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>即時型（I型）アレルギーで、接触直後から症状が出る</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>感染によるもので、ゲルの清拭では予防できない</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>皮膚炎が起きたことはなく、臨床的に問題ではない</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>遅延型（IV型）アレルギーで、検査後数時間〜数日後に発症しうる</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：D</div>
+      超音波ゲルによる接触性皮膚炎はIV型（遅延型）アレルギーで、検査直後ではなく数時間〜48時間後に発症することがある。これは「検査後に皮膚がかぶれた」という患者からの後日訴えとして現れるため、原因として見落とされやすい。ゲルを丁寧に清拭することがリスク低減につながる。
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" data-answer="B">
+    <div class="q-header">
+      <span class="q-num">Q13</span>
+      <span class="q-text">DVT（深部静脈血栓症）の超音波評価で適切な体位はどれか。</span>
+    </div>
+    <span class="q-d4">D4.89</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>トレンデレンブルグ体位（頭低位）</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>下肢下垂位（下肢を心臓より低くする）</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>左側臥位</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>腹臥位</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：B</div>
+      DVT評価では下肢静脈を観察するため、下肢を心臓より低い位置に下垂させると重力により静脈が拡張し描出しやすくなる。逆のトレンデレンブルグ（頭低位）は心嚢穿刺などで用いる体位。左側臥位は心臓エコー用。
+    </div>
+  </div>
+
+  <!-- ==================== 上級 ==================== -->
+  <div class="difficulty-label">
+    <span class="diff-badge diff-adv">上級</span>
+    <div class="difficulty-line"></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" data-answer="C">
+    <div class="q-header">
+      <span class="q-num">Q14</span>
+      <span class="q-text">眼球エコー施行時に厳守すべきALARA基準の組み合わせとして正しいのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.91</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>TI &lt; 2.0、MI ≤ 0.5</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>TI &lt; 1.5、MI ≤ 1.0</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>TI &lt; 1.0、MI ≤ 0.23</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>TI &lt; 0.5、MI ≤ 0.1</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：C</div>
+      眼球は脆弱な組織であり、超音波エネルギーによる熱・機械的損傷リスクが高い。推奨基準はTI &lt; 1.0（熱的指標）、MI ≤ 0.23（機械的指標）で、他部位と比べ非常に厳格。胎児も同様に低い基準が適用される。これらを超えないようゲイン・パワー設定を調整する。
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" data-answer="A">
+    <div class="q-header">
+      <span class="q-num">Q15</span>
+      <span class="q-text">【臨床シナリオ】外傷患者（40代男性）に対してFAST施行。Morrison窩に液体貯留を認めた。血圧110/70 mmHg、脈拍90/分と安定している。次の対応として最も適切なのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.92</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>バイタルが安定しているためCT検査に進み精査する</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>エコーで液体貯留を確認したため即時緊急開腹手術を行う</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>液体貯留は生理的なものと判断し経過観察のみとする</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>エコー所見のみで診断は完結しているためそれ以上の検査は不要</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：A</div>
+      これはD4.92「画像と臨床所見の統合」の典型的な臨床シナリオ。FAST陽性（液体貯留あり）であっても、バイタルが安定していれば「即時手術」ではなく「CT精査→原因の特定・定量的評価」が適切。POCUSはyesNo判断（出血あり/なし）には優れるが、出血量・出血源の確定には精密検査が必要。エコー単独での診断完結（D）は誤り。
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" data-answer="D">
+    <div class="q-header">
+      <span class="q-num">Q16</span>
+      <span class="q-text">【臨床シナリオ】抗凝固薬（ワルファリン）を服用中の70代女性に対して胸水評価のため超音波検査を施行した。検査翌日、患者から「検査した場所の皮膚が青くなっている」と連絡があった。考えられる原因と対応として最も適切なのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.88</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>超音波による電離放射線の影響と考え、放射線科にコンサルトする</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>接触性皮膚炎と考え、抗アレルギー薬を処方する</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>経過観察のみでよく、特に対応は不要である</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>プローブ圧迫による皮下血腫と考え、凝固能（PT-INRなど）を確認しつつ局所の評価を行う</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：D</div>
+      抗凝固薬服用患者では、プローブの圧迫のみで皮下出血・皮下血腫を形成することがある。青い変色（皮下血腫）はその典型的な所見。対応としてPT-INRなどの凝固能確認と局所評価（血腫の大きさ・拡大の有無）が必要。超音波は非電離放射線（A誤り）、接触性皮膚炎は皮膚炎症状であり青変・血腫とは異なる（B誤り）。
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" data-answer="B">
+    <div class="q-header">
+      <span class="q-num">Q17</span>
+      <span class="q-text">【臨床シナリオ】意識障害（GCS 8点）の患者に対して緊急POCUSを行う必要がある。インフォームドコンセントの取り扱いとして最も適切なのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.86</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>意識障害があるため同意取得は永久に不要であり、記録も必要ない</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>推定的同意・家族への説明で代替し、「緊急施行・同意取得不能」を記録に残す</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>同意が取れるまで検査を延期する</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>口頭での同意のみ取得し、書面記録は省略してよい</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：B</div>
+      緊急時に患者から直接同意を得られない場合、①患者の最善利益に基づく「推定的同意」での施行、②家族・代理人への説明・同意取得、③カルテへの「緊急施行・同意取得不能・代理同意」の記録、が正しい対応。同意が永久不要・記録不要（A）、検査延期（C）、口頭のみで記録省略（D）はいずれも誤り。
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" data-answer="C">
+    <div class="q-header">
+      <span class="q-num">Q18</span>
+      <span class="q-text">腹腔穿刺前の超音波検査において、少量の腹水を穿刺部位に誘導するために有効な体位変換はどれか。</span>
+    </div>
+    <span class="q-d4">D4.89</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>左側臥位から仰臥位に戻す</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>トレンデレンブルグ（頭低位）体位</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>半座位または側臥位にして液体を穿刺側に移動させる</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>腹臥位</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：C</div>
+      腹水量が少ない場合、仰臥位では液体が広く薄く分布して穿刺しにくいことがある。半座位（上体を起こす）にすると重力で液体が下腹部・骨盤腔に集まり、また側臥位にすると穿刺側に液体が移動して描出・穿刺が容易になる。トレンデレンブルグ（頭低位）は腹水が頭側に移動するため不適。
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" data-answer="A">
+    <div class="q-header">
+      <span class="q-num">Q19</span>
+      <span class="q-text">【上級シナリオ】研修医が初めてPOCUSを学んでいる。「エコーで腹水が見えた！」と画像所見のみで診断を確定しようとしている。指導医として最も適切な指摘はどれか。</span>
+    </div>
+    <span class="q-d4">D4.92 D4.85</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>腹水様の所見はアーチファクトである可能性もあり、必ず病歴・身体所見・バイタルと照合して判断すること</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>エコー所見は最も信頼性が高いため、画像のみで診断を確定してよい</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>腹水の有無はエコーに映れば確実であり、他の情報は不要である</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>ゲインを上げれば必ず腹水が見えるようになる</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：A</div>
+      POCUSの最重要原則：「画像のみで診断を完結させない」。低エコー域はアーチファクト・腸管内液・脂肪織など多様な鑑別があり、臨床情報との照合が必須。I-AIMモデルのM（Medical Decision-Making）に到達するには、画像（Acquisition・Interpretation）を臨床情報と統合する習慣が不可欠。ゲイン調整は画像の見やすさを変えるが、存在しないものを映し出したり診断精度を変えるものではない（D誤り）。
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" data-answer="B">
+    <div class="q-header">
+      <span class="q-num">Q20</span>
+      <span class="q-text">POCUSにおける「所見の記録完了」の医療・法的観点からの意義として最も重要なのはどれか。</span>
+    </div>
+    <span class="q-d4">D4.90</span>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,'A')"><span class="option-label">A</span>記録することで保険点数が加算されるから</button>
+      <button class="option-btn" onclick="answer(this,'B')"><span class="option-label">B</span>記録のない検査は法的・医療的観点から「実施されなかった」と見なされうるから</button>
+      <button class="option-btn" onclick="answer(this,'C')"><span class="option-label">C</span>記録はICU専用の義務であり、一般病棟では不要だから</button>
+      <button class="option-btn" onclick="answer(this,'D')"><span class="option-label">D</span>静止画のみ保存すれば十分であり、カルテ記載は不要だから</button>
+    </div>
+    <div class="explanation">
+      <div class="correct-label">✓ 正解：B</div>
+      医療・法的観点では「記録なし＝施行なし」と解釈されることがある。医療紛争・インシデントの際に画像・カルテ記録が証拠となる。緊急時でも最低限「腹水あり」「気胸なし」などの簡潔な記録が必要。ICU専用ではなく全診療場面で求められる（C誤り）。画像保存だけでなくカルテ文書記載も必要（D誤り）。
+    </div>
+  </div>
+
+  <!-- INPUT LINK BANNER -->
+  <div class="input-banner">
+    <div class="input-banner-text">
+      解説ページに戻る
+      <span>Ch13 患者ケア・倫理のインプット教材を確認する</span>
+    </div>
+    <a href="../input/ch13_input.html" class="input-link">← 解説ページへ</a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>POCUS-LOOP</strong> &nbsp;|&nbsp; 参考文献：Hoppmann et al. (2022) <em>Point-of-Care Ultrasound Curriculum</em></p>
+  <p style="margin-top:6px;">D4.85–D4.92 &nbsp;: 患者ケア・専門倫理（Patient Care &amp; Professional Ethics）</p>
+  <p style="margin-top:6px; font-size:0.7rem;">本資料は教育目的で作成されています。臨床判断は必ず担当医の指示に従ってください。</p>
+</footer>
+
+<script>
+  // State
+  let totalAnswered = 0;
+  let totalCorrect = 0;
+  const cards = document.querySelectorAll('.q-card');
+  document.getElementById('total-count').textContent = cards.length;
+
+  function answer(btn, selected) {
+    const card = btn.closest('.q-card');
+    if (card.dataset.answered) return;
+    card.dataset.answered = '1';
+
+    const correct = card.dataset.answer;
+    const allBtns = card.querySelectorAll('.option-btn');
+    const explanation = card.querySelector('.explanation');
+
+    allBtns.forEach(b => {
+      b.disabled = true;
+      const label = b.querySelector('.option-label').textContent.trim();
+      if (label === correct) b.classList.add('correct');
+      else if (label === selected && selected !== correct) b.classList.add('wrong');
+    });
+
+    explanation.classList.add('show');
+
+    totalAnswered++;
+    if (selected === correct) totalCorrect++;
+    document.getElementById('answered-count').textContent = totalAnswered;
+    document.getElementById('correct-count').textContent = totalCorrect;
+  }
+
+  function resetAll() {
+    cards.forEach(card => {
+      delete card.dataset.answered;
+      card.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('correct', 'wrong');
+      });
+      const exp = card.querySelector('.explanation');
+      if (exp) exp.classList.remove('show');
+    });
+    totalAnswered = 0;
+    totalCorrect = 0;
+    document.getElementById('answered-count').textContent = 0;
+    document.getElementById('correct-count').textContent = 0;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

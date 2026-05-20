@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch12 基本組織の識別 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --bg2: #ede7d9;
+    --surface: #ffffff;
+    --surface2: #faf7f2;
+    --border: #d4c9b5;
+    --text: #2c2416;
+    --text2: #6b5e4a;
+    --text3: #9c8b73;
+    --accent: #c0392b;
+    --accent2: #e67e22;
+    --accent3: #27ae60;
+    --accent4: #2980b9;
+    --accent5: #8e44ad;
+    --accent6: #16a085;
+    --accent7: #d35400;
+    --accent8: #2c3e50;
+    --accent9: #7f8c8d;
+    --gold: #b8860b;
+    --shadow: 0 2px 12px rgba(44,36,22,0.08);
+    --shadow-lg: 0 8px 32px rgba(44,36,22,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--text);
+    color: var(--bg);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: var(--bg);
+    text-decoration: none;
+  }
+  .logo span {
+    color: var(--accent2);
+  }
+
+  .nav-back {
+    font-size: 0.8rem;
+    color: var(--bg2);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+  .nav-back:hover { color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #2c2416 0%, #4a3728 40%, #6b4c35 100%);
+    color: var(--bg);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.02) 40px,
+      rgba(255,255,255,0.02) 80px
+    );
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent2);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.7);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── OVERVIEW ── */
+  .tissue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    padding: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .tissue-chip {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+  .tissue-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: currentColor;
+  }
+  .tissue-chip .chip-icon { font-size: 1.4rem; }
+  .tissue-chip .chip-d4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    font-weight: 600;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 16px 64px;
+  }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 72px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+    transition: background 0.15s;
+  }
+  .section-header:hover { background: var(--surface2); }
+
+  .section-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tissue-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .section-title-text h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .d4-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  .chevron {
+    font-size: 1rem;
+    color: var(--text3);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+  .section-card.open .chevron { transform: rotate(180deg); }
+
+  .section-body {
+    display: none;
+    padding: 0 20px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .section-card.open .section-body { display: block; }
+
+  /* ── CONTENT BLOCKS ── */
+  .block {
+    margin-top: 18px;
+  }
+  .block-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text2);
+  }
+  .block-title .bicon { font-size: 1rem; }
+
+  .block p {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* echo level indicator */
+  .echo-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .echo-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text2);
+    min-width: 60px;
+  }
+  .echo-visual {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .echo-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+  }
+  .echo-scale {
+    font-size: 0.65rem;
+    color: var(--text3);
+    display: flex;
+    gap: 18px;
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* pattern badge */
+  .pattern-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 4px 4px 0 0;
+    color: var(--text);
+  }
+  .pattern-pill .pill-icon { font-size: 0.9rem; }
+
+  /* highlight box */
+  .highlight-box {
+    background: var(--surface2);
+    border-left: 3px solid;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    line-height: 1.7;
+  }
+
+  /* key-value list */
+  .kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .kv-row {
+    display: flex;
+    gap: 10px;
+    font-size: 0.85rem;
+    align-items: flex-start;
+  }
+  .kv-key {
+    font-weight: 700;
+    min-width: 80px;
+    flex-shrink: 0;
+    color: var(--text2);
+  }
+  .kv-val { color: var(--text); }
+
+  /* warning */
+  .warn-box {
+    background: #fff8f0;
+    border: 1.5px solid #f0a070;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    color: #7a3a10;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .warn-box .warn-icon { font-size: 1rem; flex-shrink: 0; }
+
+  /* ── SUPPLEMENT ── */
+  .supplement-section {
+    background: linear-gradient(135deg, #fffdf5, #f5f0e8);
+    border: 2px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 28px 0;
+  }
+  .supplement-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .supplement-section p, .supplement-section li {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .supplement-section ul {
+    padding-left: 1.2em;
+    margin-top: 8px;
+  }
+  .supplement-section li { margin-bottom: 6px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: var(--text3);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.75rem;
+    line-height: 1.9;
+  }
+  footer a { color: var(--accent2); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 36px 16px 32px; }
+    .tissue-grid { grid-template-columns: repeat(3, 1fr); padding: 16px; gap: 8px; }
+    main { padding: 12px 12px 48px; }
+    .section-header { padding: 14px 16px; }
+    .section-body { padding: 0 16px 20px; }
+  }
+
+  /* color schemes per tissue */
+  .t-fluid  .tissue-icon { background: #e8f4fd; }
+  .t-fat    .tissue-icon { background: #fef9e7; }
+  .t-soft   .tissue-icon { background: #fdf2f8; }
+  .t-bone   .tissue-icon { background: #f2f3f4; }
+  .t-muscle .tissue-icon { background: #eafaf1; }
+  .t-cart   .tissue-icon { background: #e8f8f5; }
+  .t-tendon .tissue-icon { background: #fef5e7; }
+  .t-nerve  .tissue-icon { background: #f5eef8; }
+  .t-vessel .tissue-icon { background: #fdedec; }
+
+  .t-fluid  .d4-badge { background: #d6eaf8; color: #1a5276; }
+  .t-fat    .d4-badge { background: #fef9e7; color: #7d6608; }
+  .t-soft   .d4-badge { background: #fde8f5; color: #6c3483; }
+  .t-bone   .d4-badge { background: #f2f3f4; color: #2c3e50; }
+  .t-muscle .d4-badge { background: #d5f5e3; color: #1e8449; }
+  .t-cart   .d4-badge { background: #d1f2eb; color: #148f77; }
+  .t-tendon .d4-badge { background: #fef0cd; color: #9a7d0a; }
+  .t-nerve  .d4-badge { background: #e8daef; color: #7d3c98; }
+  .t-vessel .d4-badge { background: #fadbd8; color: #922b21; }
+
+  .t-fluid  .section-header:hover { background: #f0f8ff; }
+  .t-fat    .section-header:hover { background: #fffdf0; }
+  .t-soft   .section-header:hover { background: #fdf5fb; }
+  .t-bone   .section-header:hover { background: #f8f8f8; }
+  .t-muscle .section-header:hover { background: #f0fdf6; }
+  .t-cart   .section-header:hover { background: #f0fdf8; }
+  .t-tendon .section-header:hover { background: #fffbf0; }
+  .t-nerve  .section-header:hover { background: #faf5fd; }
+  .t-vessel .section-header:hover { background: #fdf5f5; }
+
+  .hl-fluid  { border-color: var(--accent4); }
+  .hl-fat    { border-color: var(--accent2); }
+  .hl-soft   { border-color: var(--accent5); }
+  .hl-bone   { border-color: var(--accent8); }
+  .hl-muscle { border-color: var(--accent3); }
+  .hl-cart   { border-color: var(--accent6); }
+  .hl-tendon { border-color: var(--accent7); }
+  .hl-nerve  { border-color: var(--accent5); }
+  .hl-vessel { border-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../index.html" class="logo">POCUS<span>—</span>LOOP</a>
+  <a href="../index.html" class="nav-back">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">Chapter 12 · D4.76–D4.84</div>
+  <h1>基本組織の識別</h1>
+  <p class="hero-sub">Tissue Identification in Ultrasound</p>
+</div>
+
+<!-- Quick navigation chips -->
+<div class="tissue-grid">
+  <a href="#fluid" class="tissue-chip t-fluid">
+    <span class="chip-icon">💧</span>液体
+    <span class="chip-d4">D4.76</span>
+  </a>
+  <a href="#fat" class="tissue-chip t-fat">
+    <span class="chip-icon">🟡</span>脂肪
+    <span class="chip-d4">D4.77</span>
+  </a>
+  <a href="#soft" class="tissue-chip t-soft">
+    <span class="chip-icon">🩹</span>軟部組織
+    <span class="chip-d4">D4.78</span>
+  </a>
+  <a href="#bone" class="tissue-chip t-bone">
+    <span class="chip-icon">🦴</span>骨
+    <span class="chip-d4">D4.79</span>
+  </a>
+  <a href="#muscle" class="tissue-chip t-muscle">
+    <span class="chip-icon">💪</span>筋肉
+    <span class="chip-d4">D4.80</span>
+  </a>
+  <a href="#cartilage" class="tissue-chip t-cart">
+    <span class="chip-icon">⬛</span>軟骨
+    <span class="chip-d4">D4.81</span>
+  </a>
+  <a href="#tendon" class="tissue-chip t-tendon">
+    <span class="chip-icon">🔗</span>腱
+    <span class="chip-d4">D4.82</span>
+  </a>
+  <a href="#nerve" class="tissue-chip t-nerve">
+    <span class="chip-icon">🕸️</span>神経
+    <span class="chip-d4">D4.83</span>
+  </a>
+  <a href="#vessel" class="tissue-chip t-vessel">
+    <span class="chip-icon">🔴</span>血管
+    <span class="chip-d4">D4.84</span>
+  </a>
+</div>
+
+<main>
+
+  <!-- ── D4.76 液体 ── -->
+  <div class="section-card t-fluid" id="fluid">
+    <div class="section-header" onclick="toggleCard(this)">
+      <div class="section-title-row">
+        <div class="tissue-icon">💧</div>
+        <div class="section-title-text">
+          <h2>液体（Fluid）</h2>
+          <span class="d4-badge">D4.76</span>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔰</span>初学者向け説明</div>
+        <p>水が入った黒いビニール袋を想像してください。水は音波を「邪魔しない」ので、超音波は中で反射せず全てスルーします。画面には<strong>真っ黒</strong>が映り、さらにその奥が「光ったように明るく」見えます。お腹に見慣れない「黒い池」が現れたら、それは本来ないはずの液体（出血・腹水）のサインです。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">📖</span>定義</div>
+        <p>液体は超音波の減衰がほとんどなく内部で反射を生じないため、<strong>無エコー（anechoic）</strong>として描出される組織・体液成分。生理的な液体（血液・尿・胆汁・羊水など）および病的な液体貯留（腹水・胸水・心嚢液・膿瘍内容物）を含む。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚙️</span>メカニズム</div>
+        <div class="highlight-box hl-fluid">
+          <strong>無エコー：</strong>液体内部は均一で音響インピーダンスの差がほぼゼロ → 反射波がプローブに戻らない → 黒く映る。<br><br>
+          <strong>後方エコー増強（posterior acoustic enhancement）：</strong>液体は固体に比べ音波の減衰が極めて少ないため、その後方組織に届くエネルギーが相対的に増加 → 後ろが白く輝く。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🏥</span>臨床的意義</div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-key">FAST</span><span class="kv-val">外傷患者のMorison窩・脾腎間・骨盤内などに「黒い領域」＝腹腔内出血を即座に検出</span></div>
+          <div class="kv-row"><span class="kv-key">心嚢液</span><span class="kv-val">心臓周囲の無エコー領域で心タンポナーデを診断</span></div>
+          <div class="kv-row"><span class="kv-key">胸水</span><span class="kv-val">胸腔内の無エコー領域として検出、ドレナージガイドにも利用</span></div>
+          <div class="kv-row"><span class="kv-key">膀胱・胆嚢</span><span class="kv-val">正常でも無エコー → 内部に白い構造（結石など）があれば病変</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔍</span>関連概念・鑑別</div>
+        <p><strong>液体 vs 心外膜下脂肪：</strong>心膜に隣接する脂肪は低エコーを呈し心嚢液と混同されやすい。脂肪は後方増強を<em>伴わない</em>点で鑑別する。<br>
+        <strong>単純液体 vs 複雑性液体：</strong>膿や血腫では内部に浮遊するエコーや隔壁が生じ、完全な無エコーにならない場合がある。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚠️</span>注意点</div>
+        <div class="warn-box"><span class="warn-icon">⚠️</span><span>ゲイン（輝度）を上げすぎると、本来無エコーの液体内に「偽エコー（artifact）」が出現し、血腫や感染性液体と誤認する危険がある。常に適切なゲイン設定が必要。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── D4.77 脂肪 ── -->
+  <div class="section-card t-fat" id="fat">
+    <div class="section-header" onclick="toggleCard(this)">
+      <div class="section-title-row">
+        <div class="tissue-icon">🟡</div>
+        <div class="section-title-text">
+          <h2>脂肪（Fat）</h2>
+          <span class="d4-badge">D4.77</span>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔰</span>初学者向け説明</div>
+        <p>脂肪の見え方は「場所によって変わる」という点が特徴です。皮膚の下にある皮下脂肪は「白い網の目の中に灰色の格子」のように見え、肝臓に脂肪が溜まると肝全体が「白っぽく明るく」なります。また、心臓周りの脂肪は逆に「黒っぽく」見えることもあり、液体と間違えやすい厄介者です。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">📖</span>定義</div>
+        <p>脂肪組織は一般的に<strong>高エコー（hyperechoic）</strong>を呈するが、部位・構造・周囲組織との音響インピーダンス差によってエコー輝度が変化する。皮下脂肪では低エコーの脂肪小葉と高エコーの線維性隔壁が混在し、網状パターンを形成する。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚙️</span>メカニズム</div>
+        <div class="highlight-box hl-fat">
+          脂肪組織は内部の線維性隔壁と脂肪小葉の界面で多数の微小反射を生じる → 散乱エコーが増加 → 全体として高輝度に映る。<br>脂肪肝では肝細胞内の脂肪滴が超音波の散乱を増大させ、肝実質の輝度が上昇（bright liver）。<br>心外膜下脂肪は構造が疎で隔壁が少なく → 散乱が少なく低エコー寄りになることがある。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🏥</span>臨床的意義</div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-key">脂肪肝</span><span class="kv-val">肝実質輝度上昇・肝腎コントラスト増大・深部減衰増加で診断</span></div>
+          <div class="kv-row"><span class="kv-key">皮下腫瘤</span><span class="kv-val">脂肪腫は楕円形の高エコー塊として観察可能</span></div>
+          <div class="kv-row"><span class="kv-key">関節</span><span class="kv-val">肘関節の後方脂肪体（fat pad sign）は高エコーの塊として描出され、関節液貯留の間接所見となる</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔍</span>関連概念・鑑別</div>
+        <p><strong>心外膜下脂肪 vs 心嚢液：</strong>心外膜下脂肪は低エコーを呈し後方増強を伴わない。心嚢液は完全な無エコーで後方増強あり。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚠️</span>注意点</div>
+        <div class="warn-box"><span class="warn-icon">⚠️</span><span>心臓周囲の「黒い領域」が心外膜下脂肪か心嚢液かを誤診すると、不必要な心嚢穿刺を招く危険がある。後方エコー増強の有無・局在・呼吸性変動などで慎重に鑑別する。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── D4.78 軟部組織 ── -->
+  <div class="section-card t-soft" id="soft">
+    <div class="section-header" onclick="toggleCard(this)">
+      <div class="section-title-row">
+        <div class="tissue-icon">🩹</div>
+        <div class="section-title-text">
+          <h2>軟部組織（Soft Tissue）</h2>
+          <span class="d4-badge">D4.78</span>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔰</span>初学者向け説明</div>
+        <p>皮膚の断面は「薄い白い層 → 網目模様 → 白い仕切り線 → 灰色の筋肉層」という「層状ケーキ」のように見えます。蜂窩織炎（皮膚の感染症）が起きると、この網目模様が乱れて「敷石のような模様（cobblestone appearance）」に変わります。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">📖</span>定義</div>
+        <p>皮下組織・筋膜など、骨・筋肉・腱・神経以外の軟部組織を指す。皮下組織は表層の高エコーな真皮（約2mm）とその下の低エコー脂肪・高エコー線維組織の混在層として描出される。<strong>筋膜（fascia）</strong>は高エコーの明瞭な線状構造として筋肉を包む。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚙️</span>メカニズム</div>
+        <div class="highlight-box hl-soft">
+          真皮：密な線維組織 → 多くの音響界面 → 高エコー（白い線）<br>
+          皮下脂肪：脂肪小葉＋線維性隔壁 → 網状の混合エコーパターン<br>
+          筋膜：薄く密な結合組織 → 鏡面反射 → 明瞭な高エコー線
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🏥</span>臨床的意義</div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-key">蜂窩織炎</span><span class="kv-val">皮下組織の輝度上昇＋不均一な低エコー域 → cobblestone appearance（敷石状変化）</span></div>
+          <div class="kv-row"><span class="kv-key">膿瘍</span><span class="kv-val">蜂窩織炎の所見に加え、内部に無エコー～低エコーの液体貯留を伴う → 切開排膿のガイドに使用</span></div>
+          <div class="kv-row"><span class="kv-key">異物</span><span class="kv-val">ガラスや木片などは皮下組織内の高エコー構造＋後方音響陰影として検出可能</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔍</span>関連概念・鑑別</div>
+        <p><strong>蜂窩織炎 vs 膿瘍：</strong>蜂窩織炎は液体貯留を伴わない敷石状変化のみ。膿瘍は内部に明確な無エコー/低エコーの液体が確認でき、圧迫で「揺れ（swirl sign）」を示すことがある。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚠️</span>注意点</div>
+        <div class="warn-box"><span class="warn-icon">⚠️</span><span>蜂窩織炎が疑われる部位への超音波は感染拡大の懸念から圧迫を最小限にすること。また、深部膿瘍はドップラーで周囲の充血（perifocal hyperemia）を確認することで診断精度が上がる。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── D4.79 骨 ── -->
+  <div class="section-card t-bone" id="bone">
+    <div class="section-header" onclick="toggleCard(this)">
+      <div class="section-title-row">
+        <div class="tissue-icon">🦴</div>
+        <div class="section-title-text">
+          <h2>骨（Bone）</h2>
+          <span class="d4-badge">D4.79</span>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔰</span>初学者向け説明</div>
+        <p>骨はコンクリートの壁のようなもの。超音波は表面に激突して<strong>全て跳ね返り</strong>、中へは一切入れません。だから「真っ白な線 → その後ろが真っ暗」という見え方になります。この白い線が「ズレている」「途切れている」ことで骨折を見つけられます。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">📖</span>定義</div>
+        <p>骨は密度が非常に高く超音波をほとんど透過しないため、骨皮質表面が<strong>強い高エコー（hyperechoic）</strong>の線状構造として描出され、その深部は超音波が届かない<strong>後方音響陰影（posterior acoustic shadow）</strong>となる。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚙️</span>メカニズム</div>
+        <div class="highlight-box hl-bone">
+          骨と軟部組織の音響インピーダンス差が極めて大きい → 骨表面でほぼ全反射<br>
+          透過エネルギーが極小 → 後方は信号なし（完全な音響陰影）<br>
+          骨内部（海綿骨・骨髄）の情報は得られない → 骨超音波は「表面の評価」に限られる
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🏥</span>臨床的意義</div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-key">骨折診断</span><span class="kv-val">高エコー線の断裂・段差（step-off sign）・皮質の不整で骨折を検出。肋骨・長管骨・胸骨に有用</span></div>
+          <div class="kv-row"><span class="kv-key">骨膜反応</span><span class="kv-val">骨膜の隆起や液体貯留（骨膜下血腫）を検出可能</span></div>
+          <div class="kv-row"><span class="kv-key">関節ガイド</span><span class="kv-val">骨の表面ラインを指標に関節腔穿刺の位置確認が可能</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔍</span>関連概念・鑑別</div>
+        <p><strong>骨 vs 腱・石灰化：</strong>腱や石灰化病変も高エコーを呈するが、後方音響陰影の程度・解剖学的位置・形状で鑑別する。腱は走行を追うことで識別できる。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚠️</span>注意点</div>
+        <div class="warn-box"><span class="warn-icon">⚠️</span><span>超音波で評価できるのは骨表面のみ。骨髄内病変（骨腫瘍・骨髄炎の深部）はMRIやCTが必要。また小児の軟骨成分が多い骨は成人とは異なる像を呈することに注意。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── D4.80 筋肉 ── -->
+  <div class="section-card t-muscle" id="muscle">
+    <div class="section-header" onclick="toggleCard(this)">
+      <div class="section-title-row">
+        <div class="tissue-icon">💪</div>
+        <div class="section-title-text">
+          <h2>筋肉（Muscle）</h2>
+          <span class="d4-badge">D4.80</span>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔰</span>初学者向け説明</div>
+        <p>筋肉は「切り方で全然違う模様」が見えます。縦に切ると白い細い糸が平行に並んだ「縦縞模様」、横に切ると暗い空に白い星が散りばめられた「星空模様（starry night）」。筋膜という白い仕切り線がそれぞれの筋肉の境界を作っています。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">📖</span>定義</div>
+        <p>骨格筋は脂肪や骨に比べて<strong>低エコー（hypoechoic）</strong>の実質を呈する。筋線維束（hypoechoic）と筋膜・結合組織（hyperechoic）の規則的な配列が特有のパターンを形成する。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚙️</span>メカニズム</div>
+        <div class="block-title" style="margin-top:10px;"><span>特有パターン：</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+          <div class="pattern-pill"><span class="pill-icon">↕️</span>長軸像：fibrillar pattern（繊維状縦縞）</div>
+          <div class="pattern-pill"><span class="pill-icon">✨</span>短軸像：starry night appearance（星空状）</div>
+        </div>
+        <div class="highlight-box hl-muscle" style="margin-top:10px;">
+          筋線維は低エコー、それを囲む結合組織・筋膜は高エコー → 規則的な縞・点状パターン<br>
+          高エコーの筋膜が隣接する筋肉同士の境界を明確に区分する
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🏥</span>臨床的意義</div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-key">筋損傷</span><span class="kv-val">肉離れ：低エコー域の出現・fibrillar patternの断裂・血腫形成</span></div>
+          <div class="kv-row"><span class="kv-key">筋炎</span><span class="kv-val">筋実質の輝度変化・腫脹・疼痛部位のドップラーシグナル増加</span></div>
+          <div class="kv-row"><span class="kv-key">穿刺ガイド</span><span class="kv-val">筋膜内・筋肉内注射の正確な針先確認に利用</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔍</span>関連概念・鑑別</div>
+        <p><strong>筋肉 vs 腱：</strong>腱は筋肉よりもはるかに明るい高エコーを呈し、fibrillar patternもより規則的・緻密。短軸像では腱は均一な高エコーの楕円形を示す。<br>
+        <strong>筋血腫：</strong>急性期は低エコー、時間経過で輝度が変化（亜急性期に高エコーになることがある）。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚠️</span>注意点</div>
+        <div class="warn-box"><span class="warn-icon">⚠️</span><span>筋肉内の血腫と筋腫瘍は超音波のみでは鑑別が難しいことがある。外傷歴・ドップラー所見・経時変化を総合評価すること。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── D4.81 軟骨 ── -->
+  <div class="section-card t-cart" id="cartilage">
+    <div class="section-header" onclick="toggleCard(this)">
+      <div class="section-title-row">
+        <div class="tissue-icon">⬛</div>
+        <div class="section-title-text">
+          <h2>軟骨（Cartilage）</h2>
+          <span class="d4-badge">D4.81</span>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔰</span>初学者向け説明</div>
+        <p>骨は「コンクリートの壁」で超音波を跳ね返すのに対し、軟骨は「すりガラス」のようなイメージ。超音波をある程度通してしまうので、内部まで黒く透けて見えます。骨は「表面だけ白くて後ろが真っ暗」ですが、軟骨は「内部が黒くて超音波が通る」ことで区別できます。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">📖</span>定義</div>
+        <p>軟骨は水分含量が高く均質な基質からなるため、<strong>著明な低エコー～無エコー（hypoechoic to anechoic）</strong>に描出される。関節軟骨・肋軟骨・喉頭軟骨（甲状軟骨・環状軟骨）が代表例。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚙️</span>メカニズム</div>
+        <div class="highlight-box hl-cart">
+          軟骨基質はコラーゲン線維＋プロテオグリカン＋水 → 音響インピーダンスが周囲組織と近い → 反射が少なく低エコー<br>
+          骨（全反射）と比べると超音波が内部を透過できる → 内部構造も観察可能<br>
+          骨端の関節軟骨：骨皮質上の均一な低エコー層として描出
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🏥</span>臨床的意義</div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-key">関節軟骨</span><span class="kv-val">変形性関節症では軟骨の菲薄化・不整が観察可能（膝・股関節など）</span></div>
+          <div class="kv-row"><span class="kv-key">喉頭評価</span><span class="kv-val">甲状軟骨・環状軟骨の低エコー像で気道周囲構造を評価、緊急気道管理（輪状甲状膜切開ランドマーク）に有用</span></div>
+          <div class="kv-row"><span class="kv-key">小児</span><span class="kv-val">小児では軟骨成分が多く、成人と異なり骨端部が低エコーで広く描出される</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔍</span>関連概念・鑑別</div>
+        <p><strong>軟骨 vs 骨：</strong>骨は表面のみ高エコーで後方陰影あり。軟骨は内部まで低エコーで後方陰影なし（むしろ後方増強を示すことも）。<br>
+        <strong>軟骨 vs 液体：</strong>液体は完全な無エコーで後方増強が顕著。軟骨は均一な低エコーで表面がやや高エコーに縁取られる。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚠️</span>注意点</div>
+        <div class="warn-box"><span class="warn-icon">⚠️</span><span>加齢とともに軟骨は石灰化し、高エコー＋後方陰影を呈するようになる（石灰化軟骨）。若年者の軟骨像と異なるため、年齢に応じた解釈が必要。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── D4.82 腱 ── -->
+  <div class="section-card t-tendon" id="tendon">
+    <div class="section-header" onclick="toggleCard(this)">
+      <div class="section-title-row">
+        <div class="tissue-icon">🔗</div>
+        <div class="section-title-text">
+          <h2>腱（Tendon）</h2>
+          <span class="d4-badge">D4.82</span>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔰</span>初学者向け説明</div>
+        <p>腱は「鏡面のように整列したコラーゲン繊維の束」です。超音波を真正面から当てると白く輝きますが、プローブを少し傾けると突然真っ黒に変化します。これを「異方性（anisotropy）」と呼び、腱の最大の特徴です。この性質を知らないと「断裂した！」と誤診する可能性があります。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">📖</span>定義</div>
+        <p>腱は緻密に平行配列されたコラーゲン線維からなり、<strong>非常に強い高エコー（markedly hyperechoic）</strong>を呈する。長軸像でfibrillar patternが筋肉より規則的・明瞭に見え、強い<strong>異方性（anisotropy）</strong>を持つ。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚙️</span>メカニズム</div>
+        <div class="highlight-box hl-tendon">
+          <strong>高エコーの理由：</strong>密なコラーゲン線維の規則的配列 → 多数の音響界面 → 強い反射<br><br>
+          <strong>異方性の理由：</strong>コラーゲン線維が完全に平行 → 垂直入射時は反射波がプローブに戻る → 高エコー。斜め入射では反射波が別方向へ逸れる → プローブに戻らない → 急激に低エコー化<br><br>
+          短軸像：均一な高エコーの楕円形～円形として描出
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🏥</span>臨床的意義</div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-key">腱断裂</span><span class="kv-val">fibrillar patternの連続性断絶・低エコー域の出現・腱の腫大（アキレス腱・ロータカフなど）</span></div>
+          <div class="kv-row"><span class="kv-key">腱鞘炎</span><span class="kv-val">腱周囲の液体貯留（腱鞘内低エコー）・腱の腫大・ドップラーシグナル増加</span></div>
+          <div class="kv-row"><span class="kv-key">腱石灰化</span><span class="kv-val">腱内の高エコー＋後方陰影 → カルシウム沈着（回旋筋腱板石灰化腱炎など）</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔍</span>関連概念・鑑別</div>
+        <p><strong>腱 vs 神経：</strong>短軸像で腱は均一な高エコーの塊、神経はhoneycomb pattern（低エコーの神経線維束＋高エコーの神経周膜）。プローブを傾けて暗くなれば腱（異方性）、変わらなければ神経。<br>
+        <strong>腱断裂 vs 異方性：</strong>プローブを垂直にするかゲルを足して角度を補正し、低エコー域が消えれば異方性（偽陰影）、残れば本物の断裂。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚠️</span>注意点</div>
+        <div class="warn-box"><span class="warn-icon">⚠️</span><span>異方性は腱超音波の最大の落とし穴。常にプローブを腱に対して垂直に保ち、「低エコー＝異常」と即断しないこと。腱が湾曲している部位（アキレス腱の踵骨付着部など）は特に注意。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── D4.83 神経 ── -->
+  <div class="section-card t-nerve" id="nerve">
+    <div class="section-header" onclick="toggleCard(this)">
+      <div class="section-title-row">
+        <div class="tissue-icon">🕸️</div>
+        <div class="section-title-text">
+          <h2>神経（Nerve）</h2>
+          <span class="d4-badge">D4.83</span>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔰</span>初学者向け説明</div>
+        <p>神経を横から輪切りにすると「ハチの巣（honeycomb）」のような模様が見えます。これは低エコーの神経線維束が高エコーの結合組織に包まれているためです。腱と神経が並んでいるときに「プローブを傾ける」と腱だけが暗くなり（異方性）、変わらない方が神経です。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">📖</span>定義</div>
+        <p>末梢神経は筋肉よりやや高輝度・腱より低輝度のエコーを呈し、短軸像で<strong>honeycomb pattern（ハニカム構造）</strong>と呼ばれる特有の斑点状パターンを示す。低エコーの神経線維束（fascicle）を高エコーの神経周膜（perineurium）・外膜（epineurium）が取り囲む構造に由来する。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚙️</span>メカニズム</div>
+        <div class="highlight-box hl-nerve">
+          神経線維束（fascicle）：低エコー（軸索＋ミエリン鞘は均質）<br>
+          神経周膜（perineurium）・外膜（epineurium）：高エコー（密な結合組織）<br>
+          → 短軸像で低エコーの点（束）＋高エコーの縁取り = honeycomb pattern<br>
+          長軸像：索状構造。腱より線維パターンの連続性がやや不規則
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🏥</span>臨床的意義</div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-key">神経ブロック</span><span class="kv-val">honeycomb patternで神経を同定し、周囲に麻酔薬を正確に投与（神経内注入を回避）</span></div>
+          <div class="kv-row"><span class="kv-key">神経腫瘍</span><span class="kv-val">神経の紡錘形腫大・内部均質化・fascicle patternの消失で神経鞘腫・神経線維腫を疑う</span></div>
+          <div class="kv-row"><span class="kv-key">絞扼性障害</span><span class="kv-val">絞扼部位より近位での神経腫大・扁平化・エコー輝度変化（手根管症候群など）</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔍</span>関連概念・鑑別</div>
+        <p><strong>神経 vs 腱（最重要鑑別）：</strong><br>
+        短軸像：神経 = honeycomb（点々）、腱 = 均一な高エコー塊<br>
+        角度依存性：プローブを傾けると腱は黒くなる（異方性）が、神経は変化しない<br>
+        走行：神経は血管に伴走、腱は骨・筋肉の付着部に向かう</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚠️</span>注意点</div>
+        <div class="warn-box"><span class="warn-icon">⚠️</span><span>超音波ガイド下神経ブロック時は、針先が神経内に入ると高抵抗感と激痛が生じる。必ず神経の外側（周囲）に薬液が広がることを確認すること。神経内注入は神経損傷の原因となる。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── D4.84 血管 ── -->
+  <div class="section-card t-vessel" id="vessel">
+    <div class="section-header" onclick="toggleCard(this)">
+      <div class="section-title-row">
+        <div class="tissue-icon">🔴</div>
+        <div class="section-title-text">
+          <h2>血管（Blood Vessel）</h2>
+          <span class="d4-badge">D4.84</span>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔰</span>初学者向け説明</div>
+        <p>血管は「プローブで押すかどうか」が識別の最大ポイントです。押して<strong>ペシャンコに潰れる</strong>なら静脈、<strong>拍動して潰れない</strong>なら動脈です。中の血液は液体なので真っ黒に映り、カラードプラをオンにすると内部が色づいて流れが確認できます。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">📖</span>定義</div>
+        <p>血管内腔の血液は液体であるため<strong>無エコー（anechoic）</strong>な管状・円形構造として描出される。動脈は壁が厚く拍動性で圧迫で虚脱しにくく、静脈は壁が薄く圧迫で容易に完全虚脱する。カラードプラ・パワードプラで内腔の血流を色で可視化できる。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚙️</span>メカニズム</div>
+        <div class="highlight-box hl-vessel">
+          内腔の血液：液体 → 無エコー（後方増強を伴うことも）<br>
+          動脈壁：筋層＋弾性線維が厚い → 壁が高エコーで厚く描出・内膜中膜複合体（IMC）の観察が可能<br>
+          静脈壁：薄い → 内圧が低く、わずかな外力で虚脱<br>
+          カラードプラ：ドップラー効果で流速・方向を色表示（赤＝プローブ方向へ流れる、青＝遠ざかる）
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🏥</span>臨床的意義</div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-key">DVT診断</span><span class="kv-val">静脈圧迫法（compression ultrasonography）：深部静脈を圧迫して虚脱しなければDVT陽性</span></div>
+          <div class="kv-row"><span class="kv-key">IVアクセス</span><span class="kv-val">静脈（圧迫可能・非拍動）を同定してカテーテル挿入を安全にガイド</span></div>
+          <div class="kv-row"><span class="kv-key">動脈評価</span><span class="kv-val">頸動脈IMC測定・プラーク評価・狭窄部位でのドップラー波形変化</span></div>
+          <div class="kv-row"><span class="kv-key">神経ブロック</span><span class="kv-val">神経に伴走する血管（無エコー・拍動の有無）を確認し、誤穿刺を防ぐ</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">🔍</span>関連概念・鑑別</div>
+        <p><strong>動脈 vs 静脈：</strong>圧迫で虚脱するかどうか、拍動の有無、壁の厚さ、カラードプラの流れ方向で鑑別。<br>
+        <strong>静脈 vs リンパ管：</strong>どちらも無エコーの管状構造だが、リンパ管は圧迫でより容易に虚脱し、カラードプラでシグナルなし。<br>
+        <strong>血管 vs 腱鞘内液：</strong>カラードプラでシグナルなし＋圧迫で変形あれば腱鞘内液。</p>
+      </div>
+      <div class="block">
+        <div class="block-title"><span class="bicon">⚠️</span>注意点</div>
+        <div class="warn-box"><span class="warn-icon">⚠️</span><span>DVT検索時に過度な圧迫を行うと血栓が遊離して肺塞栓を引き起こす危険がある。圧迫は軽く行い、虚脱の有無のみを確認すること。また、血管内の低速血流はカラードプラで見えないことがある（感度限界）。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SUPPLEMENT ── -->
+  <div class="supplement-section">
+    <h3>💡 Claude 補足</h3>
+    <p>NotebookLMの解説内容は全体的に正確であるが、以下の点を試験・実践に向けて補足・整理する。</p>
+    <ul>
+      <li><strong>後方エコー増強の原因：</strong>液体の音波減衰係数が低いことによる相対的な後方輝度上昇であり、「音波が強くなる」のではなく「後方組織への到達エネルギーが多い」ために輝度が高く表示される点を正確に理解すること。</li>
+      <li><strong>異方性（anisotropy）の臨床的重要性：</strong>腱の異方性は「アーティファクト」として知られる。誤診防止のために「角度補正（heel-toe maneuver）」が必須。試験では「腱の低エコーの原因は？」という設問に対して「プローブの角度（異方性）」が正解になるケースが頻出。</li>
+      <li><strong>honeycomb pattern の定義：</strong>短軸像での神経特有のパターン。「低エコーのfascicle（神経線維束）＋高エコーのperineurium」の組み合わせが蜂の巣状に見えるもの。長軸では「cable sign」とも呼ばれる縦走線維パターンを示す。</li>
+      <li><strong>cobblestone appearance（敷石状変化）の機序：</strong>蜂窩織炎では皮下組織の間質に炎症性浮腫液が貯留し、脂肪小葉を低エコーに変える一方で線維性隔壁が高エコーのまま残ることで「敷石状」に見える。膿瘍との鑑別では「確固とした液体腔の有無」を確認すること。</li>
+      <li><strong>圧迫超音波検査（DVT診断）の陽性基準：</strong>「静脈が完全に虚脱しない（non-compressible）」ことがDVTの診断基準。部分的な虚脱や内部エコーのみでは確定的でない点に注意。</li>
+      <li><strong>小児の骨・軟骨像：</strong>小児では骨化中心（骨端核）が軟骨成分に囲まれており、成人の骨と比較して低エコー領域が広く後方陰影が不完全なことがある。成人の基準をそのまま適用しないこと。</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <p>POCUS-LOOP — Point-of-Care Ultrasound Learning Platform</p>
+  <p>参考文献：Hoppmann et al. (2022) "Ultrasound in Medical Education"</p>
+  <p>D4.76–D4.84：基本組織の超音波エコー像の識別に関する到達目標項目</p>
+</footer>
+
+<script>
+function toggleCard(header) {
+  const card = header.closest('.section-card');
+  card.classList.toggle('open');
+}
+
+// Open first card by default
+document.querySelector('.section-card').classList.add('open');
+</script>
+</body>
+</html>

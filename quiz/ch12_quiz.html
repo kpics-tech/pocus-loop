@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch12 問題集 基本組織の識別 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --bg2: #ede7d9;
+    --surface: #ffffff;
+    --surface2: #faf7f2;
+    --border: #d4c9b5;
+    --text: #2c2416;
+    --text2: #6b5e4a;
+    --text3: #9c8b73;
+    --accent: #c0392b;
+    --accent2: #e67e22;
+    --gold: #b8860b;
+    --green: #1e8449;
+    --red: #c0392b;
+    --blue: #2980b9;
+    --shadow: 0 2px 12px rgba(44,36,22,0.08);
+    --shadow-lg: 0 8px 32px rgba(44,36,22,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--text);
+    color: var(--bg);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: var(--bg);
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent2); }
+  .nav-back {
+    font-size: 0.8rem;
+    color: var(--bg2);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+  .nav-back:hover { color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #2c2416 0%, #4a3728 40%, #6b4c35 100%);
+    color: var(--bg);
+    padding: 40px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 40px,
+      rgba(255,255,255,0.02) 40px,
+      rgba(255,255,255,0.02) 80px
+    );
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent2);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.7);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--surface);
+    border-bottom: 1.5px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text2);
+    font-weight: 500;
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ── FILTER TABS ── */
+  .filter-bar {
+    padding: 16px 16px 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .filter-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text2);
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .filter-btn.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 16px 64px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .q-card:hover { box-shadow: var(--shadow-lg); }
+
+  .q-header {
+    padding: 18px 20px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .q-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-shrink: 0;
+    align-items: flex-start;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+  }
+  .level-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .level-easy { background: #d5f5e3; color: #1e8449; }
+  .level-mid  { background: #fef0cd; color: #9a7d0a; }
+  .level-hard { background: #fadbd8; color: #922b21; }
+
+  .q-body { flex: 1; }
+  .q-text {
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  /* ── OPTIONS ── */
+  .options {
+    padding: 0 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface2);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent2);
+    background: #fffbf0;
+  }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct {
+    border-color: var(--green);
+    background: #eafaf1;
+    color: var(--green);
+  }
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: #fff0f0;
+    color: var(--red);
+  }
+  .option-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 18px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── REVEAL BUTTON ── */
+  .reveal-row {
+    padding: 0 20px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .reveal-btn {
+    padding: 7px 18px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text2);
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .reveal-btn:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  /* ── EXPLANATION ── */
+  .explanation {
+    display: none;
+    margin: 0 20px 20px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .explanation.show { display: block; }
+  .exp-header {
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 16px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .exp-correct-label {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--accent2);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+  }
+  .exp-body {
+    padding: 14px 16px;
+    background: var(--surface2);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .exp-body strong { color: var(--text); }
+
+  /* ── SCORE DISPLAY ── */
+  .score-bar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    z-index: 50;
+    min-width: 120px;
+    text-align: center;
+  }
+  .score-bar.show { display: block; }
+  .score-frac { font-size: 1.2rem; font-weight: 600; color: var(--accent2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: var(--text3);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.75rem;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 30px 16px 26px; }
+    main { padding: 12px 12px 48px; }
+    .q-header { padding: 14px 14px 10px; gap: 8px; }
+    .options { padding: 0 14px 12px; }
+    .reveal-row { padding: 0 14px 12px; }
+    .explanation { margin: 0 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../index.html" class="logo">POCUS<span>—</span>LOOP</a>
+  <a href="../index.html" class="nav-back">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">Chapter 12 · Quiz · D4.76–D4.84</div>
+  <h1>基本組織の識別 問題集</h1>
+  <p class="hero-sub">Tissue Identification — 全27問</p>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">27</span>問</div>
+  <div class="stat-item">🟢 <span class="stat-num">9</span>初級</div>
+  <div class="stat-item">🟡 <span class="stat-num">11</span>中級</div>
+  <div class="stat-item">🔴 <span class="stat-num">7</span>上級</div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterLevel('all', this)">すべて</button>
+  <button class="filter-btn" onclick="filterLevel('easy', this)">🟢 初級</button>
+  <button class="filter-btn" onclick="filterLevel('mid', this)">🟡 中級</button>
+  <button class="filter-btn" onclick="filterLevel('hard', this)">🔴 上級</button>
+</div>
+
+<main id="quiz-container">
+
+  <!-- Q1 -->
+  <div class="q-card" data-level="easy">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q01</span><span class="level-badge level-easy">初級</span></div>
+      <div class="q-body"><p class="q-text">超音波検査において、液体（例：腹水、尿、胆汁）はどのように描出されるか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>強い高エコー（白く輝く）</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>無エコー（真っ黒）</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>中等度の低エコー（灰色）</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>ハニカムパターン</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">液体は内部が均質で音響インピーダンスの差がほぼゼロであるため、反射波がプローブに戻らず<strong>無エコー（anechoic）</strong>として描出される。さらに液体は音波の減衰が極めて少ないため、後方組織への到達エネルギーが増加し<strong>後方エコー増強（posterior acoustic enhancement）</strong>を伴うことが特徴。FAST検査ではこの「黒い領域」を腹腔内出血のサインとして利用する。</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" data-level="easy">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q02</span><span class="level-badge level-easy">初級</span></div>
+      <div class="q-body"><p class="q-text">骨の超音波像において、骨皮質の後方に生じる現象はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>後方エコー増強</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>側方音響陰影</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>後方音響陰影</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>リングダウンアーティファクト</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">骨は密度が高く音響インピーダンスが非常に大きいため、骨皮質表面でほぼ全反射が起こる。透過エネルギーが極小となるため、後方に超音波が届かず<strong>後方音響陰影（posterior acoustic shadow）</strong>が生じる。骨皮質は強い高エコーの線として描出され、その後ろは真っ暗になる。後方エコー増強は液体の後方に生じる現象で、骨とは逆の所見である。</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" data-level="easy">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q03</span><span class="level-badge level-easy">初級</span></div>
+      <div class="q-body"><p class="q-text">筋肉を短軸（横断）で観察したときに見られる特有のパターンはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>honeycomb pattern</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>fibrillar pattern</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>starry night appearance</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>cobblestone appearance</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">筋肉の短軸像（横断面）では、低エコーの筋線維束の間に高エコーの結合組織・筋膜が点在し、<strong>starry night appearance（星空状）</strong>と呼ばれる暗い背景に白い点が散りばめられたパターンを呈する。長軸像（縦断面）ではfibrillar pattern（繊維状縦縞）となる。honeycomb patternは神経の短軸像の特徴、cobblestone appearanceは蜂窩織炎の皮下組織に見られる。</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" data-level="easy">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q04</span><span class="level-badge level-easy">初級</span></div>
+      <div class="q-body"><p class="q-text">神経を短軸で観察したときに見られる特有のパターンはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>starry night appearance</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>honeycomb pattern</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>fibrillar pattern</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>cobblestone appearance</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">末梢神経の短軸像では、低エコーの神経線維束（fascicle）を高エコーの神経周膜（perineurium）が包む構造が蜂の巣のように見える<strong>honeycomb pattern（ハニカムパターン）</strong>を呈する。これが腱や血管との最大の鑑別点である。超音波ガイド下神経ブロックではこのパターンで神経を同定し、周囲に麻酔薬を注入する。</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" data-level="easy">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q05</span><span class="level-badge level-easy">初級</span></div>
+      <div class="q-body"><p class="q-text">超音波プローブで静脈を圧迫したとき、深部静脈血栓症（DVT）がある場合の所見はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>静脈が完全に虚脱する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>静脈が拍動を示す</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>静脈が虚脱しない（non-compressible）</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>内部に後方エコー増強が出現する</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">圧迫超音波検査（compression ultrasonography）はDVT診断の基本手技。正常静脈はプローブ圧迫により壁が薄いため<strong>完全に虚脱（compressible）</strong>する。DVTがある場合は血栓が内腔を閉塞しているため<strong>虚脱しない（non-compressible）</strong>。これがDVTの陽性基準である。なお、動脈は壁が厚く弾性があるため圧迫で虚脱しない点も覚えておくこと（静脈と動脈の鑑別にも使用される）。</div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" data-level="easy">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q06</span><span class="level-badge level-easy">初級</span></div>
+      <div class="q-body"><p class="q-text">軟骨の超音波像として正しいものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>強い高エコー＋後方音響陰影</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>著明な低エコー～無エコー</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>星空状パターン</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>高エコーのfibrillar pattern</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">軟骨はコラーゲン線維＋プロテオグリカン＋水からなる均質な基質を持ち、周囲組織との音響インピーダンス差が小さいため<strong>著明な低エコー～無エコー</strong>として描出される。骨（高エコー＋後方陰影）と異なり、内部まで超音波が透過できる点が重要。加齢による石灰化が起きると高エコー＋後方陰影となり、骨との鑑別が必要になる。</div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" data-level="easy">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q07</span><span class="level-badge level-easy">初級</span></div>
+      <div class="q-body"><p class="q-text">腱の最も重要な超音波的特徴として正しいものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>完全な無エコーを呈する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>honeycomb patternを示す</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>非常に強い高エコーと強い異方性を持つ</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>圧迫で容易に虚脱する</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">腱は密に平行配列されたコラーゲン線維からなり、超音波に対して<strong>非常に強い高エコー（markedly hyperechoic）</strong>を呈する。また、コラーゲン線維の規則的な平行配列により<strong>強い異方性（anisotropy）</strong>を持ち、プローブが垂直でないと急激に低エコー（黒く）変化する。この異方性を知らないと、腱断裂と誤診する可能性がある。honeycomb patternは神経の特徴。</div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" data-level="easy">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q08</span><span class="level-badge level-easy">初級</span></div>
+      <div class="q-body"><p class="q-text">蜂窩織炎（cellulitis）の超音波所見として特徴的なものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>皮下組織内の均一な高エコー塊</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>cobblestone appearance（敷石状変化）</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>後方音響陰影を伴う高エコー像</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>starry night pattern</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">蜂窩織炎では皮下組織内に炎症性浮腫液が貯留し、脂肪小葉が低エコーに変化する一方で線維性隔壁は高エコーのまま残る。これにより<strong>cobblestone appearance（敷石状変化）</strong>が生じる。膿瘍との鑑別では内部に確固たる液体腔（無エコー～低エコー領域）が存在するかどうかが重要。膿瘍がある場合は切開排膿が必要となるため、この鑑別は臨床的に重要である。</div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" data-level="easy">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q09</span><span class="level-badge level-easy">初級</span></div>
+      <div class="q-body"><p class="q-text">筋肉の長軸（縦断）像で見られるパターンはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>honeycomb pattern</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>starry night appearance</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>fibrillar pattern（繊維状縦縞）</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>cobblestone appearance</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">筋肉の長軸像では、低エコーの筋線維束と高エコーの結合組織が平行に並んだ<strong>fibrillar pattern（繊維状縦縞模様）</strong>として描出される。短軸像ではstarry night appearance（星空状）となる。腱も長軸像でfibrillar patternを示すが、腱のほうがより明るく規則的で緻密なパターンとなる。</div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q10</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">腱の異方性（anisotropy）とは何か？最も正確に説明しているものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>腱が加齢により石灰化して高エコーを呈する現象</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>腱が破断した際に低エコーを呈する現象</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>超音波ビームが腱に対して垂直でないと急激に低エコー化する角度依存性</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>腱鞘内液が貯留することで腱が浮いて見える現象</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">腱の異方性とは、密に平行配列されたコラーゲン線維の物理的特性により、<strong>超音波ビームが腱に垂直に当たる場合は強い高エコーを示すが、わずかに角度がずれると反射波がプローブに戻らず急激に低エコー化する</strong>現象。臨床的に最も重要な腱超音波のアーティファクトであり、腱断裂との誤診を招く最大の落とし穴。角度補正（heel-toe maneuver）で低エコーが消えれば異方性（偽所見）、消えなければ本物の断裂を疑う。</div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q11</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">超音波で静脈と動脈を鑑別する際、最も信頼性の高い方法はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>内腔のエコー輝度の比較</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>壁の高エコーの有無</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>圧迫による虚脱の有無と拍動の確認</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>後方エコー増強の程度</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">動脈と静脈はどちらも内腔が無エコーの管状構造として見えるため、エコー輝度だけでは鑑別できない。最も信頼性が高い鑑別法は<strong>圧迫（static compression）と拍動の観察</strong>。静脈：壁が薄く圧迫で完全に虚脱する。動脈：壁が厚く弾性があり、圧迫で虚脱しない、かつ拍動を伴う。カラードプラで血流方向の確認も有用だが、低速血流では検出できないことがある。</div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q12</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">神経と腱を短軸像で鑑別する際に最も有用な方法はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>圧迫して虚脱するかどうかを確認する</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>プローブを傾けて異方性（低エコー化）を確認する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>カラードプラで血流を確認する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>深さを変えて後方エコー増強を確認する</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">神経と腱の鑑別には<strong>プローブを傾けて異方性を確認する方法</strong>が有用。腱は強い異方性を持つため、プローブを傾けると急激に低エコー（黒く）変化する。神経は異方性が弱く、プローブを傾けても輝度が大きく変化しない。さらに短軸像のパターンも重要：腱＝均一な高エコーの塊、神経＝honeycomb pattern（点々の蜂の巣状）。</div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q13</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">後方エコー増強（posterior acoustic enhancement）が生じる理由として正しいものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>液体が超音波のエネルギーを増幅するため</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>液体の後方で反射が特に強く生じるため</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>液体の音波減衰が少なく、後方組織への到達エネルギーが相対的に多いため</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>液体の音速が速く、時間差で後方が明るく表示されるため</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">後方エコー増強は、液体の<strong>音波減衰係数が極めて小さい</strong>ことによる現象。超音波装置は各深度で一定の減衰があると仮定してゲインを補正（深部ほど明るく補正）しているが、液体の後方組織には実際には多くのエネルギーが届くため、補正後の表示では相対的に明るく（高輝度に）見える。エネルギーが「増幅」されるわけではなく、あくまでも「減衰が少ない」ことによる相対的な現象である点に注意。</div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q14</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">脂肪肝の超音波所見として正しいものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>肝実質が低エコーとなり境界が不明瞭となる</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>肝実質輝度が上昇し（bright liver）、深部への音波透過が低下する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>肝内の脂肪が後方音響陰影を形成する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>肝実質が無エコーとなる</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">脂肪肝では肝細胞内に脂肪滴が蓄積し、超音波の散乱が増大する。超音波所見として<strong>①肝実質輝度の上昇（bright liver）</strong>、<strong>②肝腎コントラストの増大</strong>（肝が腎より明るく見える）、<strong>③深部への音波透過低下（深部エコーの減衰増加）</strong>、④横隔膜の不明瞭化などが見られる。これらは脂肪による音波散乱と減衰増加によるものである。</div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q15</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">超音波ガイド下で神経ブロックを行う際、神経内注入を避けるために確認すべき所見はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>針先が神経のhoneycomb patternの中央に位置すること</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>カラードプラで針先に血流シグナルが見えること</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>薬液が神経の外側（周囲）に広がり、神経が薬液に包まれること</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>注入時に神経が高エコーに変化すること</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">超音波ガイド下神経ブロックでは、薬液が<strong>神経の周囲（epineurium外側）に均一に広がる</strong>ことを確認するのが正しい手技。神経内注入（intraneural injection）は神経損傷を引き起こす危険がある。神経内注入の際には高抵抗感と激痛が生じることがある。薬液は低エコーの無エコー～低エコー領域として神経周囲に広がる（「donut sign」とも表現される）。</div>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q16</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">FAST（Focused Assessment with Sonography for Trauma）検査の原理として正しいものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>腹腔内臓器の損傷部位を直接描出する</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>本来存在しない部位への液体（無エコー）の出現で出血を検出する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>臓器の輝度変化で挫傷を診断する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>腸管ガスの高エコーで消化管損傷を検出する</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">FASTは液体の超音波的特徴（無エコー）を利用した検査。<strong>Morison窩（肝腎境界）、脾腎境界、骨盤直腸窩（ダグラス窩）、心嚢</strong>など、液体が貯留しやすい部位に「本来存在しない無エコー領域」が現れた場合に出血（腹腔内出血・心嚢液）を疑う。臓器損傷部位の直接描出は難しいが、フリーエアや液体貯留の検出は感度が高い。</div>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q17</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">骨折を超音波で診断する際の直接所見として正しいものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>骨の後方音響陰影が消失する</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>骨皮質の高エコー線の断裂・段差（step-off sign）</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>骨内部が無エコーとなる</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>骨周囲に後方エコー増強が出現する</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">骨折の超音波診断における直接所見は<strong>骨皮質の高エコー線の連続性の断裂</strong>と<strong>step-off sign（段差）</strong>。正常では滑らかで連続した高エコー線として描出される骨皮質が、骨折部位では断裂・不整・段差を生じる。また間接所見として骨膜下血腫（骨周囲の低エコー領域）も重要。超音波で評価できるのは骨表面のみで、髄内病変はCT/MRIが必要。</div>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q18</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">蜂窩織炎と皮下膿瘍を超音波で鑑別する際の最重要所見はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>皮下組織の輝度変化の程度</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>皮膚表面の高エコー変化</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>確固たる液体腔（無エコー～低エコー領域）の有無</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>後方音響陰影の存在</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">蜂窩織炎と皮下膿瘍の鑑別は切開排膿の適応決定に直結する重要な診断。両者ともcobblestone appearanceを示すが、膿瘍では<strong>確固たる液体腔（無エコー～低エコーの集積）</strong>が確認できる。膿瘍腔の液体は圧迫で「揺れ（swirl sign）」を示すことがある。ドップラーで膿瘍壁周囲の充血（perifocal hyperemia）を確認することで診断精度が上がる。</div>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q19</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">喉頭の超音波評価において軟骨の低エコーが特に臨床的に有用な場面はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>声帯ポリープの直接診断</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>咽頭癌のリンパ節転移評価</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>輪状甲状膜切開のランドマーク同定</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>嚥下機能評価</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">甲状軟骨・環状軟骨は低エコーとして描出されるため、超音波で気道周囲の解剖学的構造を可視化できる。特に<strong>緊急気道管理（輪状甲状膜切開）</strong>において、肥満患者や頸部の解剖が複雑な患者で体表から輪状甲状膜を触診できない場合に、超音波でランドマーク（甲状軟骨・輪状軟骨・輪状甲状膜）を同定することが有用。これはPOCUSの重要な応用例の一つ。</div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" data-level="mid">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q20</span><span class="level-badge level-mid">中級</span></div>
+      <div class="q-body"><p class="q-text">超音波でゲイン（gain）を上げすぎた場合、どのような問題が生じるか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>骨の後方音響陰影が消える</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>本来無エコーの液体内に偽エコーが出現し血腫と誤認する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>腱の異方性が消える</span></button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>神経のhoneycomb patternが消える</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">ゲインを上げすぎると信号増幅が過剰になり、本来無エコーであるべき液体（腹水・膀胱内・血管内血液など）の中に<strong>偽エコー（noise/artifact）</strong>が出現する。これにより単純な液体を血腫や感染性液体と誤認する危険がある。適切なゲイン設定の目安は「液体（膀胱内など）が確実に無エコーに見える程度」。過剰ゲインは最も基本的かつ重要な設定ミスの一つ。</div>
+    </div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-card" data-level="hard">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q21</span><span class="level-badge level-hard">上級</span></div>
+      <div class="q-body"><p class="q-text">心嚢液と心外膜下脂肪を超音波で鑑別する際の最も有用な所見の組み合わせはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>輝度の比較と壁運動の評価</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>後方エコー増強の有無・局在・呼吸性変動</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>カラードプラによる血流の有無</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>圧迫による虚脱の有無</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">心外膜下脂肪は低エコーを呈し心嚢液と類似するが、重要な鑑別点がある。<br>
+      <strong>心嚢液</strong>：①完全な無エコー ②後方エコー増強あり ③心臓全周に分布（大量時）④呼吸・体位変換で移動する<br>
+      <strong>心外膜下脂肪</strong>：①不完全な低エコー（均一ではない）②後方エコー増強なし ③前壁側に局在（右室前面）④固定的で移動しない<br>
+      誤診すると不必要な心嚢穿刺を行う危険があるため、この鑑別は生命予後に直結する重要な判断。</div>
+    </div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card" data-level="hard">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q22</span><span class="level-badge level-hard">上級</span></div>
+      <div class="q-body"><p class="q-text">【臨床シナリオ】40歳男性、右足関節捻挫後に腓骨後方の腫脹・疼痛を訴える。超音波で腓骨筋腱を評価したところ、腱の走行に沿った部位に低エコー域を認めた。まず行うべき操作はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>MRIを依頼して腱断裂の精査を行う</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>プローブを腱に対して垂直に調整し（角度補正）、低エコー域が消えるかを確認する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>ゲインを上げて低エコー域の内部構造を詳しく観察する</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>カラードプラで低エコー域への血流を確認する</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">腱の低エコー域を発見した場合、<strong>まず異方性（anisotropy）によるアーティファクトを除外する</strong>ことが必須。腓骨筋腱は踵骨周囲を走行するため特に湾曲しており、異方性が生じやすい部位。プローブを腱に対して正確に垂直にする角度補正（heel-toe maneuver）を行い、低エコー域が消失すれば異方性（偽所見）、消失しなければ腱の変性・断裂を疑ってさらなる精査（MRIなど）を行う。異方性の確認をせずにMRIを依頼するのは適切でない。</div>
+    </div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="q-card" data-level="hard">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q23</span><span class="level-badge level-hard">上級</span></div>
+      <div class="q-body"><p class="q-text">【臨床シナリオ】65歳女性、変形性膝関節症の経過観察。膝関節の超音波で、大腿骨内顆の骨表面上に通常より菲薄化した低エコー層を認めた。この所見の解釈として最も適切なものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>滑膜炎による関節液の貯留</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">B</span>関節軟骨の菲薄化（変形性関節症の進行）</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">C</span>骨膜下血腫</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>骨皮質の骨折線</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：B</span></div>
+      <div class="exp-body">関節軟骨は低エコー～無エコーの均一な層として骨表面（高エコー線）の上に描出される。正常では一定の厚みを持つが、変形性関節症が進行すると<strong>関節軟骨が菲薄化・不整化</strong>し、超音波でその変化を捉えることができる。骨皮質上の低エコー層の菲薄化は軟骨の消耗を示す。関節液貯留は関節腔内の無エコー領域として別の部位（関節裂隙・滑膜ヒダ周囲）に確認される。</div>
+    </div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="q-card" data-level="hard">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q24</span><span class="level-badge level-hard">上級</span></div>
+      <div class="q-body"><p class="q-text">【臨床シナリオ】外傷で搬送された患者のFASTでMorison窩（肝腎窩）に黒い領域を認めた。腹腔内出血と診断する前に除外すべき生理的・解剖学的要因はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>肝臓の異方性による偽陰影</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>正常胆嚢・腎盂・右結腸旁溝の液体貯留（生理的液体）との鑑別</span></button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>超音波の後方エコー増強アーティファクト</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>ゲインが低すぎることによる偽陰性</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">FAST陽性（Morison窩の無エコー領域）を腹腔内出血と判断する際、正常構造との鑑別が重要。<strong>胆嚢・腎盂などの正常液体貯留部位</strong>がMorison窩の近傍に存在するため、プローブの当て方によっては正常構造が「黒い領域」として映ることがある。鑑別には複数の断面での確認・液体の形状・境界の評価が必要。また、正常でも右結腸旁溝にわずかな生理的液体が存在することがあり、臨床症状・バイタルとの総合判断が求められる。</div>
+    </div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="q-card" data-level="hard">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q25</span><span class="level-badge level-hard">上級</span></div>
+      <div class="q-body"><p class="q-text">honeycomb pattern（ハニカムパターン）を超音波で示す構造と、その構造学的根拠の組み合わせとして正しいものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>腱 — コラーゲン線維の平行配列による反射パターン</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>筋肉 — 筋線維束と筋膜の配列パターン</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>末梢神経 — 低エコーのfascicle（神経線維束）を高エコーのperineurium/epineuriumが包む構造</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>血管 — 内腔の無エコーと壁の高エコーの対比</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">honeycomb patternは末梢神経の短軸像に特有のパターン。解剖学的根拠は<strong>低エコーの神経線維束（fascicle）</strong>が<strong>高エコーの神経周膜（perineurium）・神経外膜（epineurium）</strong>に包まれた構造。この「低エコーの点（束）＋高エコーの縁取り」が複数集まることで蜂の巣状に見える。同じく長軸像では「cable sign（索状構造）」として観察される。超音波ガイド下神経ブロック時の神経識別に不可欠な知識。</div>
+    </div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="q-card" data-level="hard">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q26</span><span class="level-badge level-hard">上級</span></div>
+      <div class="q-body"><p class="q-text">小児（5歳）の上腕骨顆上骨折が疑われる。超音波を用いて評価する際の注意点として最も重要なものはどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>小児では骨が軟らかく後方音響陰影が出現しない</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>小児では骨皮質が成人より高エコーとなる</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>小児では骨端の軟骨成分が多く低エコーが広く見え、骨化中心の解釈に注意が必要</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>小児では骨折線が高エコーとなり見つけやすい</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">小児の骨格は軟骨成分（骨端軟骨・骨端核周囲）が豊富なため、<strong>成人と異なる超音波像</strong>を呈する。骨端の低エコー領域が広く、骨化中心（骨端核）が様々な発育段階にあるため成人の基準をそのまま適用できない。特に肘関節は骨化中心が複数あり出現順序・時期が決まっている（CRITOE）ため、骨折と発育途中の骨端核の鑑別が必要。小児POCUS評価では解剖学的な発育段階の知識が重要。</div>
+    </div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="q-card" data-level="hard">
+    <div class="q-header">
+      <div class="q-meta"><span class="q-num">Q27</span><span class="level-badge level-hard">上級</span></div>
+      <div class="q-body"><p class="q-text">【臨床シナリオ】75歳男性の肩関節痛。超音波で棘上筋腱内に高エコー域＋後方音響陰影を認めた。この所見の最も可能性が高い診断はどれか？</p></div>
+    </div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">A</span>腱の異方性による偽所見</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">B</span>腱断裂（完全断裂）</button>
+      <button class="option-btn" onclick="answer(this, true)"><span class="option-letter">C</span>石灰化腱炎（回旋筋腱板への石灰沈着）</button>
+      <button class="option-btn" onclick="answer(this, false)"><span class="option-letter">D</span>腱鞘炎（腱鞘内液貯留）</button>
+    </div>
+    <div class="reveal-row"><button class="reveal-btn" onclick="revealExplanation(this)">解説を見る</button></div>
+    <div class="explanation">
+      <div class="exp-header">📖 解説 <span class="exp-correct-label">正解：C</span></div>
+      <div class="exp-body">腱内の<strong>高エコー域＋後方音響陰影</strong>の組み合わせは<strong>石灰化（カルシウム沈着）</strong>に特徴的な所見。棘上筋腱への石灰沈着（hydroxyapatite deposition）は特に高齢者の肩関節痛の原因として重要（石灰化腱炎）。腱断裂では腱の連続性断絶・低エコー域が主な所見。異方性は後方音響陰影を伴わない。腱鞘炎では腱周囲の液体貯留（低エコー）が特徴。超音波ガイド下に石灰を穿刺吸引（barbotage）することで治療も可能。</div>
+    </div>
+  </div>
+
+</main>
+
+<div class="score-bar" id="scorebar">
+  <div style="font-size:0.7rem;margin-bottom:4px;color:var(--text3)">スコア</div>
+  <div class="score-frac"><span id="correct-count">0</span> / <span id="total-answered">0</span></div>
+</div>
+
+<footer>
+  <p>POCUS-LOOP — Point-of-Care Ultrasound Learning Platform</p>
+  <p>参考文献：Hoppmann et al. (2022) "Ultrasound in Medical Education"</p>
+  <p>D4.76–D4.84：基本組織の超音波エコー像の識別に関する到達目標項目</p>
+</footer>
+
+<script>
+let correctCount = 0;
+let totalAnswered = 0;
+
+function answer(btn, isCorrect) {
+  const card = btn.closest('.q-card');
+  const allBtns = card.querySelectorAll('.option-btn');
+
+  // Already answered
+  if (allBtns[0].disabled) return;
+
+  allBtns.forEach(b => b.disabled = true);
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    correctCount++;
+  } else {
+    btn.classList.add('wrong');
+    // Highlight correct answer
+    allBtns.forEach(b => {
+      if (b.getAttribute('onclick').includes('true')) {
+        b.classList.add('correct');
+      }
+    });
+  }
+
+  totalAnswered++;
+  document.getElementById('correct-count').textContent = correctCount;
+  document.getElementById('total-answered').textContent = totalAnswered;
+  document.getElementById('scorebar').classList.add('show');
+
+  // Auto-show explanation
+  const exp = card.querySelector('.explanation');
+  exp.classList.add('show');
+}
+
+function revealExplanation(btn) {
+  const card = btn.closest('.q-card');
+  const exp = card.querySelector('.explanation');
+  exp.classList.toggle('show');
+  btn.textContent = exp.classList.contains('show') ? '解説を閉じる' : '解説を見る';
+}
+
+function filterLevel(level, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.q-card').forEach(card => {
+    if (level === 'all' || card.dataset.level === level) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
