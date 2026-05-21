@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch10 画像最適化 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0e1117;
+    --bg2:       #161b27;
+    --bg3:       #1e2535;
+    --border:    #2a3347;
+    --accent:    #38bdf8;
+    --accent2:   #818cf8;
+    --accent3:   #34d399;
+    --warn:      #fb923c;
+    --text:      #e2e8f0;
+    --text-muted:#8892a4;
+    --text-dim:  #64748b;
+    --radius:    12px;
+    --radius-sm: 8px;
+    --shadow:    0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 400;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .05em;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo span { color: var(--text-muted); }
+
+  .back-link {
+    font-size: .8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: .3rem .85rem;
+    border-radius: 999px;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #0e1117 0%, #1a1f35 50%, #0e1117 100%);
+    padding: 3.5rem 1.5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56,189,248,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .chapter-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    background: rgba(56,189,248,.12);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,.3);
+    padding: .25rem .8rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+    letter-spacing: .1em;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: .75rem;
+    background: linear-gradient(135deg, #e2e8f0, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: .95rem;
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+  }
+  .d4-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+  }
+  .d4-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: .2rem .6rem;
+    border-radius: 4px;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ─── SECTION TITLES ─── */
+  .section-heading {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 2.5rem 0 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+
+  /* ─── ACCORDION ITEM ─── */
+  .item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: border-color .25s;
+  }
+  .item:hover { border-color: rgba(56,189,248,.25); }
+
+  .item-header {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    position: relative;
+    transition: background .2s;
+  }
+  .item-header:hover { background: rgba(56,189,248,.04); }
+
+  .item-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    background: rgba(56,189,248,.12);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,.25);
+    padding: .2rem .55rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .item-title {
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 1;
+  }
+  .chevron {
+    width: 20px; height: 20px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    transition: transform .3s;
+  }
+  .item.open .chevron { transform: rotate(180deg); }
+
+  .item-body {
+    display: none;
+    padding: 0 1.25rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .item.open .item-body { display: block; }
+
+  /* ─── CONTENT BLOCKS ─── */
+  .block {
+    margin-top: 1.25rem;
+  }
+  .block-label {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .block-label.beginner { color: var(--accent3); }
+  .block-label.def      { color: var(--accent); }
+  .block-label.mech     { color: var(--accent2); }
+  .block-label.clin     { color: #facc15; }
+  .block-label.related  { color: #f472b6; }
+  .block-label.caution  { color: var(--warn); }
+
+  .block-content {
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem;
+    font-size: .9rem;
+    line-height: 1.85;
+    color: var(--text);
+    border-left: 3px solid transparent;
+  }
+  .block-content.beginner { border-left-color: var(--accent3); }
+  .block-content.def      { border-left-color: var(--accent); }
+  .block-content.mech     { border-left-color: var(--accent2); }
+  .block-content.clin     { border-left-color: #facc15; }
+  .block-content.related  { border-left-color: #f472b6; }
+  .block-content.caution  { border-left-color: var(--warn); }
+
+  /* ─── CLAUDE SUPPLEMENT ─── */
+  .supplement {
+    margin-top: 2.5rem;
+    background: linear-gradient(135deg, rgba(129,140,248,.06), rgba(56,189,248,.04));
+    border: 1px solid rgba(129,140,248,.3);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .supplement-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .85rem;
+    color: var(--accent2);
+    font-weight: 700;
+    letter-spacing: .05em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .supplement-body {
+    font-size: .88rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+  }
+  .supplement-body ul { padding-left: 1.3rem; }
+  .supplement-body li { margin-bottom: .5rem; }
+  .supplement-body strong { color: var(--text); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    font-size: .8rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ─── QUIZ CTA ─── */
+  .quiz-cta {
+    margin-top: 3rem;
+    background: linear-gradient(135deg, rgba(56,189,248,.08), rgba(129,140,248,.06));
+    border: 1px solid rgba(56,189,248,.25);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+  }
+  .quiz-cta h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    margin-bottom: .5rem;
+  }
+  .quiz-cta p { color: var(--text-muted); font-size: .9rem; margin-bottom: 1.25rem; }
+  .btn-quiz {
+    display: inline-block;
+    background: var(--accent);
+    color: #0e1117;
+    font-weight: 700;
+    font-size: .9rem;
+    padding: .7rem 2rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-quiz:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(56,189,248,.3); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 2.5rem 1rem 2rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .item-header { padding: 1rem; }
+    .item-body { padding: 0 1rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="../index.html" class="logo">POCUS<span>—</span>LOOP</a>
+  <a href="../index.html" class="back-link">← 目次に戻る</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="chapter-badge">Chapter 10</div>
+  <h1>画像最適化</h1>
+  <p class="hero-sub">超音波画像を読む前に、まず「見えやすくする」技術を習得する。<br>ゲイン・深度・フォーカス・TGC の基本から応用まで。</p>
+  <div class="d4-tags">
+    <span class="d4-tag">D4.57 Aライン</span>
+    <span class="d4-tag">D4.58 Bライン</span>
+    <span class="d4-tag">D4.59 コメットテールサイン</span>
+    <span class="d4-tag">D4.60 後方音響陰影</span>
+    <span class="d4-tag">D4.61 後方エコー増強</span>
+    <span class="d4-tag">D4.62 ミラーイメージ</span>
+    <span class="d4-tag">D4.63 空気アーチファクト</span>
+    <span class="d4-tag">D4.64 twinkleサイン</span>
+    <span class="d4-tag">D4.65 アーチファクト総論</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <h2 class="section-heading">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    各項目の解説
+  </h2>
+
+  <!-- D4.57 Aライン -->
+  <div class="item" id="d457">
+    <button class="item-header" onclick="toggle(this)">
+      <span class="item-num">D4.57</span>
+      <span class="item-title">Aライン（A-line）</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="item-body">
+      <div class="block">
+        <div class="block-label beginner">🔰 初学者向け説明</div>
+        <div class="block-content beginner">
+          超音波プローブと胸膜の間を音波が「ピンポン玉のように」往復するとき、画面には胸膜ラインからほぼ同じ間隔で白い横線がいくつも並んで見えます。これがAラインです。「横線＝空気がある」というサインで、肺の中にしっかり空気が入っている健康な状態で見えます。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label def">📖 定義</div>
+        <div class="block-content def">
+          胸膜ラインとプローブ表面の間の距離を1単位として、胸膜ラインから等間隔に深部へ繰り返し描出される、水平方向の高輝度線状エコー（多重反射アーチファクト）。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label mech">⚙️ メカニズム</div>
+        <div class="block-content mech">
+          超音波ビームが肺表面（胸膜）に垂直に当たると、胸膜と空気の界面で強い反射が起こる。反射波はプローブに戻るが、一部はプローブ表面で再反射して胸膜へ向かい、この往復を繰り返す（多重反射＝リバーブレーション）。装置は各反射波の到達時間を距離に換算するため、実際の胸膜深度の整数倍の位置に同一間隔の線が描出される。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label clin">🏥 臨床的意義</div>
+        <div class="block-content clin">
+          ① 含気良好な肺（正常）の指標。② 気胸ではlung slidingが消失しAラインが残存する（気胸の「barcode sign」）。③ 喘息・COPDでも病変がなければAラインが保たれる。BラインがAラインをかき消した場合は肺水腫・肺炎などを疑う。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label related">🔍 関連概念・鑑別</div>
+        <div class="block-content related">
+          <strong>Aライン vs Bライン：</strong>Aラインは横方向・等間隔・空気の証拠。Bラインは縦方向・底まで届く・水の証拠。BラインがあるとAラインは消える。<br>
+          <strong>正常 vs 気胸：</strong>どちらもAラインが見えるが、気胸ではlung sliding消失＋Bライン不在の組合せで鑑別する。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label caution">⚠️ 注意点</div>
+        <div class="block-content caution">
+          Aラインがあっても気胸を否定できない点に注意。気胸ではlung slidingの消失と組み合わせて判断する。プローブが胸膜に対して斜めになると等間隔性が乱れ、典型的なAラインが描出されにくい。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.58 Bライン -->
+  <div class="item" id="d458">
+    <button class="item-header" onclick="toggle(this)">
+      <span class="item-num">D4.58</span>
+      <span class="item-title">Bライン（B-line）</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="item-body">
+      <div class="block">
+        <div class="block-label beginner">🔰 初学者向け説明</div>
+        <div class="block-content beginner">
+          懐中電灯のビームが床まで届くように、胸膜の表面からまっすぐ画面の下端まで届く白い縦線です。これは肺の中に水分が増えたサインで、多ければ多いほど肺が「水浸し」になっていると考えます。1肋間に3本以上見えたら異常の目安です。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label def">📖 定義</div>
+        <div class="block-content def">
+          胸膜ラインから垂直に発生し、深部まで減衰せずに画面下端に達する高輝度線状アーチファクト。呼吸に伴いlung slidingと同期して左右に動く。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label mech">⚙️ メカニズム</div>
+        <div class="block-content mech">
+          肺表面付近に水・軟部組織・空気の微細な界面が形成されると、音波がその界面に「捕捉」（acoustic trap）されて散乱と多重反射を繰り返す。散乱波が少しずつプローブへ戻り続けることで、垂直方向に連続した線状エコーとして描出される。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label clin">🏥 臨床的意義</div>
+        <div class="block-content clin">
+          1肋間に3本以上のBラインが存在する場合は「肺間質症候群」（LUS score）を示唆。心原性肺水腫・間質性肺炎・ARDS・COVID-19肺炎など広範な疾患で出現。両側性・弥漫性であれば心不全や間質性肺炎を強く示唆する。片側性であれば肺炎・胸膜炎・肺挫傷なども鑑別に入る。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label related">🔍 関連概念・鑑別</div>
+        <div class="block-content related">
+          <strong>Bライン vs コメットテールサイン：</strong>Bラインは画面下端に達し、肺エコー特有の意味を持つ。コメットテールサインは短く、胆嚢などでも見られる（厳密な定義では区別される）。<br>
+          <strong>Bライン vs Eライン：</strong>Eラインは胸水内で見られる類似エコーで、lung slidingがなく固定しているため区別できる。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label caution">⚠️ 注意点</div>
+        <div class="block-content caution">
+          空間コンパウンドイメージング機能がオンのとき、1本のBラインが複数本に見え偽陽性となる可能性がある。Bライン評価時はこの機能をオフにする。フォーカスを胸膜ラインの深さに合わせると、Bラインを細く鮮明に描出できる。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.59 コメットテールサイン -->
+  <div class="item" id="d459">
+    <button class="item-header" onclick="toggle(this)">
+      <span class="item-num">D4.59</span>
+      <span class="item-title">コメットテールサイン（Comet-tail sign）</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="item-body">
+      <div class="block">
+        <div class="block-label beginner">🔰 初学者向け説明</div>
+        <div class="block-content beginner">
+          彗星（コメット）が尾を引くような短い白い線が、特定の構造の後ろに見えます。これは壁の中の小さな石や結晶が音波を繰り返し反射させることで生じます。胆嚢の壁に見られると、「胆嚢腺筋腫症」の特徴的な証拠になります。アーチファクトでありながら「診断に役立つ正の所見」として使われる珍しい例です。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label def">📖 定義</div>
+        <div class="block-content def">
+          近接した2つの強反射面の間で音波が往復する多重反射（リバーブレーション）によって生じる、彗星の尾状の短い線状高輝度エコー。後方へのテーパー（先細り）を持つことが特徴。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label mech">⚙️ メカニズム</div>
+        <div class="block-content mech">
+          非常に近接した2つの反射面の間で音波が繰り返し反射し、各反射波が次第に減衰しながらプローブへ戻る。これにより後方に向かって次第に細くなる線状エコーが形成される。Aラインとの違いは反射面間隔が非常に短いため、間隔が密な連続エコーとして見えること。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label clin">🏥 臨床的意義</div>
+        <div class="block-content clin">
+          最も臨床的に重要な例は「胆嚢腺筋腫症（adenomyomatosis）」。壁内ロキタンスキー・アショフ憩室（RAS）内の微小結晶やコレステロール結晶が原因で生じる"ring-down artifact"（コメットテールの一種）は本疾患に特徴的で、造影なしに診断根拠となる。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label related">🔍 関連概念・鑑別</div>
+        <div class="block-content related">
+          <strong>コメットテールサイン vs Bライン：</strong>BラインはPLAPS・肺間質症候群などの肺エコー文脈で使われ、画面下端に達する点が異なる。厳密にはBラインの発生機序はring-down artifactに近いとされる。<br>
+          <strong>コメットテールサイン vs 音響陰影：</strong>コメットテールサインは後方に線状エコーが増強するが、音響陰影は後方が暗くなる（逆の現象）。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label caution">⚠️ 注意点</div>
+        <div class="block-content caution">
+          「コメットテールサイン」という用語と「ring-down artifact」は文献により混用されることがある。厳密には前者は近接した2層の反射によるもの、後者は液体に満たされた微細空腔での共鳴とされるが、臨床現場では同義に使われることも多い。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.60 後方音響陰影 -->
+  <div class="item" id="d460">
+    <button class="item-header" onclick="toggle(this)">
+      <span class="item-num">D4.60</span>
+      <span class="item-title">後方音響陰影（Acoustic shadow）</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="item-body">
+      <div class="block">
+        <div class="block-label beginner">🔰 初学者向け説明</div>
+        <div class="block-content beginner">
+          石や骨のような硬いものに音波が当たると、その先へほとんど音が届かなくなり、後ろ側が真っ黒に抜けます。これが「音響陰影」です。まるで光が遮られてできる「影」と同じです。「黒い影が見えたら結石を疑う」が基本ルールです。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label def">📖 定義</div>
+        <div class="block-content def">
+          超音波を強く反射または吸収する物質（結石・骨・石灰化・異物など）の後方に、エコー信号がほぼ消失した暗い（無エコー）領域が形成される現象。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label mech">⚙️ メカニズム</div>
+        <div class="block-content mech">
+          表面での強い反射（音響インピーダンスの大きな差）や、物質内部での強い吸収により、超音波ビームのエネルギーのほとんどがその物質より深部へ到達できなくなる。装置はそれより深い部位からの戻り信号をほとんど受け取れないため、後方が黒く表示される。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label clin">🏥 臨床的意義</div>
+        <div class="block-content clin">
+          ① 胆石・腎結石・尿管結石の確認サイン（高輝度エコー＋後方音響陰影のセット）。② 石灰化病変の同定（動脈硬化プラーク、石灰化リンパ節など）。③ 骨折や骨の評価時に骨表面の特定に活用。④ 異物（金属・ガラスなど）の検出にも使われる。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label related">🔍 関連概念・鑑別</div>
+        <div class="block-content related">
+          <strong>クリーンシャドウ vs ダーティシャドウ：</strong>結石の音響陰影は境界が明瞭（clean shadow）。腸管ガスによる陰影は境界が不整で内部に粗いエコーが混在（dirty shadow）。この区別が胆石と腸管ガスの鑑別に使える。<br>
+          <strong>後方音響陰影 vs 後方エコー増強：</strong>前者は後方が暗くなる（硬いものの後ろ）、後者は後方が明るくなる（液体の後ろ）。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label caution">⚠️ 注意点</div>
+        <div class="block-content caution">
+          小さな結石では音響陰影が出にくいことがある（特に5mm以下）。また、焦点深度を結石に合わせると陰影が明瞭になるため、フォーカス位置の調整が重要。ゲインが高すぎると陰影が目立たなくなる場合がある。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.61 後方エコー増強 -->
+  <div class="item" id="d461">
+    <button class="item-header" onclick="toggle(this)">
+      <span class="item-num">D4.61</span>
+      <span class="item-title">後方エコー増強（Posterior acoustic enhancement）</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="item-body">
+      <div class="block">
+        <div class="block-label beginner">🔰 初学者向け説明</div>
+        <div class="block-content beginner">
+          水は音波をほとんど弱めずに通します。そのため、液体の袋（嚢胞）を通り抜けた音波は、周囲の組織を通った音波よりも強いままで深部に届き、後ろ側がキラっと明るく見えます。「後ろが明るい＝中身は水」というサインです。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label def">📖 定義</div>
+        <div class="block-content def">
+          周囲の組織よりも超音波の減衰率が低い構造物（嚢胞・液体貯留など）の後方で、相対的にエコー強度が増強して明るく描出される現象。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label mech">⚙️ メカニズム</div>
+        <div class="block-content mech">
+          超音波装置は一定の組織減衰率を仮定してTGC（時間利得補正）を補正している。嚢胞などの液体は生体組織より減衰が小さいため、その後方を通過した超音波は過補正された状態となり、周囲より強いエコーを示す。これは実際の反射強度の増加ではなく、補正の相対的ズレによる表示上の増強である。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label clin">🏥 臨床的意義</div>
+        <div class="block-content clin">
+          ① 嚢胞の診断根拠：無エコーの円形病変＋後方エコー増強のセットで、嚢胞を強く支持する。② 胆嚢・腎臓・肝臓の嚢胞、膀胱、心嚢液、胸水などで確認できる。③ 固形腫瘍の場合も細胞密度が低く減衰が小さければ類似所見が出ることがある（注意点）。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label related">🔍 関連概念・鑑別</div>
+        <div class="block-content related">
+          <strong>後方エコー増強 vs 後方音響陰影：</strong>前者は液体の後ろが「明るくなる」、後者は硬いものの後ろが「暗くなる」。両者は同じ「後方」でも逆の方向に変化する。<br>
+          <strong>嚢胞 vs 低エコー充実性病変：</strong>後方エコー増強があれば嚢胞の可能性が高いが、一部の充実性腫瘍（リンパ腫など）でも出現するため、内部エコーや形状と合わせて判断する。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label caution">⚠️ 注意点</div>
+        <div class="block-content caution">
+          深部嚢胞では後方エコー増強が目立ちにくい場合がある。またTGCの設定によっては現象が強調または減弱して見える。後方エコー増強の有無だけで嚢胞を確定せず、内部エコーの均一性・壁の評価と合わせて総合判断する。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.62 ミラーイメージ -->
+  <div class="item" id="d462">
+    <button class="item-header" onclick="toggle(this)">
+      <span class="item-num">D4.62</span>
+      <span class="item-title">ミラーイメージ（Mirror image）</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="item-body">
+      <div class="block">
+        <div class="block-label beginner">🔰 初学者向け説明</div>
+        <div class="block-content beginner">
+          横隔膜のようなツルツルした面は「鏡」のように働きます。そのため、肝臓の中の血管が、肺の中にコピーされて映ることがあります。これは実際には存在しない「幻の像」です。プローブの角度を変えると消えることで、本物と区別できます。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label def">📖 定義</div>
+        <div class="block-content def">
+          強い反射面（鏡面）の手前にある実像が、その反射面の向こう側（深部）の対称な位置に虚像として重複描出される現象。屈折ではなく反射によって生じる。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label mech">⚙️ メカニズム</div>
+        <div class="block-content mech">
+          超音波パルスが滑らかで強い反射面（横隔膜など）で反射した後、別の反射体に当たり再び同じ反射面を通ってプローブへ戻る「迂回経路」を辿る。装置は音波が直進したと仮定して距離計算するため、反射面より深部に実際には存在しない対称像を描出してしまう。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label clin">🏥 臨床的意義</div>
+        <div class="block-content clin">
+          ① 代表的な発生部位：横隔膜（肝静脈や肝実質のコピーが肺野に映る）、気管粘膜・空気界面（気管壁の虚像）。② 臨床的落とし穴：「肺野に腫瘤や液体があるように見える」ことで誤診の原因になりうる。③ 胸水の判断にも影響する。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label related">🔍 関連概念・鑑別</div>
+        <div class="block-content related">
+          <strong>ミラーイメージ vs 胸水：</strong>胸水は均一な無エコー領域であるのに対し、ミラーイメージは肝臓と同じ内部エコーを持ち、プローブ角度を変えると消える。<br>
+          <strong>ミラーイメージ vs サイドローブアーチファクト：</strong>サイドローブはビームの側方成分が虚像を作るが、見え方が異なる。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label caution">⚠️ 注意点</div>
+        <div class="block-content caution">
+          ミラーイメージは「屈折」ではなく「反射」によって起こる（混同しやすいため注意）。虚像に気づいたらプローブの位置・角度を変えて確認する。横隔膜越しのミラーイメージを胸水や肺内病変と間違えることが最もよくある落とし穴。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.63 空気アーチファクト -->
+  <div class="item" id="d463">
+    <button class="item-header" onclick="toggle(this)">
+      <span class="item-num">D4.63</span>
+      <span class="item-title">空気アーチファクト（Air artifact）</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="item-body">
+      <div class="block">
+        <div class="block-label beginner">🔰 初学者向け説明</div>
+        <div class="block-content beginner">
+          空気は音波を激しく跳ね返してしまうため、腸管ガスや肺の空気があると、その後ろ側が汚い影になって見えにくくなります。これがじゃまをしてお腹の臓器がうまく見えない原因です。ゼリーを使うのも「プローブと皮膚の間の空気」を排除するためです。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label def">📖 定義</div>
+        <div class="block-content def">
+          生体組織と空気の間の著しい音響インピーダンス差によって生じる超音波画像への影響の総称。視野の遮断（ダーティシャドウ）、多重反射（Aライン）、サイドローブによる虚像などが含まれる。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label mech">⚙️ メカニズム</div>
+        <div class="block-content mech">
+          空気の音響インピーダンスは生体組織の約3,000分の1程度であり、界面でのほぼ全反射が起こる。エネルギーが深部に伝わらないため後方は描出不能となる（dirty shadow）。多重反射成分はAラインを形成し、ビームの側方成分（サイドローブ）はガス近傍に虚像を生成することがある。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label clin">🏥 臨床的意義</div>
+        <div class="block-content clin">
+          ① 診断の障害：腸管ガスによる視野遮断でMorrison窩や膀胱後方が観察できないことがある。② 肺エコーの指標として活用：AラインはAir（空気）の証拠として使う。③ 対処法：圧迫・ファン操作・体位変換で「音響窓」を確保する。④ カップリングジェル（超音波ゼリー）の適切な使用で皮膚表面の空気を排除する。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label related">🔍 関連概念・鑑別</div>
+        <div class="block-content related">
+          <strong>ダーティシャドウ vs クリーンシャドウ：</strong>ガスによる影は境界不整で内部エコーが混在（dirty）。結石の影は境界明瞭で均一（clean）。<br>
+          <strong>空気アーチファクト vs 肺Aライン：</strong>Aラインはこの「空気アーチファクト」の代表的な有用応用例。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label caution">⚠️ 注意点</div>
+        <div class="block-content caution">
+          腸管蠕動によりガスの位置は変化するため、数分待って再評価が有効な場合がある。プローブと皮膚の間の接触不良（ゼリー不足）も軽微な空気アーチファクトの原因になる。術中エコーや心エコーでも肺・消化管ガスによる窓制限が問題になる。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.64 twinkleサイン -->
+  <div class="item" id="d464">
+    <button class="item-header" onclick="toggle(this)">
+      <span class="item-num">D4.64</span>
+      <span class="item-title">twinkleサイン（Twinkling artifact）</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="item-body">
+      <div class="block">
+        <div class="block-label beginner">🔰 初学者向け説明</div>
+        <div class="block-content beginner">
+          カラードプラで血流を見ているとき、結石の後ろでカラフルなキラキラが映ることがあります。これは実際の血流ではなく、石の表面のデコボコに音が乱反射して、機械が「何か動いている！」と誤認した結果です。「Bモードで石かどうか自信がないとき」に、このサインで確認できます。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label def">📖 定義</div>
+        <div class="block-content def">
+          カラードプラモード使用時に、硬い反射体（結石・石灰化・異物など）の後方に形成される、赤青が混在したモザイクパターンの高輝度カラーアーチファクト。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label mech">⚙️ メカニズム</div>
+        <div class="block-content mech">
+          結石表面の微細な凹凸・不規則性によりランダムな散乱反射が生じる。超音波装置はこのランダムな位相変化を「ドプラ偏移（組織の動き）」として誤認し、カラー信号として表示する。このため、実際には動いていない結石の後方が赤・青のモザイク模様として描出される。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label clin">🏥 臨床的意義</div>
+        <div class="block-content clin">
+          ① 急性尿管結石の診断補助：Bモードで描出困難な結石の検出感度を上げる（特に小さな尿管結石）。② 胆石・腎結石の確認に使用可能。③ 眼球内金属異物の特定にも有用。④ 音響陰影が出にくい小型結石の診断根拠として有力な補助サイン。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label related">🔍 関連概念・鑑別</div>
+        <div class="block-content related">
+          <strong>twinkleサイン vs 血流信号：</strong>本物の血流は血管の走行に沿った連続したカラー信号であるのに対し、twinkleサインは強い反射体の直後にランダムに出現するモザイクパターン。<br>
+          <strong>twinkleサイン vs 音響陰影：</strong>音響陰影は後方が暗くなるのに対し、twinkleサインは後方に色が映る。両者は同じ結石に対して同時に出現することもある。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label caution">⚠️ 注意点</div>
+        <div class="block-content caution">
+          twinkleサインはすべての結石で必ず出るわけではなく、結石表面の粗さや内部構造に依存する。また機器の設定（PRF・カラーゲインなど）によって出現しやすさが変わるため、陰性だからといって結石を否定できない。陽性所見として有用だが、陰性所見には限界がある。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.65 アーチファクト総論 -->
+  <div class="item" id="d465">
+    <button class="item-header" onclick="toggle(this)">
+      <span class="item-num">D4.65</span>
+      <span class="item-title">アーチファクト総論</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="item-body">
+      <div class="block">
+        <div class="block-label beginner">🔰 初学者向け説明</div>
+        <div class="block-content beginner">
+          超音波は「音波が直進する」「速度は一定（1,540m/s）」「反射は1回だけ」などの前提で画像を計算しています。しかし現実にはこれらの前提が崩れることがあります。そのギャップが「アーチファクト」として映り込みます。これを邪魔者と見るか、診断のヒントと見るかが超音波の読み方の核心です。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label def">📖 定義</div>
+        <div class="block-content def">
+          超音波装置が音波の伝播に関して仮定する前提条件（直進・一定速度・単一反射など）が実際の組織環境で崩れることにより、実際には存在しない像、または実際の像の位置・明るさが変化した形で描出される一切の画像上の誤りの総称。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label mech">⚙️ メカニズム</div>
+        <div class="block-content mech">
+          主な発生メカニズム：<br>
+          ① <strong>多重反射</strong>（Aライン・コメットテール）：音波が界面間を往復<br>
+          ② <strong>散乱・ring-down</strong>（Bライン）：微細界面で音波が捕捉される<br>
+          ③<strong>全反射・遮断</strong>（音響陰影）：強反射体・吸収体が音波を遮る<br>
+          ④<strong>過補正</strong>（後方エコー増強）：低減衰組織でTGCが相対的過補正になる<br>
+          ⑤<strong>鏡面反射</strong>（ミラーイメージ）：滑らかな反射面が鏡として機能する<br>
+          ⑥<strong>ドプラ誤認</strong>（twinkleサイン）：ランダム反射を移動信号と誤認する
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label clin">🏥 臨床的意義</div>
+        <div class="block-content clin">
+          アーチファクトは大きく2種類に分類できる。<br>
+          <strong>診断に有害なアーチファクト</strong>：ミラーイメージ（偽病変）・空気アーチファクト（視野遮断）・音響陰影による病変隠蔽など。認識して排除が必要。<br>
+          <strong>診断に有用なアーチファクト</strong>：Aライン（含気評価）・Bライン（肺間質症候群）・音響陰影（結石確認）・後方エコー増強（嚢胞確認）・twinkleサイン（結石検出）・コメットテール（胆嚢腺筋腫症）。積極的に活用する。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label related">🔍 関連概念・鑑別</div>
+        <div class="block-content related">
+          超音波装置が仮定する5つの前提：①音波は直進する、②音速は一定（1,540m/s）、③反射は1度だけ起こる、④減衰は均一、⑤ビームは無限に細い。これらのいずれかが崩れるとアーチファクトが生じる。各アーチファクトをどの前提が崩れたかで整理すると理解しやすい。
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-label caution">⚠️ 注意点</div>
+        <div class="block-content caution">
+          「アーチファクトはすべて邪魔」という誤解を捨てること。POCUSにおける多くの重要な診断サインはアーチファクトそのものである。逆に「正常なアーチファクト」を病変と誤診しないよう、各アーチファクトの特徴と発生部位を正確に記憶する。ゲイン・フォーカス・TGCの調整でアーチファクトの見え方が変わることも覚えておく。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLAUDE SUPPLEMENT -->
+  <div class="supplement">
+    <div class="supplement-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      💡 Claude補足
+    </div>
+    <div class="supplement-body">
+      <p>NotebookLMの出力は全体的に正確で臨床的に有用な内容でした。以下に重要な補足・注意点をまとめます。</p>
+      <ul>
+        <li><strong>D4.58 Bラインの用語整理：</strong>NotebookLMは「acoustic trap」をメカニズムとして記載していますが、より現在の主流な説明は「ring-down artifact（共鳴型多重反射）」です。後者はLudicaらの2012年論文以降に広まった解釈で、試験では両方の用語を知っておくと安全です。</li>
+        <li><strong>D4.59 コメットテールサイン vs ring-down artifact：</strong>文献によって定義が異なります。厳密には「コメットテール＝2層間の多重反射（先細りする）」「ring-down＝液体充填マイクロバブルの共鳴（先細りしない）」とされます。Bラインはring-down artifactに近い。試験では「広義に混用されることがある」ことも記憶しておきましょう。</li>
+        <li><strong>D4.60 後方音響陰影の閾値：</strong>5mm以下の小結石では音響陰影が出にくいことが知られています（特に腎結石・尿管結石）。この場合、D4.64のtwinkleサインが補助診断として有用です。</li>
+        <li><strong>D4.62 ミラーイメージの発生原理：</strong>「屈折ではなく反射」という点はよく試験に出ます。混同しやすいため強調して記憶してください。</li>
+        <li><strong>D4.65 アーチファクト総論・音速の値：</strong>超音波装置が仮定する音速は「1,540m/s」が標準値（教科書により1,530〜1,540m/sの表記あり）。この前提から外れる組織（脂肪など、1,450m/s程度）では位置ズレアーチファクトが生じます。</li>
+        <li><strong>Bラインの本数の基準：</strong>「1肋間に3本以上」が病的の目安ですが、前胸部の心臓直上の2〜3本は生理的にも見られることがあります。部位ごとの評価が重要です。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUIZ CTA -->
+  <div class="quiz-cta">
+    <h3>理解を確認しよう</h3>
+    <p>インプット内容を問題集で確認します。アーチファクトの識別・臨床応用・鑑別問題に挑戦！</p>
+    <a href="../quiz/ch10_quiz.html" class="btn-quiz">問題集へ進む →</a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>POCUS-LOOP &mdash; Point-of-Care Ultrasound E-Learning Platform</p>
+  <p style="margin-top:.4rem;">参考文献：<a href="#" target="_blank">Hoppmann et al. 2022</a> | D4.57–D4.65：超音波アーチファクト</p>
+  <p style="margin-top:.4rem; font-size:.75rem;">D4.xx番号は本カリキュラムの項目識別番号です（Hoppmann分類に基づく）</p>
+</footer>
+
+<script>
+  function toggle(btn) {
+    const item = btn.closest('.item');
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
