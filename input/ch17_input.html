@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch17 肺・胸部 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d45;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --accent3: #34d399;
+    --accent4: #fb923c;
+    --accent5: #f472b6;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --success: #10b981;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,17,32,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1rem, 4vw, 3rem);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent2); }
+
+  .back-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    z-index: 1;
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .chapter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.2);
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 0.8rem;
+    background: linear-gradient(135deg, #e2e8f0 0%, #38bdf8 60%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .hero-sub .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--accent3);
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+
+  /* Content */
+  .content {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem) 4rem;
+  }
+
+  /* Section divider */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Accordion item */
+  .accordion {
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: border-color 0.2s;
+  }
+  .accordion:hover { border-color: rgba(56,189,248,0.3); }
+
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  .d4-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .accordion-title {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .accordion-arrow {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+  }
+
+  .accordion input[type="checkbox"] { display: none; }
+  .accordion input:checked ~ .accordion-header .accordion-arrow {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+  .accordion input:checked ~ .accordion-body { max-height: 3000px; }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .accordion-inner {
+    padding: 0 1.4rem 1.4rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.2rem;
+  }
+
+  /* Content blocks inside accordion */
+  .block {
+    margin-bottom: 1.2rem;
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+  }
+
+  .block-title {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .block-beginner { background: rgba(56,189,248,0.05); border-left-color: var(--accent); }
+  .block-beginner .block-title { color: var(--accent); }
+
+  .block-def { background: rgba(129,140,248,0.05); border-left-color: var(--accent2); }
+  .block-def .block-title { color: var(--accent2); }
+
+  .block-mech { background: rgba(52,211,153,0.05); border-left-color: var(--accent3); }
+  .block-mech .block-title { color: var(--accent3); }
+
+  .block-clinical { background: rgba(251,146,60,0.05); border-left-color: var(--accent4); }
+  .block-clinical .block-title { color: var(--accent4); }
+
+  .block-related { background: rgba(244,114,182,0.05); border-left-color: var(--accent5); }
+  .block-related .block-title { color: var(--accent5); }
+
+  .block-caution { background: rgba(239,68,68,0.05); border-left-color: var(--danger); }
+  .block-caution .block-title { color: var(--danger); }
+
+  .block p { color: var(--text-dim); font-size: 0.92rem; line-height: 1.85; }
+
+  /* Color themes for D4 badges */
+  .badge-sky { background: rgba(56,189,248,0.12); color: var(--accent); }
+  .badge-indigo { background: rgba(129,140,248,0.12); color: var(--accent2); }
+  .badge-emerald { background: rgba(52,211,153,0.12); color: var(--accent3); }
+  .badge-orange { background: rgba(251,146,60,0.12); color: var(--accent4); }
+  .badge-pink { background: rgba(244,114,182,0.12); color: var(--accent5); }
+
+  /* Claude supplement block */
+  .claude-supplement {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(129,140,248,0.06), rgba(56,189,248,0.06));
+    border: 1px solid rgba(129,140,248,0.25);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .claude-supplement::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+  }
+  .claude-supplement h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .claude-supplement p, .claude-supplement li {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+  .claude-supplement ul { padding-left: 1.2rem; }
+  .claude-supplement li { margin-bottom: 0.5rem; }
+
+  /* Nav between pages */
+  .page-nav {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .nav-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-btn.primary {
+    background: var(--accent);
+    color: #0b1120;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-btn.primary:hover { opacity: 0.85; }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem clamp(1rem, 4vw, 3rem);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+  footer a { color: var(--text-muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* Keyword highlight */
+  .kw { color: var(--accent); font-weight: 500; }
+  .kw2 { color: var(--accent3); font-weight: 500; }
+  .kw3 { color: var(--accent4); font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .accordion-title { font-size: 0.9rem; }
+    .block { padding: 0.8rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+  <a class="back-link" href="../index.html">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    目次に戻る
+  </a>
+</header>
+
+<div class="hero">
+  <div class="chapter-tag">CHAPTER 17 &nbsp;·&nbsp; D4.141 – D4.155</div>
+  <h1>肺・胸部</h1>
+  <div class="hero-sub">
+    <span>肺エコーの基礎から臨床所見まで</span>
+    <span class="badge">インプット教材</span>
+    <span class="badge">15 items</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section-label">スキャンエリアと基本描出</div>
+
+  <!-- D4.141 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc141">
+    <label class="accordion-header" for="acc141">
+      <span class="d4-badge badge-sky">D4.141</span>
+      <span class="accordion-title">前胸部・側胸部・後胸部のスキャンエリア</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>肺エコーは「どこを診るか」が命です。胸を<span class="kw">3つのエリア</span>に分けてください。正面（前胸部）は空気が溜まりやすく気胸のチェック場所、横（側胸部）は横隔膜を確認する場所、背中側（後胸部）は水が溜まりやすく胸水・肺炎の見逃しゼロを目指すエリアです。家の掃除と同じで「エリアを決めて順番に」が鉄則です。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>肺エコーの走査領域は、前腋窩線より前方の<span class="kw">前胸部</span>、前腋窩線から後腋窩線までの<span class="kw">側胸部</span>、後腋窩線から脊椎までの<span class="kw">後胸部</span>の3領域に大別される。垂直方向には乳頭レベルで上部・下部（基底部）に分けられ、標準的なPOCUS評価では左右各4か所・計<span class="kw">8か所</span>、詳細評価（LUS score）では左右各6か所・計<span class="kw">12か所</span>を系統的にスキャンする。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>重力の影響により、<span class="kw2">気体は上方（前胸部）</span>へ、<span class="kw3">液体は下方（後胸部）</span>へ移動する。仰臥位では前胸部が最高位となるため気胸の空気がここに貯留し、後胸部には胸水が溜まる。この物理的特性に基づいてスキャンエリアが設計されている。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>前胸部（第2〜4肋間・中鎖骨線上）は気胸の除外スクリーニングに最適。側胸部は横隔膜・肝脾境界の確認。後胸部PLAPSポイントは胸水・コンソリデーションの発見に必須。系統的な8〜12ゾーン評価により肺超音波スコア（LUS score）が算出でき、肺水腫の重症度追跡が可能となる。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">BLUE protocol</span>：BLUE-point（upper/lower）とPLAPS-pointを用いた急性呼吸不全の迅速診断プロトコル。<span class="kw">EFAST</span>：外傷における気胸（前胸部）と胸水（側腹部〜胸腔）の迅速評価。スキャン数が少ないほど迅速だが、見逃しリスクが上がるトレードオフがある。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>仰臥位では後胸部が最下部となり胸水が貯留しやすいが、前胸部だけの評価では見逃す。PLAPSポイントの確認は必須。また、胸骨や肩甲骨は音響的に不透明であり、これらの真上ではスキャン不能な死角が生じる。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.142 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc142">
+    <label class="accordion-header" for="acc142">
+      <span class="d4-badge badge-indigo">D4.142</span>
+      <span class="accordion-title">肋骨間縦断像（Intercostal longitudinal view）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>肺エコーを始めるとき「プローブをどの方向に当てるか」が最初の壁です。答えは<span class="kw">体の縦方向（頭〜足の方向）</span>に、あばら骨（肋骨）を2本またぐように置くこと。これが肋骨間縦断像です。2本の肋骨の間に挟まれた胸膜ラインが画面中央に映し出され、ここが肺エコーの「スタート画面」となります。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>プローブを体幹の長軸方向（頭尾方向）に沿わせ、隣接する2本の肋骨をまたぐように置いて得られる断面。肺エコーの<span class="kw">標準的な基本スキャン断面</span>であり、上下の肋骨とその間の胸膜ラインを同時に描出できる。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>肋骨は超音波を遮断するため直後に<span class="kw2">音響陰影</span>を形成する。2本の肋骨の陰影の間に胸膜が露出し、空気との境界面で強い鏡面反射が生じることで明瞭な<span class="kw2">胸膜ライン</span>（高エコー水平線）が描出される。胸膜ラインの位置は肋骨表面より約0.5cm深い。プローブを皮膚面に垂直に当てることで鏡面反射が最大化し、最も鮮明な描出が得られる。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>肺エコーのあらゆる所見（Aライン・Bライン・lung sliding・コンソリデーションなど）はこの断面から評価を開始する。フォーカスを胸膜ラインの深さに合わせることで、アーチファクトの評価精度が向上する。骨折評価では、まずこの断面で骨表面の不整（step-off sign）を探し、異常を認めれば90度回転させて肋骨長軸像で詳細評価する。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">bat sign（コウモリ徴候）</span>：この断面で観察される基本ランドマーク。肋骨（翼）と胸膜ライン（体）がコウモリ形に見える。肋骨長軸像との違い：肋骨の長軸を追うと骨そのものの評価（骨折線の確認）になり、縦断像とは目的が異なる。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>プローブを斜めに当てると胸膜ラインが不鮮明になりアーチファクトが不明瞭になる。肥満者や筋肉量の多い患者では高周波リニアプローブでの解像度が低下することがあり、コンベックスプローブへの切り替えを検討する。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.143 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc143">
+    <label class="accordion-header" for="acc143">
+      <span class="d4-badge badge-emerald">D4.143</span>
+      <span class="accordion-title">bat sign（コウモリ徴候）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>肋骨間縦断像の画面に映る形を想像してください。左右に丸みを帯びた白い山（肋骨の表面）とその下の真っ黒な影（音響陰影）が広がり、その真ん中に張り渡された白い横線（胸膜ライン）が見えます。この全体の形が<span class="kw">コウモリが羽を広げた姿</span>に似ていることから「bat sign」と呼ばれます。これを確認することで「胸膜を正確に映せている」と判断できます。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>肋骨間縦断像において、左右に位置する<span class="kw">肋骨の表面（高エコー弧状線）と音響陰影</span>（コウモリの翼）、およびその間に水平に延びる<span class="kw">胸膜ライン</span>（コウモリの体）が一体となって視認されるパターン。肺エコーにおける胸膜ライン同定の基本ランドマーク。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>肋骨は超音波をほぼ完全に反射・遮断するため、肋骨表面に強い高エコーラインとその直後の無エコー域（音響陰影）が形成される。胸膜は空気との境界で鏡面反射が生じ、強い高エコーライン（胸膜ライン）を形成する。この3要素が組み合わさってコウモリ形を構成する。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>bat signを確認することで、胸膜ライン（肺の入り口）を血管・筋膜・肋間筋などの他の構造物と確実に区別できる。肺エコー評価のすべての所見はこのランドマーク確認から始まり、初学者が最初に習得すべき必須スキル。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p>胸骨上・肋軟骨上など音響陰影が明確でない部位では胸膜ラインの誤認リスクが高い。肋骨の影がない部位ではbat signが確認できないため、縦断像で肋骨を確認できる位置へプローブを移動させる必要がある。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>肋軟骨（肋骨前端の軟骨部分）は音響陰影を作りにくく、bat signが不鮮明になる。また、高齢者の石灰化した肋軟骨は反射が強く、偽の胸膜ラインとして誤認されるケースがある。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:2rem">主要所見：Bライン・sliding・lung point</div>
+
+  <!-- D4.144 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc144">
+    <label class="accordion-header" for="acc144">
+      <span class="d4-badge badge-orange">D4.144</span>
+      <span class="accordion-title">Bライン（B lines）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>胸膜ラインから真下に向かって「懐中電灯の光」のように画面の端まで届く、白くて細い縦線です。これが1か所に3本以上あれば「肺に水が溜まっている」サインです。呼吸と一緒に左右に揺れるのが特徴で、Aライン（横線）を消し去る強さを持っています。「縦の光の柱＝水のサイン」と覚えてください。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>胸膜ラインから垂直に発生し、画面下端まで減衰せずに到達する<span class="kw">高輝度の縦線状アーチファクト</span>。呼吸に伴いlung slidingとともに移動し、Aラインを消去する性質を持つ。1肋間に<span class="kw">3本以上</span>認められる場合を「多発Bライン」と呼び、肺間質症候群を示唆する病的所見とされる。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>肺胞レベルの水分（間質浮腫・炎症）と残存空気の境界面で超音波ビームが<span class="kw2">散乱と多重反射</span>（acoustic trap）を繰り返し、エネルギーが縦方向に蓄積されることで縦線として描出される。正常な乾いた肺には発生しない。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>多発Bラインは肺水腫・間質性肺炎・ARDS・COVID-19肺炎などで出現。両側前胸部でBラインが優位な「B-profile」は心原性肺水腫の感度94%・特異度92%。LUS scoreとしてスコア化することで肺水腫の重症度・治療反応性を客観的に追跡可能。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">Aライン</span>（水平な反復エコー）：正常または気胸で出現。Bラインと共存しない。<span class="kw">B-profile vs A-profile</span>：BLUEプロトコルにおける鑑別の根幹。Bラインが1〜2本程度（孤立性）ならほぼ正常範囲内であり、3本以上の集積で病的意義を持つ。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>装置の「空間コンパウンドイメージング」機能がオンになっていると1本のBラインが複数本に分裂して見え（偽陽性）、誤った診断につながる。評価時は<span class="kw">この機能をオフにするか「Lung」プリセットを使用</span>する。健常人でも胸膜下に1〜2本のBラインが見られることがある（生理的Bライン）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.145 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc145">
+    <label class="accordion-header" for="acc145">
+      <span class="d4-badge badge-pink">D4.145</span>
+      <span class="accordion-title">B profile（Bプロファイル）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>BLUEプロトコルという「急性呼吸不全の即席診断法」の中の分類のひとつです。「胸の両側でBラインが優位に見える」状態をBプロファイルと呼び、これが見えたら「心臓が弱って肺に水が溜まっている（心原性肺水腫）」を強く疑います。「B＝Both sides, 両側にBラインが多発」と覚えると便利です。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>BLUEプロトコルにおける分類の一つ。<span class="kw">両側前胸部のBLUEポイントで多発Bラインが優位に認められる</span>状態を指し、心原性肺水腫を強く示唆する（感度94%、特異度92%）。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>心原性肺水腫では静水圧上昇により肺静脈・毛細血管から間質への液体浸出が生じ、<span class="kw2">両側対称性・重力依存性</span>にBラインが分布する。胸膜ラインは通常平滑に保たれる（炎症がないため）。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>BLUEプロトコルの実践において、B-profileが確認された患者の約90%が肺水腫。救急外来・ICUでの急性呼吸不全の鑑別に有用。FoCUSと組み合わせることで心原性/非心原性の鑑別精度がさらに向上する（IVC評価・左室収縮能評価）。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">A-profile</span>：Aライン優位＋lung slidingあり → 正常肺または肺塞栓。<span class="kw">A'-profile</span>：Aライン優位＋lung sliding消失 → 気胸。<span class="kw">C-profile</span>：コンソリデーションが前胸部まで及ぶ → 肺炎重症。BLUEプロトコルではこれらのプロファイルの組み合わせで診断確率を絞る。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>非心原性肺水腫（ARDS・間質性肺炎）でもBラインは出現するが、分布が<span class="kw">不均一</span>で胸膜ラインの不整・subpleural consolidationを伴う点で鑑別する。BLUEプロトコルはあくまでスクリーニングツールであり、単独での確定診断は困難。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.146 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc146">
+    <label class="accordion-header" for="acc146">
+      <span class="d4-badge badge-sky">D4.146</span>
+      <span class="accordion-title">lung sliding の消失と気胸</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>健康な肺は呼吸に合わせて「キラキラ」と表面がゆっくり動いて見えます（lung sliding）。ところが気胸（肺がパンクして空気が漏れた状態）になると、漏れた空気が壁側胸膜と肺の間に入り込み、超音波が肺の表面まで届かなくなります。すると「キラキラ」が消えてピタッと静止します。「滑りが止まれば気胸を疑え」が基本です。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p><span class="kw">lung sliding</span>：壁側胸膜と臓側胸膜が呼吸に伴い摺動することで胸膜ライン上に生じるキラキラした動きのこと。気胸では胸膜腔内空気貯留により2枚の胸膜が離開し、超音波が臓側胸膜に届かなくなるため<span class="kw">lung slidingが消失</span>する。感度は約95〜100%。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>気胸では胸膜腔に自由空気が貯留し、壁側・臓側胸膜間の接触が失われる。超音波ビームは胸膜腔の空気で全反射されて臓側胸膜以深へ到達できなくなり、本来観察されるべき胸膜の動的動きが描出不能になる。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>気胸の感度が非常に高い所見（約95〜100%）であり、sliding消失があれば気胸を強く疑う。ただし、特異度は中等度（偽陽性あり）のため、<span class="kw">lung pointの確認</span>が確定診断に必要。EFASTの重要所見として仰臥位の外傷患者の前胸部から評価開始する。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p>lung sliding消失の他原因：<span class="kw">無呼吸、高度肺気腫、胸膜癒着（術後・胸膜炎後）、片肺挿管</span>でも消失する。これらでは気胸が存在しないため、sliding消失だけでは気胸と断定できない。→ lung pointの存在が気胸特異的な確定所見。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>仰臥位では空気は最高位（前胸部・第2〜3肋間の中鎖骨線付近）に貯留するため、ここから評価を開始する。胸膜下の微細な動きを確認するには装置のゲイン調整と適切なプローブ圧が重要。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.147 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc147">
+    <label class="accordion-header" for="acc147">
+      <span class="d4-badge badge-indigo">D4.147</span>
+      <span class="accordion-title">seashore sign / barcode sign（Mモード評価）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>Mモードは「動きを時間軸で記録する機能」です。正常な肺をMモードで見ると、胸膜より浅い部分は直線（動かない組織）、深い部分はザラザラした砂浜模様（動く肺）に見えます（seashore sign）。気胸の肺をMモードで見ると、深い部分の砂浜が消えて水平な直線のみになります（barcode sign＝バーコード）。「砂浜→正常、バーコード→気胸」と覚えましょう。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p><span class="kw">seashore sign（砂浜徴候）</span>：正常肺のMモードパターン。胸膜ラインより浅部は水平線（静止組織）、深部は顆粒状の砂浜様テクスチャ（動く肺実質）として描出される。<span class="kw">barcode sign / stratosphere sign（バーコード/成層圏徴候）</span>：気胸のMモードパターン。動きが伝わらず画面全体が水平な直線のみで構成される。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>正常では胸膜より深部の肺実質が呼吸に合わせて動くため、Mモード上に不規則な顆粒状パターンが生じる。気胸では胸膜腔の空気が超音波を全反射するため、肺の動きが全く伝わらず、時間軸上に変化のない水平線のみが記録される。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>MモードはBモードでlung slidingが判断しにくい状況（微細な動き、機器の設定問題、観察者の経験差）で補助的に用いる。barcode signはlung sliding消失の客観的・記録可能な証拠として有用。気胸疑いの評価フローでBモードに続く二次確認として活用される。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p>seashore signは高度な肺気腫（COPD）でも弱まることがある（肺の弾性低下によるsliding減弱）。barcode signは胸膜癒着や無気肺でも出現しうるため、単独での気胸確定診断には不十分。lung pointとの組み合わせが確定診断の鍵。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>Mモードのサンプリングラインを胸膜ラインに直交させて配置することが正確な評価の前提。斜めに配置すると中間的なパターンが生じ解釈が困難になる。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.148 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc148">
+    <label class="accordion-header" for="acc148">
+      <span class="d4-badge badge-emerald">D4.148</span>
+      <span class="accordion-title">lung point（肺点）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>気胸がある時、胸の中には「空気が漏れた部分（肺が離れている）」と「正常な部分（肺がまだくっついている）」の境界線があります。この境界がプローブ真下に来たとき、画面の中で呼吸に合わせてsliding（動き）が出たり消えたりを繰り返します。このポイントを<span class="kw">lung point（肺点）</span>と呼び、見つければ気胸を100%確定できます。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>気胸において、lung slidingが消失している部位と残存している部位の<span class="kw">境界点</span>。この点では呼吸位相に応じてlung slidingが出現・消失を繰り返す動的所見として観察される。<span class="kw">特異度100%</span>の気胸確定診断所見。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>気胸では吸気時に虚脱肺が拡張し胸壁に接触する範囲が変化する。lung pointはちょうど気胸辺縁部に相当し、吸気時に臓側胸膜が胸壁に触れてslidingが現れ、呼気時に離れてslidingが消えるという繰り返しが生じる。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>特異度100%という数値は、lung pointが確認されれば画像検査（CT）なしでも「間違いなく気胸」と確定できることを意味する。lung pointの位置（内側⇔外側、上⇔下）から気胸の大きさを推定でき、治療方針（観察 vs 脱気処置）の決定に役立つ。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p>lung sliding消失（感度高・特異度中）→ seashore sign消失 → barcode sign → <span class="kw">lung point確認（特異度100%）</span>という確認フローが推奨される。全周性高度気胸（肺完全虚脱）では肺が胸壁にまったく接しないためlung pointが検出できないことがある（「ない＝重症」のサイン）。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>lung pointを探す際はプローブを側方へゆっくり移動させながら境界を探す。小さな気胸では前胸部中央付近に、大きな気胸では側胸部・後胸部に近い位置に見つかることが多い。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:2rem">肺水腫・胸水・実質性陰影</div>
+
+  <!-- D4.149 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc149">
+    <label class="accordion-header" for="acc149">
+      <span class="d4-badge badge-orange">D4.149</span>
+      <span class="accordion-title">肺水腫（Pulmonary Edema）エコー所見</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>心臓が弱ると血液が肺に逆流し、肺胞の周りに水が染み出します（肺水腫）。この状態をエコーで見ると「懐中電灯の縦線（Bライン）」が胸の正面に左右対称・たくさん出現します。「左右両方の胸にBラインが多発＝心臓が限界のサイン」と直感的に覚えましょう。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>肺間質・肺胞腔への液体貯留状態。エコー所見として<span class="kw">両側対称性の多発Bライン</span>が前胸部に認められ、胸膜ラインは通常平滑を保つ。FoCUSでは左室収縮能低下・IVC拡張が随伴することが多い。心原性では感度94%・特異度92%でB-profileが出現する。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>静水圧の上昇（心原性）または毛細血管透過性亢進（非心原性）により肺間質に液体が貯留。液体と空気の境界での<span class="kw2">acoustic trap（音響捕捉）</span>によりBラインが多発する。心原性では両側均等な静水圧上昇のため左右対称分布となる。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>聴診では判別困難な肺水腫をベッドサイドで即座に診断できる。Bラインの本数・分布を経時的に記録することでLUS scoreとして重症度・治療反応性の追跡が可能。利尿薬治療後のBライン消失は治療効果の客観的指標となる。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">心原性 vs 非心原性（ARDS）</span>：心原性は左右対称・胸膜ライン平滑、非心原性は不均一分布・胸膜ライン不整・subpleural consolidationを伴う。IVC評価とFoCUSの組み合わせが鑑別に有効。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>空間コンパウンドイメージングがオンだとBライン過剰評価の偽陽性が生じる。肥満・皮下気腫ではBラインが不明瞭になることがある。また、間質性肺疾患（ILD）の慢性Bラインと急性肺水腫のBラインは見た目が類似するため、臨床情報・変化のスピードとの統合判断が必要。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.150 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc150">
+    <label class="accordion-header" for="acc150">
+      <span class="d4-badge badge-pink">D4.150</span>
+      <span class="accordion-title">胸水（Pleural Effusion）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>肺を包む2枚の膜（胸膜）の間に水が溜まった状態が胸水です。エコーでは横隔膜の上に「真っ黒な空間（無エコー）」として見えます。さらに「普段は見えないはずの背骨（脊椎）」が水を通してハッキリ映るようになる（<span class="kw">spine sign</span>）のが決定的なサインです。「黒い空間＋背骨が見える＝胸水」と覚えましょう。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>胸膜腔への液体貯留。横隔膜より頭側の胸腔内に<span class="kw">無エコー領域または低エコー領域</span>として描出される。PLAPSポイント（後側方下部）が検出に最適。胸水内に圧迫虚脱した肺が浮遊して見える（compression atelectasis）。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>正常では胸膜腔に空気がなく超音波は液体の胸水を透過して脊椎まで到達する。<span class="kw2">spine sign</span>：本来なら肺の空気で反射・遮断されて見えないはずの胸椎が、胸水が音響窓となって描出される現象。滲出性胸水ではフィブリン・隔壁・浮遊エコー（plankton sign）が内部に認められることがある。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>胸腔穿刺（thoracentesis）の安全なルート選定に必須。穿刺前の超音波ガイドで胸水が最も深く、肺・横隔膜・重要臓器が回避できる穿刺点を特定する。胸水量の半定量評価（sinusのみ → 中等量 → 肺が浮かぶ → 大量）が治療方針決定に役立つ。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">心嚢液との鑑別</span>：傍胸骨長軸像で下行大動脈より「後方」の液体＝胸水、「前方」＝心嚢液。<span class="kw">ミラーイメージ</span>：胸水なしで横隔膜の奥に映る肝臓の虚像は胸水と誤認されやすいが、プローブ角度を変えると消える（本物の胸水は角度によらず存在する）。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>仰臥位では胸水は背側に移動するため前胸部だけの評価では検出できない。PLAPSポイントを必ず評価する。穿刺時は超音波ガイド下でリアルタイム確認するか、穿刺直前にマーキングを行い呼吸により位置が変わることを念頭に置く。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.151 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc151">
+    <label class="accordion-header" for="acc151">
+      <span class="d4-badge badge-sky">D4.151</span>
+      <span class="accordion-title">肺の実質性陰影（Consolidation / Lung Hepatization）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>肺炎などで肺の空気が消え、炎症の液体で満たされた状態です。本来スポンジ状（エコーを通さない）の肺が「レバー（肝臓）のような質感」に変わります。エコーで「肝臓に見える肺」が見えたら肺炎を疑いましょう。これを<span class="kw">肺の肝様化（lung hepatization）</span>と呼びます。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>肺胞内空気が消失し液体・浸潤物で置換された状態（コンソリデーション）。エコーで<span class="kw">実質臓器（肝臓）様のエコー輝度と質感</span>を持って描出される（lung hepatization・tissue-like sign）。病理的には肺炎・無気肺・肺梗塞・腫瘍浸潤などで出現する。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>肺胞の空気が液体・細胞浸潤に置換されることで、超音波が肺内を透過するようになる。空気と液体の境界（shred sign：<span class="kw2">ギザギザした高エコーライン</span>）が含気肺との界面に出現する。実質化肺内の残存気道が<span class="kw2">dynamic air bronchogram（動的空気気管支像）</span>として描出されることがある。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>肺炎の診断と部位の特定に有用。<span class="kw">dynamic air bronchogram（動的空気気管支像）</span>：呼吸に伴って移動する点状・線状の高エコー（気道内ガス）が確認されれば肺炎（通気道が残存）を示唆し、無気肺（静的air bronchogramのみ）との鑑別に役立つ。subpleural consolidationはCOVID-19肺炎・肺梗塞でも出現。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">肺炎 vs 無気肺</span>：dynamic air bronchogramあり→肺炎、静的air bronchogramのみ→無気肺（吸収性）。<span class="kw">shred sign</span>：含気肺とコンソリデーション境界のギザギザライン。<span class="kw">tissue-like sign</span>：コンソリデーション全体が臓器様に見える所見の総称。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>前胸部のコンソリデーションは大量胸水・腫瘍・横隔膜ヘルニアでも生じるため画像の位置情報と臨床情報を統合する。subpleural consolidationは健常人でも小さいものが見られることがある（偽陽性）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.152 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc152">
+    <label class="accordion-header" for="acc152">
+      <span class="d4-badge badge-indigo">D4.152</span>
+      <span class="accordion-title">spine sign（脊椎徴候）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>普段、肺の中の空気が超音波を跳ね返してしまうため、背中側から横隔膜の上の脊椎は見えません。ところが胸水が溜まると、液体が「音の通り道」になり、本来見えないはずの脊椎（背骨）がクッキリと映し出されます。「見えてはいけないものが見えている＝胸水あり」と判断できます。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>側胸部〜後胸部から横隔膜頭側を観察した際に、通常は肺の含気により見えないはずの<span class="kw">胸椎（脊椎）が胸水を音響窓として描出される現象</span>。胸水存在を示す重要なサイン。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>正常では肺胞の空気が超音波を全反射するため、胸腔内深部の脊椎まで音が届かない。胸水が貯留すると空気が液体に置換され、超音波が胸水を透過して脊椎に到達し反射・描出されるようになる。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>胸水の検出における感度・特異度が高く（胸部X線より早期検出も可能）、側胸部からのルーチンスキャンで見落としを防ぐ。PLAPSポイントで横隔膜頭側の脊椎可視性を確認することが胸水スクリーニングの基本手技。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p>脊椎が見えても胸水ではなく<span class="kw">コンソリデーション（肺炎）</span>が音響窓になっている場合もある（実質化肺もエコーを透過する）。胸水とコンソリデーションの鑑別は、無エコー（胸水）vs 実質様エコー（コンソリデーション）の性状で判断する。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>横隔膜より尾側の腹腔内では通常でも脊椎が見えるため、横隔膜の位置の正確な同定が前提。仰臥位では胸水が後胸部に移動するため前胸部アプローチでは見落とす。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.153 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc153">
+    <label class="accordion-header" for="acc153">
+      <span class="d4-badge badge-emerald">D4.153</span>
+      <span class="accordion-title">curtain sign（カーテン徴候）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>息を吸い込んだとき、肺が下方（横隔膜側）へ広がり、その空気がエコー画面を上から「カーテンが閉まるように」覆い隠します。この動き＝<span class="kw">curtain sign（カーテン徴候）</span>。カーテンがしっかり閉まる場所は「肺に空気がある（胸水・コンソリデーションなし）」の証拠です。カーテンが閉まらない場所は要注意です。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>吸気時に含気良好な肺（空気のカーテン）が頭側から尾側へ下降し、その下方にある腹部臓器（肝臓・脾臓）や胸腔内所見を覆い隠す現象。<span class="kw">その部位の肺底部含気が保たれており、胸水が存在しないことを示す</span>正常所見。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>吸気時に横隔膜が下降するとともに含気肺が前進・下降する。空気は超音波を全反射するため、吸気のたびに肺が画面に侵入するゾーンが超音波ビームで「黒く塗りつぶされる（カーテン効果）」。胸水や高度コンソリデーションがあると空気が存在しないため、この隠蔽が生じない。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>側腹部〜下側胸部の評価で肝臓・脾臓の上方にcurtain signが確認されれば、その部位に胸水なし・含気良好と判断できる。curtain signの消失＋spine signの出現は胸水の強力な組み合わせ所見となる。横隔膜の同定（腹腔内 vs 胸腔内の境界確認）にも役立つ。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">spine signとの対比</span>：curtain signあり→胸水なし、spine signあり→胸水あり（または大きなコンソリデーション）。この2つは互いに対になる所見として評価する。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>高度な肥満では呼吸性変化が小さく、curtain signが視認しにくい場合がある。また、浅い呼吸（疼痛・鎮静）では現象が弱まる。深呼吸を促すか、自発呼吸量を考慮して評価する。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.154 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc154">
+    <label class="accordion-header" for="acc154">
+      <span class="d4-badge badge-orange">D4.154</span>
+      <span class="accordion-title">dynamic air bronchogram（動的空気気管支像）</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>肺炎で白くなった肺（コンソリデーション）の中に、呼吸のたびに動く「白いツブツブや線」が見えることがあります。これが気道内の空気（ガス）です。動いているということは、気道がまだ生きていて換気されている証拠。「コンソリデーションの中で何かが動いている→肺炎（気道が開通）」、動かなければ「無気肺（気道が詰まっている）」と鑑別できます。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>肺のコンソリデーション（実質化）の中に認められる、<span class="kw">呼吸に伴い移動する点状・線状の高エコー像</span>。気道内に残存するガスが呼吸に伴い移動することで生じるアーチファクト。<span class="kw">肺炎と無気肺（吸収性）の鑑別</span>に有用。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>肺炎では気道（気管支）が炎症性浸出物に覆われていても開存しており、吸気時に空気が気道を流れてコンソリデーション内を動く。この動く空気が超音波ビームに反射してdynamic（動的）な高エコー像を形成する。吸収性無気肺では気道が閉塞しているため空気の流れがなく、air bronchogramは静的（static）または消失する。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>コンソリデーションを認めた際のdynamic air bronchogramの有無は肺炎（あり）vs 吸収性無気肺（なし）の鑑別において感度・特異度の高い所見。ICU・救急での抗菌薬治療開始判断、気管支吸引・体位変換の適応判断に役立つ。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">static air bronchogram</span>：コンソリデーション内に存在するが呼吸で移動しない高エコー像。吸収性無気肺を示唆。<span class="kw">fluid bronchogram</span>：気道内が液体で満たされて管腔として無エコーに描出される所見（重症肺炎・ARDS）。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>dynamic air bronchogramの評価には自発呼吸が必要で、完全鎮静下の人工呼吸管理患者では評価が難しい場合がある（人工呼吸器の気流パターンによっては観察可能）。Mモードでの記録が動的評価の客観的記録に役立つ。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.155 -->
+  <div class="accordion">
+    <input type="checkbox" id="acc155">
+    <label class="accordion-header" for="acc155">
+      <span class="d4-badge badge-pink">D4.155</span>
+      <span class="accordion-title">心原性 vs 非心原性肺水腫の鑑別</span>
+      <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </label>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="block block-beginner">
+          <div class="block-title">🔰 初学者向け説明</div>
+          <p>「肺にBラインが多発＝水が溜まっている」とわかっても、それが「心臓由来（心不全）」か「炎症由来（ARDS・間質性肺炎）」かで治療が全く異なります。心臓由来は「均等・左右対称・胸膜がなめらか」、炎症由来は「バラバラ・不均一・胸膜が荒れている」というエコーの違いで鑑別します。</p>
+        </div>
+        <div class="block block-def">
+          <div class="block-title">📖 定義</div>
+          <p>多発Bラインを呈する2つの主要病態の鑑別。<span class="kw">心原性肺水腫</span>：静水圧上昇による均一な間質浮腫（B-profileで感度94%・特異度92%）。<span class="kw">非心原性肺水腫（ARDS等）</span>：炎症・透過性亢進による不均一な間質浸潤で、胸膜不整やsubpleural consolidationを伴う。</p>
+        </div>
+        <div class="block block-mech">
+          <div class="block-title">⚙️ メカニズム</div>
+          <p>心原性では静水圧の均等な上昇により<span class="kw2">重力依存性・左右対称</span>にBラインが分布し、胸膜は炎症なしで平滑を保つ。非心原性では炎症・感染・直接傷害により局所的に透過性が亢進するため<span class="kw2">分布が不均一</span>となり、胸膜肥厚・不整・胸膜直下コンソリデーションが生じる。</p>
+        </div>
+        <div class="block block-clinical">
+          <div class="block-title">🏥 臨床的意義</div>
+          <p>心原性 → 利尿薬・強心薬・NPPV。非心原性（ARDS）→ 肺保護換気・根本原因治療。鑑別精度向上のためFoCUS（IVC評価・左室収縮能）、胸部X線、臨床情報（BNP・発症様式）と統合して判断する。</p>
+        </div>
+        <div class="block block-related">
+          <div class="block-title">🔍 関連概念・鑑別</div>
+          <p><span class="kw">IVCの評価</span>：IVC拡張（>2.1cm）＋呼吸性変動消失→右心不全・心原性を示唆。IVC虚脱→循環血液量減少・sepsis由来を示唆。<span class="kw">間質性肺疾患（ILD）</span>：慢性経過・安定したBラインは急性肺水腫と見た目が類似するため変化の時系列が重要。</p>
+        </div>
+        <div class="block block-caution">
+          <div class="block-title">⚠️ 注意点</div>
+          <p>心原性と非心原性が混在するケース（敗血症性心筋症・容量負荷+ARDS）では単純な鑑別が困難。エコーはあくまで補助診断であり、臨床情報・他のバイオマーカー・治療反応性を統合した判断が必要。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Claude supplement -->
+  <div class="claude-supplement">
+    <h3>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      💡 Claude補足
+    </h3>
+    <ul>
+      <li><strong>D4.141 スキャンゾーン数の整合</strong>：本資料では「標準8か所・詳細12か所」と記述されていますが、文献によっては4・6・8・12など施設・プロトコルごとに異なります。日本のPOCUS教育では8ゾーン法（Volpicellib法）が多く用いられますが、試験では「最低限○か所」という問い方に注意してください。</li>
+      <li><strong>D4.144 Bラインの「正常範囲」</strong>：1肋間に「3本以上」を病的とする記述が多いですが、一部文献では「2本以上」を病的とする定義も使用されます。また、両側8ゾーン合計で「3ゾーン以上に多発Bライン」を肺間質症候群の定義とする考え方もあります。</li>
+      <li><strong>D4.146 lung slidingの感度数値</strong>：感度95〜100%と記述していますが、文献により感度72〜100%と幅があります。感度が低い報告は高度肺気腫や線維化肺疾患の患者を含む研究が多いためです。「感度が高い≒陰性なら除外に使える」という臨床的な活用方法を押さえてください。</li>
+      <li><strong>D4.148 lung pointの「特異度100%」</strong>：NotebookLMの記述通り特異度は極めて高く、多くのメタ解析で99〜100%と報告されています。ただし全周性緊張性気胸では検出不能になることを必ず把握してください（「検出できない＝より重症」）。</li>
+      <li><strong>D4.154 dynamic air bronchogramの限界</strong>：NotebookLMでは鑑別に有用とされていますが、人工呼吸管理中・高頻度振動換気（HFO）使用中は評価が困難です。また、dynamic air bronchogramがあっても小さな腫瘍内の血管でも似た所見が出ることがあるため、コンソリデーションの位置・形態との統合評価が必要です。</li>
+    </ul>
+  </div>
+
+  <div class="page-nav">
+    <a class="nav-btn" href="../index.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      目次へ
+    </a>
+    <a class="nav-btn primary" href="../quiz/ch17_quiz.html">
+      問題集へ →
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <p>POCUS-LOOP &nbsp;|&nbsp; <a href="../index.html">目次</a></p>
+  <p style="margin-top:4px">D4.141–D4.155：肺・胸部エコーのスキャンエリア、基本所見、鑑別診断</p>
+  <p style="margin-top:4px">Reference: Hoppmann et al. (2022). Point-of-Care Ultrasound in Medical Education. <em>POCUS Journal</em>.</p>
+</footer>
+
+</body>
+</html>

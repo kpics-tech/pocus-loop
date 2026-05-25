@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch18 問題集 — 腹部：描出断面 | POCUS-LOOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0b1120;
+    --surface:  #111827;
+    --surface2: #1a2438;
+    --border:   #2a3a55;
+    --accent:   #38bdf8;
+    --accent2:  #a78bfa;
+    --accent3:  #34d399;
+    --warn:     #fb923c;
+    --danger:   #f87171;
+    --text:     #e2e8f0;
+    --muted:    #94a3b8;
+    --heading:  #f1f5f9;
+    --card-r:   12px;
+
+    --lv1: #34d399; /* 初級 */
+    --lv2: #38bdf8; /* 中級 */
+    --lv3: #f472b6; /* 上級 */
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d1f3c 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: .05em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 10px; align-items: center; }
+  .back-link, .ref-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all .2s;
+  }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+  .ref-link { color: var(--accent2); border-color: rgba(167,139,250,.4); }
+  .ref-link:hover { background: rgba(167,139,250,.1); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #0d2045 0%, #0b1120 60%);
+    padding: 56px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(167,139,250,.07) 0%, transparent 70%);
+  }
+  .chapter-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    color: var(--accent2);
+    background: rgba(167,139,250,.1);
+    border: 1px solid rgba(167,139,250,.3);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 800;
+    color: var(--heading);
+    margin-bottom: 10px;
+  }
+  .hero p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 24px;
+    text-align: center;
+    min-width: 90px;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--heading);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .filter-label { font-size: 12px; color: var(--muted); margin-right: 4px; }
+  .filter-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .filter-btn.all.active, .filter-btn.all:hover { color: var(--text); border-color: var(--text); background: rgba(255,255,255,.06); }
+  .filter-btn.lv1.active, .filter-btn.lv1:hover { color: var(--lv1); border-color: var(--lv1); background: rgba(52,211,153,.08); }
+  .filter-btn.lv2.active, .filter-btn.lv2:hover { color: var(--lv2); border-color: var(--lv2); background: rgba(56,189,248,.08); }
+  .filter-btn.lv3.active, .filter-btn.lv3:hover { color: var(--lv3); border-color: var(--lv3); background: rgba(244,114,182,.08); }
+
+  .reveal-all-btn {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(56,189,248,.4);
+    background: none;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .reveal-all-btn:hover { background: rgba(56,189,248,.1); }
+
+  /* ── MAIN ── */
+  main { max-width: 860px; margin: 0 auto; padding: 36px 20px 80px; }
+
+  /* ── SECTION HEADER ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head:first-child { margin-top: 0; }
+  .section-head h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    color: var(--heading);
+  }
+  .lv-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .lv-badge.lv1 { background: rgba(52,211,153,.15); color: var(--lv1); border: 1px solid rgba(52,211,153,.3); }
+  .lv-badge.lv2 { background: rgba(56,189,248,.15); color: var(--lv2); border: 1px solid rgba(56,189,248,.3); }
+  .lv-badge.lv3 { background: rgba(244,114,182,.15); color: var(--lv3); border: 1px solid rgba(244,114,182,.3); }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-r);
+    margin-bottom: 18px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .q-card:hover { border-color: #3d5478; }
+  .q-card[data-level="lv1"] { border-left: 3px solid var(--lv1); }
+  .q-card[data-level="lv2"] { border-left: 3px solid var(--lv2); }
+  .q-card[data-level="lv3"] { border-left: 3px solid var(--lv3); }
+
+  .q-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 14px 20px 0;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .q-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(56,189,248,.1);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,.2);
+  }
+
+  .q-text {
+    padding: 12px 20px 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--heading);
+    line-height: 1.7;
+  }
+
+  /* ── CHOICES ── */
+  .choices { padding: 0 20px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: 14px;
+    background: var(--surface2);
+  }
+  .choice:hover { border-color: var(--accent); background: rgba(56,189,248,.05); }
+  .choice.selected { border-color: var(--accent); background: rgba(56,189,248,.1); }
+  .choice.correct { border-color: var(--lv1) !important; background: rgba(52,211,153,.1) !important; }
+  .choice.incorrect { border-color: var(--danger) !important; background: rgba(248,113,113,.08) !important; }
+  .choice-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .choice.correct .choice-label { color: var(--lv1); }
+  .choice.incorrect .choice-label { color: var(--danger); }
+
+  /* ── ANSWER TOGGLE ── */
+  .answer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 20px 14px;
+    padding: 10px 16px;
+    background: rgba(167,139,250,.08);
+    border: 1px solid rgba(167,139,250,.2);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--accent2);
+    transition: all .2s;
+    user-select: none;
+  }
+  .answer-toggle:hover { background: rgba(167,139,250,.15); }
+  .answer-toggle .arrow { transition: transform .3s; font-size: 16px; }
+  .answer-toggle.open .arrow { transform: rotate(90deg); }
+
+  /* ── ANSWER PANEL ── */
+  .answer-panel {
+    display: none;
+    margin: 0 20px 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    font-size: 14px;
+  }
+  .answer-panel.open { display: block; }
+
+  .correct-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--lv1);
+  }
+  .correct-line .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: rgba(52,211,153,.15);
+    border: 1px solid rgba(52,211,153,.3);
+    padding: 2px 10px;
+    border-radius: 4px;
+  }
+  .exp-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .06em;
+    margin-bottom: 6px;
+  }
+  .exp-body { line-height: 1.85; color: var(--text); }
+  .exp-body strong { color: var(--heading); }
+  .exp-body mark {
+    background: rgba(56,189,248,.2);
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 0 4px;
+  }
+
+  /* ── SCORE PANEL ── */
+  .score-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    z-index: 50;
+    min-width: 140px;
+    text-align: center;
+  }
+  .score-panel .score-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  /* ── INPUT LINK ── */
+  .input-banner {
+    margin-top: 48px;
+    background: linear-gradient(135deg, rgba(52,211,153,.08) 0%, rgba(56,189,248,.08) 100%);
+    border: 1px solid rgba(52,211,153,.3);
+    border-radius: var(--card-r);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .input-banner h3 { font-family: 'Syne', sans-serif; font-size: 17px; color: var(--heading); margin-bottom: 4px; }
+  .input-banner p { color: var(--muted); font-size: 13px; }
+  .input-btn {
+    display: inline-block;
+    background: var(--accent3);
+    color: #0b1120;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity .2s;
+    white-space: nowrap;
+  }
+  .input-btn:hover { opacity: .85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 28px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+  }
+  footer strong { color: var(--text); }
+
+  /* ── HIDDEN ── */
+  .q-card.hidden { display: none; }
+
+  @media (max-width: 600px) {
+    .q-meta, .q-text { padding-left: 16px; padding-right: 16px; }
+    .choices { padding: 0 16px 14px; }
+    .answer-toggle, .answer-panel { margin-left: 16px; margin-right: 16px; }
+    .score-panel { bottom: 12px; right: 12px; padding: 10px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+  <div class="nav-links">
+    <a class="ref-link" href="../input/ch18_input.html">📖 解説を見る</a>
+    <a class="back-link" href="../index.html">← 目次</a>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="chapter-badge">CHAPTER 18 — 問題集</div>
+  <h1>腹部：描出断面</h1>
+  <p>D4.157〜D4.160 ／ 全問4択・難易度別・詳細解説付き</p>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num" id="totalCount">20</div><div class="stat-label">総問題数</div></div>
+    <div class="stat-card" style="border-color:rgba(52,211,153,.3)"><div class="stat-num" style="color:var(--lv1)" id="lv1Count">7</div><div class="stat-label">初級</div></div>
+    <div class="stat-card" style="border-color:rgba(56,189,248,.3)"><div class="stat-num" style="color:var(--lv2)" id="lv2Count">7</div><div class="stat-label">中級</div></div>
+    <div class="stat-card" style="border-color:rgba(244,114,182,.3)"><div class="stat-num" style="color:var(--lv3)" id="lv3Count">6</div><div class="stat-label">上級</div></div>
+    <div class="stat-card" style="border-color:rgba(167,139,250,.3)"><div class="stat-num" style="color:var(--accent2)" id="answeredCount">0</div><div class="stat-label">回答済み</div></div>
+  </div>
+</div>
+
+<!-- ── FILTER BAR ── -->
+<div class="filter-bar">
+  <span class="filter-label">表示：</span>
+  <button class="filter-btn all active" onclick="filterCards('all', this)">すべて</button>
+  <button class="filter-btn lv1" onclick="filterCards('lv1', this)">🟢 初級</button>
+  <button class="filter-btn lv2" onclick="filterCards('lv2', this)">🔵 中級</button>
+  <button class="filter-btn lv3" onclick="filterCards('lv3', this)">🩷 上級</button>
+  <button class="reveal-all-btn" onclick="revealAll()">解説を全表示</button>
+</div>
+
+<!-- ── MAIN ── -->
+<main id="mainContent">
+
+  <!-- ════ 初級 ════ -->
+  <div class="section-head" data-level="lv1">
+    <span class="lv-badge lv1">🟢 初級</span>
+    <h2>基礎知識・定義を問う</h2>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" data-level="lv1" id="q1">
+    <div class="q-meta"><span class="q-num">Q1</span><span class="q-tag">D4.157</span><span class="q-tag">定義</span></div>
+    <div class="q-text">心窩部アプローチで超音波の「音響窓」として使用する臓器はどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q1', false)"><span class="choice-label">A</span>胃</div>
+      <div class="choice" onclick="selectChoice(this, 'q1', false)"><span class="choice-label">B</span>膵臓</div>
+      <div class="choice" onclick="selectChoice(this, 'q1', true)"><span class="choice-label">C</span>肝臓</div>
+      <div class="choice" onclick="selectChoice(this, 'q1', false)"><span class="choice-label">D</span>胆嚢</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q1')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q1">
+      <div class="correct-line"><span class="badge">正解</span>C — 肝臓</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">超音波は<strong>気体（空気）を透過できない</strong>ため、胸壁から心臓へのアプローチが肺の空気によって妨げられる場合、剣状突起下（心窩部）から肝臓を音響窓として利用する。肝臓は均質な実質組織であり、超音波を効率よく伝達する。胃はガスを含み、膵臓は深部かつガスに囲まれやすく音響窓には不適。胆嚢は液体を含むが小さく一般的に窓としては使用しない。</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" data-level="lv1" id="q2">
+    <div class="q-meta"><span class="q-num">Q2</span><span class="q-tag">D4.158</span><span class="q-tag">定義</span></div>
+    <div class="q-text">FAST（外傷における重点的超音波評価）において、右上腹部で評価する最重要な解剖学的スペースはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q2', false)"><span class="choice-label">A</span>脾腎間隙</div>
+      <div class="choice" onclick="selectChoice(this, 'q2', true)"><span class="choice-label">B</span>Morison窩（肝腎間隙）</div>
+      <div class="choice" onclick="selectChoice(this, 'q2', false)"><span class="choice-label">C</span>Douglas窩</div>
+      <div class="choice" onclick="selectChoice(this, 'q2', false)"><span class="choice-label">D</span>心嚢腔</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q2')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q2">
+      <div class="correct-line"><span class="badge">正解</span>B — Morison窩（肝腎間隙）</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body"><strong>Morison窩</strong>は肝臓右葉と右腎の間の腹膜後腔前方の陥凹部であり、仰臥位では腹腔内で重力的に最も低い部位のひとつとなる。外傷での腹腔内出血は最初にここに貯留しやすく、約<mark>20〜30mL以上</mark>の液体で超音波検出が可能になる。脾腎間隙はLUQ、Douglas窩は骨盤腔、心嚢腔は心窩部・傍胸骨アプローチの評価対象。</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" data-level="lv1" id="q3">
+    <div class="q-meta"><span class="q-num">Q3</span><span class="q-tag">D4.159</span><span class="q-tag">定義</span></div>
+    <div class="q-text">左上腹部（LUQ）をFASTで評価する際、プローブを当てるべき正しい位置はどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q3', false)"><span class="choice-label">A</span>左前腋窩線の低い肋間（第10〜12肋間）</div>
+      <div class="choice" onclick="selectChoice(this, 'q3', true)"><span class="choice-label">B</span>左後腋窩線〜中腋窩線の高い肋間（第6〜9肋間）</div>
+      <div class="choice" onclick="selectChoice(this, 'q3', false)"><span class="choice-label">C</span>左前腋窩線の第4〜5肋間</div>
+      <div class="choice" onclick="selectChoice(this, 'q3', false)"><span class="choice-label">D</span>左鎖骨中線の肋骨弓下</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q3')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q3">
+      <div class="correct-line"><span class="badge">正解</span>B — 左後腋窩線〜中腋窩線の高い肋間（第6〜9肋間）</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">脾臓は右の肝臓より<strong>後方かつ頭側</strong>に位置するため、RUQよりも後方（後腋窩線方向）から、より高い肋間（第6〜9肋間）を走査する必要がある。前腋窩線や低い肋間からでは脾臓が描出されにくく、消化管ガスに遮られるリスクが高い。LUQはFASTの4部位の中で描出成功率が最も低いため、積極的に後方へプローブを移動させることが重要。</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" data-level="lv1" id="q4">
+    <div class="q-meta"><span class="q-num">Q4</span><span class="q-tag">D4.160</span><span class="q-tag">定義</span></div>
+    <div class="q-text">下腹部超音波において、膀胱が音響窓として機能する理由として正しいものはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q4', false)"><span class="choice-label">A</span>膀胱壁が超音波を強く反射するから</div>
+      <div class="choice" onclick="selectChoice(this, 'q4', false)"><span class="choice-label">B</span>膀胱内のガスが超音波を屈折させるから</div>
+      <div class="choice" onclick="selectChoice(this, 'q4', true)"><span class="choice-label">C</span>膀胱内の尿（液体）が超音波を効率よく伝達するから</div>
+      <div class="choice" onclick="selectChoice(this, 'q4', false)"><span class="choice-label">D</span>膀胱が骨盤腔の最上部に位置するから</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q4')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q4">
+      <div class="correct-line"><span class="badge">正解</span>C — 膀胱内の尿（液体）が超音波を効率よく伝達するから</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">液体は超音波をほぼ均質に伝達し<strong>後方エコー増強</strong>を生じる。充満した膀胱（尿＝液体）は超音波窓として機能し、その後方にある子宮・卵巣・Douglas窩などを明瞭に描出可能にする。逆に膀胱が空の場合は骨盤腔の評価が困難となるため、排尿直後のFAST評価には注意が必要。</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" data-level="lv1" id="q5">
+    <div class="q-meta"><span class="q-num">Q5</span><span class="q-tag">D4.157</span><span class="q-tag">定義</span></div>
+    <div class="q-text">FASTにおける4つの評価部位として正しい組み合わせはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q5', false)"><span class="choice-label">A</span>心窩部・右上腹部・左上腹部・右下腹部</div>
+      <div class="choice" onclick="selectChoice(this, 'q5', true)"><span class="choice-label">B</span>心窩部・右上腹部・左上腹部・下腹部（骨盤腔）</div>
+      <div class="choice" onclick="selectChoice(this, 'q5', false)"><span class="choice-label">C</span>傍胸骨・心窩部・右上腹部・左上腹部</div>
+      <div class="choice" onclick="selectChoice(this, 'q5', false)"><span class="choice-label">D</span>心窩部・臍周囲・右上腹部・左上腹部</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q5')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q5">
+      <div class="correct-line"><span class="badge">正解</span>B — 心窩部・右上腹部・左上腹部・下腹部（骨盤腔）</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">FAST（Focused Assessment with Sonography in Trauma）の標準4部位は<strong>①心窩部（心嚢液）②右上腹部／Morison窩（肝腎間出血）③左上腹部／脾周囲（脾腎間・脾横隔膜間出血）④骨盤腔／Douglas窩（骨盤内出血）</strong>である。eFAST（extended FAST）ではこれに両側の胸腔（気胸・血胸評価）が加わる。</div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" data-level="lv1" id="q6">
+    <div class="q-meta"><span class="q-num">Q6</span><span class="q-tag">D4.160</span><span class="q-tag">臨床</span></div>
+    <div class="q-text">超音波で急性虫垂炎を疑う所見として正しいものはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q6', false)"><span class="choice-label">A</span>虫垂の直径4mm、圧迫で容易に変形する</div>
+      <div class="choice" onclick="selectChoice(this, 'q6', false)"><span class="choice-label">B</span>虫垂の直径5mm、後方エコー増強あり</div>
+      <div class="choice" onclick="selectChoice(this, 'q6', true)"><span class="choice-label">C</span>虫垂の直径7mm、圧迫によって変形しない</div>
+      <div class="choice" onclick="selectChoice(this, 'q6', false)"><span class="choice-label">D</span>虫垂の直径3mm、周囲に胆石を認める</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q6')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q6">
+      <div class="correct-line"><span class="badge">正解</span>C — 虫垂の直径7mm、圧迫によって変形しない</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">急性虫垂炎の超音波診断基準は<strong>①直径6mm以上</strong>（外壁間計測）かつ<strong>②圧迫によって非変形性（non-compressible）</strong>であることが中心となる。周囲脂肪の高エコー化（炎症性変化）も重要な付随所見。正常虫垂は通常5mm以下で圧迫変形する。直径5mm以下かつ変形あり＝正常の可能性が高い。</div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" data-level="lv1" id="q7">
+    <div class="q-meta"><span class="q-num">Q7</span><span class="q-tag">D4.157</span><span class="q-tag">定義</span></div>
+    <div class="q-text">心窩部四腔像（S4C）を描出するためのプローブ操作として正しいものはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q7', false)"><span class="choice-label">A</span>プローブを垂直に立て、マーカーを頭側に向ける</div>
+      <div class="choice" onclick="selectChoice(this, 'q7', false)"><span class="choice-label">B</span>プローブを垂直に立て、マーカーを右側に向ける</div>
+      <div class="choice" onclick="selectChoice(this, 'q7', true)"><span class="choice-label">C</span>プローブを水平方向に寝かせ、マーカーを患者の左側に向ける</div>
+      <div class="choice" onclick="selectChoice(this, 'q7', false)"><span class="choice-label">D</span>プローブを水平方向に寝かせ、マーカーを患者の右側に向ける</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q7')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q7">
+      <div class="correct-line"><span class="badge">正解</span>C — プローブを水平方向に寝かせ、マーカーを患者の左側に向ける</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">心窩部四腔像（Subcostal 4-chamber view）では、プローブを<strong>ほぼ水平（床に平行）に倒した状態</strong>で、マーカーを患者の<strong>左側（3時方向）</strong>に向けることで4腔が描出される。プローブを垂直に立てると、IVCや大動脈の矢状断面が得られる。マーカーの向きを間違えると心腔の左右が反転して表示される。</div>
+    </div>
+  </div>
+
+  <!-- ════ 中級 ════ -->
+  <div class="section-head" data-level="lv2">
+    <span class="lv-badge lv2">🔵 中級</span>
+    <h2>メカニズム・臨床応用を問う</h2>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" data-level="lv2" id="q8">
+    <div class="q-meta"><span class="q-num">Q8</span><span class="q-tag">D4.157</span><span class="q-tag">メカニズム</span></div>
+    <div class="q-text">下大静脈（IVC）と腹部大動脈を超音波で鑑別するための所見として正しいものはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q8', false)"><span class="choice-label">A</span>IVCは脊椎の左前方に位置し、明瞭な拍動を示す</div>
+      <div class="choice" onclick="selectChoice(this, 'q8', false)"><span class="choice-label">B</span>大動脈は圧迫によって容易に虚脱し、吸気で径が縮小する</div>
+      <div class="choice" onclick="selectChoice(this, 'q8', true)"><span class="choice-label">C</span>IVCは圧迫で虚脱可能・拍動なし・吸気で径が縮小する；大動脈は脊椎左前方に位置し明瞭な拍動を示す</div>
+      <div class="choice" onclick="selectChoice(this, 'q8', false)"><span class="choice-label">D</span>IVCと大動脈はほぼ同じエコー輝度を示し、分岐パターンで鑑別する</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q8')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q8">
+      <div class="correct-line"><span class="badge">正解</span>C</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">
+        <strong>IVC</strong>：脊椎の右前方・圧迫で虚脱する・拍動なし（または微弱な伝播性拍動）・吸気で径が縮小（自発呼吸下）<br>
+        <strong>腹部大動脈</strong>：脊椎の左前方・壁が厚く圧迫で虚脱しない・明瞭な収縮期拍動・呼吸性変動は乏しい<br><br>
+        これらを組み合わせることで両者を鑑別する。<mark>カラードプラ</mark>を用いると血流方向（IVC：頭側へ、大動脈：尾側へ）でも確認できる。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" data-level="lv2" id="q9">
+    <div class="q-meta"><span class="q-num">Q9</span><span class="q-tag">D4.158</span><span class="q-tag">臨床</span></div>
+    <div class="q-text">急性胆嚢炎を超音波で診断する際、特異度が高いとされる組み合わせはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q9', false)"><span class="choice-label">A</span>胆嚢径の拡大のみ</div>
+      <div class="choice" onclick="selectChoice(this, 'q9', false)"><span class="choice-label">B</span>胆嚢壁肥厚（＞3mm）のみ</div>
+      <div class="choice" onclick="selectChoice(this, 'q9', true)"><span class="choice-label">C</span>胆石＋sonographic Murphy's sign（プローブ直下の圧痛）</div>
+      <div class="choice" onclick="selectChoice(this, 'q9', false)"><span class="choice-label">D</span>胆嚢周囲腹水のみ</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q9')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q9">
+      <div class="correct-line"><span class="badge">正解</span>C — 胆石＋sonographic Murphy's sign</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body"><strong>Sonographic Murphy's sign</strong>は、超音波プローブで胆嚢を直接圧迫した際に最大疼痛が再現される所見。胆石の存在と組み合わせることで急性胆嚢炎に対する<mark>陽性尤度比は約90</mark>に達するとされ、特異度が高い。胆嚢壁肥厚・胆嚢拡大・胆嚢周囲液体は単独では心不全・低アルブミン血症など他疾患でも見られる非特異的所見。</div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" data-level="lv2" id="q10">
+    <div class="q-meta"><span class="q-num">Q10</span><span class="q-tag">D4.159</span><span class="q-tag">メカニズム</span></div>
+    <div class="q-text">仰臥位での腹腔内出血において、LUQで液体が優先的に貯留する部位はどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q10', false)"><span class="choice-label">A</span>脾腎間隙（脾臓と左腎の間）</div>
+      <div class="choice" onclick="selectChoice(this, 'q10', true)"><span class="choice-label">B</span>脾臓と横隔膜の間（左横隔膜下）</div>
+      <div class="choice" onclick="selectChoice(this, 'q10', false)"><span class="choice-label">C</span>脾臓の腹側（前面）</div>
+      <div class="choice" onclick="selectChoice(this, 'q10', false)"><span class="choice-label">D</span>左腎と腹膜の間</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q10')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q10">
+      <div class="correct-line"><span class="badge">正解</span>B — 脾臓と横隔膜の間（左横隔膜下）</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">LUQの解剖学的特性として、仰臥位では<strong>脾横隔膜間（左横隔膜下腔）</strong>が脾腎間隙よりも重力的に優位な液体貯留部位となる。これはRUQのMorison窩と比較して頭側の走査が重要であることを意味し、走査窓を横隔膜まで十分に拡大して評価しないとFALSE NEGATIVEが生じる。このためLUQではプローブを頭側・後方へ意識的に移動させることが必須。</div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" data-level="lv2" id="q11">
+    <div class="q-meta"><span class="q-num">Q11</span><span class="q-tag">D4.157</span><span class="q-tag">臨床</span></div>
+    <div class="q-text">RUSH exam（Rapid Ultrasound in SHock）における心窩部の役割として正しいものはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q11', false)"><span class="choice-label">A</span>「Pipe（血管）」の評価として腸管蠕動を確認する</div>
+      <div class="choice" onclick="selectChoice(this, 'q11', false)"><span class="choice-label">B</span>「Tank（前負荷）」の評価として骨盤内出血を確認する</div>
+      <div class="choice" onclick="selectChoice(this, 'q11', true)"><span class="choice-label">C</span>「Pump（心機能）」と「Tank（IVCによる前負荷）」の両方を同一部位から評価できる</div>
+      <div class="choice" onclick="selectChoice(this, 'q11', false)"><span class="choice-label">D</span>「Pipe（血管）」の評価として末梢血管抵抗を測定する</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q11')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q11">
+      <div class="correct-line"><span class="badge">正解</span>C</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">RUSH examはショックの病態を<strong>Pump（心臓）・Tank（循環血液量）・Pipe（血管）</strong>の3要素で評価するプロトコルである。心窩部は<mark>心機能（収縮性・心嚢液）</mark>と<mark>IVC径・虚脱性（前負荷の代用指標）</mark>の両方を連続評価できる唯一の部位であり、ショック初期評価で最初にアプローチされることが多い。末梢血管抵抗の直接評価は超音波単独では困難。</div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" data-level="lv2" id="q12">
+    <div class="q-meta"><span class="q-num">Q12</span><span class="q-tag">D4.158</span><span class="q-tag">鑑別</span></div>
+    <div class="q-text">RUQ走査でミラーアーティファクト（mirror artifact）が問題となる状況はどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q12', false)"><span class="choice-label">A</span>胆嚢内の胆石を診断する場面</div>
+      <div class="choice" onclick="selectChoice(this, 'q12', false)"><span class="choice-label">B</span>Morison窩の液体貯留を確認する場面</div>
+      <div class="choice" onclick="selectChoice(this, 'q12', true)"><span class="choice-label">C</span>横隔膜付近で肝臓の虚像が横隔膜の頭側（胸腔側）に映る場面</div>
+      <div class="choice" onclick="selectChoice(this, 'q12', false)"><span class="choice-label">D</span>右腎の水腎症を評価する場面</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q12')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q12">
+      <div class="correct-line"><span class="badge">正解</span>C</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body"><strong>ミラーアーティファクト</strong>は、超音波が強反射体（横隔膜など）で反射した後、実像の音響情報が鏡像として反対側（横隔膜の頭側＝胸腔内）に描出される現象。肝臓や腹腔内液体が横隔膜の上方（胸腔側）にも存在するように見え、<mark>右胸水との混同</mark>に注意が必要。横隔膜を動かすと（深呼吸など）虚像は実像と連動して動くことで鑑別できる。</div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" data-level="lv2" id="q13">
+    <div class="q-meta"><span class="q-num">Q13</span><span class="q-tag">D4.160</span><span class="q-tag">臨床</span></div>
+    <div class="q-text">超音波を用いた膀胱容量の推定式として正しいものはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q13', false)"><span class="choice-label">A</span>幅 × 高さ × π/4</div>
+      <div class="choice" onclick="selectChoice(this, 'q13', false)"><span class="choice-label">B</span>長軸径 × 短軸径 × 0.5</div>
+      <div class="choice" onclick="selectChoice(this, 'q13', true)"><span class="choice-label">C</span>幅 × 奥行き × 高さ × 0.7</div>
+      <div class="choice" onclick="selectChoice(this, 'q13', false)"><span class="choice-label">D</span>最大径 × π/6 × 2</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q13')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q13">
+      <div class="correct-line"><span class="badge">正解</span>C — 幅 × 奥行き × 高さ × 0.7</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">膀胱は<strong>楕円体（ellipsoid）</strong>に近似され、容量＝<mark>幅（W）× 奥行き（D）× 高さ（H）× 0.7</mark>で推定される（係数0.7は楕円体の補正係数π/6≈0.524に近似した臨床的簡便式として0.7が用いられることが多い）。長軸・短軸の2方向（矢状断・冠状断）でそれぞれ計測し、3次元的に把握することが推奨される。残尿量300mL以上は尿閉として導尿を検討する目安となる。</div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" data-level="lv2" id="q14">
+    <div class="q-meta"><span class="q-num">Q14</span><span class="q-tag">D4.159</span><span class="q-tag">鑑別</span></div>
+    <div class="q-text">超音波で脾臓と腎臓のエコー輝度の正常パターンとして正しいものはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q14', false)"><span class="choice-label">A</span>腎実質 ＞ 脾臓（腎臓の方が明るい）</div>
+      <div class="choice" onclick="selectChoice(this, 'q14', true)"><span class="choice-label">B</span>脾臓 ≥ 腎実質（脾臓の方が同等〜やや明るい）</div>
+      <div class="choice" onclick="selectChoice(this, 'q14', false)"><span class="choice-label">C</span>脾臓と腎実質は常に同じエコー輝度を示す</div>
+      <div class="choice" onclick="selectChoice(this, 'q14', false)"><span class="choice-label">D</span>脾臓 ＜ 腎髄質（脾臓の方が暗い）</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q14')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q14">
+      <div class="correct-line"><span class="badge">正解</span>B — 脾臓 ≥ 腎実質</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">正常では<strong>脾臓は腎実質と同等〜やや高エコー</strong>（明るい）であることが標準的。腎臓のエコー輝度が脾臓より高い（腎臓の方が明るい）場合は、<mark>腎実質病変（慢性腎臓病・腎硬化症・糸球体腎炎など）</mark>を示唆する異常所見となる。肝臓についても同様に、肝臓＞腎臓のエコー輝度差が拡大する場合は脂肪肝を疑う根拠となる。</div>
+    </div>
+  </div>
+
+  <!-- ════ 上級 ════ -->
+  <div class="section-head" data-level="lv3">
+    <span class="lv-badge lv3">🩷 上級</span>
+    <h2>臨床シナリオ・統合的判断を問う</h2>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" data-level="lv3" id="q15">
+    <div class="q-meta"><span class="q-num">Q15</span><span class="q-tag">D4.157</span><span class="q-tag">シナリオ</span></div>
+    <div class="q-text">
+      50歳男性、交通事故後にERに搬送。BP 80/50 mmHg、HR 130 bpm。FAST施行。心窩部でIVCを評価したところ、IVCの最大径は1.0cmで吸気時に80%以上虚脱していた。最も考えられる病態はどれか。
+    </div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q15', false)"><span class="choice-label">A</span>心タンポナーデ（閉塞性ショック）</div>
+      <div class="choice" onclick="selectChoice(this, 'q15', false)"><span class="choice-label">B</span>右心不全（後負荷増加）</div>
+      <div class="choice" onclick="selectChoice(this, 'q15', true)"><span class="choice-label">C</span>循環血液量減少（出血性ショック）</div>
+      <div class="choice" onclick="selectChoice(this, 'q15', false)"><span class="choice-label">D</span>心原性ショック（収縮不全）</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q15')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q15">
+      <div class="correct-line"><span class="badge">正解</span>C — 循環血液量減少（出血性ショック）</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">
+        <strong>IVC径1.0cm（正常2.1cm以下）かつ吸気時虚脱率80%以上</strong>は右房圧が著しく低下していること（＝前負荷低下＝循環血液量減少）を示唆する。交通事故という外傷コンテキストと組み合わせると出血性ショックが最も考えられる。<br><br>
+        ・心タンポナーデ：IVCは拡張（虚脱しない）、心嚢液を認める<br>
+        ・右心不全：IVCは拡張（＞2.1cm）・虚脱しない<br>
+        ・心原性ショック：IVCは拡張傾向、心室収縮不全を確認<br><br>
+        本例ではIVCが<mark>虚脱している</mark>ことが前負荷低下の根拠であり、大量輸液・輸血と緊急止血処置が優先される。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" data-level="lv3" id="q16">
+    <div class="q-meta"><span class="q-num">Q16</span><span class="q-tag">D4.160</span><span class="q-tag">シナリオ</span></div>
+    <div class="q-text">
+      25歳女性、最終月経から6週、下腹部痛と少量の性器出血。尿中hCG陽性。骨盤超音波施行。子宮内腔に胎嚢は描出されず、Douglas窩に不均一なエコーを持つ液体貯留を認めた。次に行うべき対応として最も適切なものはどれか。
+    </div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q16', false)"><span class="choice-label">A</span>排卵後の生理的液体と判断し外来でフォローアップを指示する</div>
+      <div class="choice" onclick="selectChoice(this, 'q16', false)"><span class="choice-label">B</span>胃腸炎と判断して制吐剤を処方する</div>
+      <div class="choice" onclick="selectChoice(this, 'q16', true)"><span class="choice-label">C</span>異所性妊娠（子宮外妊娠）を強く疑い、産婦人科緊急コンサルトと全身状態の精査を行う</div>
+      <div class="choice" onclick="selectChoice(this, 'q16', false)"><span class="choice-label">D</span>卵巣嚢腫破裂を疑いCTで確定診断後に手術を検討する</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q16')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q16">
+      <div class="correct-line"><span class="badge">正解</span>C — 異所性妊娠（子宮外妊娠）を強く疑い、緊急コンサルト</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">
+        本例の所見は<strong>異所性妊娠（子宮外妊娠）の典型的な超音波パターン</strong>：①hCG陽性、②子宮内腔に胎嚢なし、③Douglas窩（子宮直腸窩）に不均一エコーを伴う液体貯留（出血を示唆）。<br><br>
+        子宮外妊娠が破裂すると急速な腹腔内出血を来し生命を脅かす。<mark>hCG陽性＋子宮内胎嚢なし</mark>の時点で異所性妊娠を除外できず、Douglas窩の出血疑い所見は緊急性を高める。超音波の感度は約80〜90%、特異度は高くないため、臨床判断と合わせて産婦人科専門医への即時コンサルトが必要。卵巣嚢腫の可能性もゼロではないが、CTで確定を待つよりも緊急コンサルトが優先される。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" data-level="lv3" id="q17">
+    <div class="q-meta"><span class="q-num">Q17</span><span class="q-tag">D4.157</span><span class="q-tag">シナリオ</span></div>
+    <div class="q-text">
+      70歳男性、突然の激しい腹背部痛でER受診。BP 100/70 mmHg（来院時）。心窩部から腹部大動脈を走査したところ、最大外径が6.2cmの紡錘状拡張を認めた。この患者への対応として最も適切なものはどれか。
+    </div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q17', false)"><span class="choice-label">A</span>外径6cm台は経過観察の適応であり、1年後に再評価を指示する</div>
+      <div class="choice" onclick="selectChoice(this, 'q17', false)"><span class="choice-label">B</span>造影CTを施行せずに手術室へ移送する</div>
+      <div class="choice" onclick="selectChoice(this, 'q17', true)"><span class="choice-label">C</span>AAAの切迫破裂を疑い、血管外科緊急コンサルト・造影CTでの精査と手術準備を並行する</div>
+      <div class="choice" onclick="selectChoice(this, 'q17', false)"><span class="choice-label">D</span>疼痛のみ対症療法し外来フォローを手配する</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q17')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q17">
+      <div class="correct-line"><span class="badge">正解</span>C — AAAの切迫破裂を疑い、緊急対応と精査を並行</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">
+        <strong>腹部大動脈瘤（AAA）</strong>の破裂リスク目安：外径<mark>5.0〜5.5cm以上</mark>で手術介入が一般的に検討される。本例は6.2cmと明らかに閾値を超え、「突然の激しい腹背部痛」という破裂/切迫破裂の典型的な症状を呈している。<br><br>
+        ・超音波はAAAの有無と最大径確認に有用だが、破裂の有無・範囲評価には造影CTが必須<br>
+        ・バイタルが比較的安定していても「突然の腹背部痛＋大径AAA」は切迫破裂として緊急扱いする<br>
+        ・血管外科コンサルト・輸液ライン確保・血型交差・手術室準備を同時並行で進める<br><br>
+        超音波は<mark>スクリーニングと迅速確認</mark>に強みを持つが、治療決定には造影CTが不可欠。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" data-level="lv3" id="q18">
+    <div class="q-meta"><span class="q-num">Q18</span><span class="q-tag">D4.157</span><span class="q-tag">上級</span></div>
+    <div class="q-text">ICUで陽圧換気中の患者のIVC評価について、自発呼吸患者との違いとして正しいものはどれか。</div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q18', false)"><span class="choice-label">A</span>陽圧換気でも自発呼吸と同様に吸気時にIVCが虚脱する</div>
+      <div class="choice" onclick="selectChoice(this, 'q18', true)"><span class="choice-label">B</span>陽圧換気では吸気時にIVCが拡大し（虚脱しない）、自発呼吸とは変動の向きが逆になる</div>
+      <div class="choice" onclick="selectChoice(this, 'q18', false)"><span class="choice-label">C</span>陽圧換気中のIVC径は体液量評価に全く使用できない</div>
+      <div class="choice" onclick="selectChoice(this, 'q18', false)"><span class="choice-label">D</span>陽圧換気中はIVCが常に拡張するため、IVCの評価は不要である</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q18')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q18">
+      <div class="correct-line"><span class="badge">正解</span>B</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">
+        <strong>自発呼吸</strong>では吸気時に胸腔内圧が陰圧となり、右房への静脈還流が促進されてIVCが虚脱する（縮小）。<br>
+        <strong>陽圧換気（IPPV）</strong>では吸気時に胸腔内圧が陽圧となり、右房への還流が妨げられてIVCが<mark>拡大（膨らむ）</mark>する。<br><br>
+        このため陽圧換気中の「IVC呼吸性変動率（distensibility index）」は自発呼吸とは逆方向の変化として解釈する必要がある。陽圧換気中でも変動率（ΔIVCmax-min/mean）≥18%は前負荷依存性（輸液反応性）の指標として用いられるが、自発呼吸の虚脱率50%とは意味が異なる。慎重な解釈が必要。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" data-level="lv3" id="q19">
+    <div class="q-meta"><span class="q-num">Q19</span><span class="q-tag">D4.158,D4.159</span><span class="q-tag">シナリオ</span></div>
+    <div class="q-text">
+      30歳男性、交通事故後のFAST施行。RUQ（Morison窩）は陰性、LUQの脾周囲評価中に横隔膜の頭側（胸腔側）に低エコー域を認めた。この所見の解釈として最も適切なものはどれか。
+    </div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q19', false)"><span class="choice-label">A</span>左胸水と確定し、直ちに胸腔穿刺を行う</div>
+      <div class="choice" onclick="selectChoice(this, 'q19', false)"><span class="choice-label">B</span>横隔膜下膿瘍と診断し抗菌薬を開始する</div>
+      <div class="choice" onclick="selectChoice(this, 'q19', true)"><span class="choice-label">C</span>左胸水かミラーアーティファクトかを鑑別し、必要に応じてeFASTの肺評価も組み合わせる</div>
+      <div class="choice" onclick="selectChoice(this, 'q19', false)"><span class="choice-label">D</span>RUQが陰性であるため全体を陰性と判断してFASTを終了する</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q19')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q19">
+      <div class="correct-line"><span class="badge">正解</span>C</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">
+        横隔膜頭側の低エコー域は①<strong>左胸水</strong>（真の胸腔内液体）または②<strong>ミラーアーティファクト</strong>（脾臓や腹腔内液体の鏡像）の可能性がある。<br><br>
+        鑑別のポイント：<br>
+        ・ミラーアーティファクトは横隔膜を挟んで実像と対称的に映り、<mark>呼吸で実像と連動</mark>する<br>
+        ・真の胸水は横隔膜の肺底面に沿って広がり、内部に肺の圧排・コメットテールのない超音波所見がある<br>
+        ・eFASTの肺エコー（B-line・lung sliding消失など）と合わせて評価することで精度が向上する<br><br>
+        RUQが陰性でもLUQや骨盤腔が陽性となり得るため、FAST全4部位の完了が必須。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" data-level="lv3" id="q20">
+    <div class="q-meta"><span class="q-num">Q20</span><span class="q-tag">D4.160</span><span class="q-tag">シナリオ</span></div>
+    <div class="q-text">
+      60歳男性、腸閉塞疑いでベッドサイドに超音波施行。下腹部走査で内径3cmの液体貯留を伴う小腸が複数描出され、隣接するヒダがピアノの鍵盤様に規則的に並んでいた。この所見が示す診断はどれか。
+    </div>
+    <div class="choices">
+      <div class="choice" onclick="selectChoice(this, 'q20', false)"><span class="choice-label">A</span>急性虫垂炎</div>
+      <div class="choice" onclick="selectChoice(this, 'q20', false)"><span class="choice-label">B</span>急性腸間膜虚血</div>
+      <div class="choice" onclick="selectChoice(this, 'q20', true)"><span class="choice-label">C</span>小腸閉塞（SBO: Small Bowel Obstruction）</div>
+      <div class="choice" onclick="selectChoice(this, 'q20', false)"><span class="choice-label">D</span>潰瘍性大腸炎</div>
+    </div>
+    <div class="answer-toggle" onclick="toggleAnswer('q20')"><span class="arrow">›</span>答えと解説を見る</div>
+    <div class="answer-panel" id="ans-q20">
+      <div class="correct-line"><span class="badge">正解</span>C — 小腸閉塞（SBO）</div>
+      <div class="exp-title">解説</div>
+      <div class="exp-body">
+        <strong>Keyboard sign（鍵盤徴候）</strong>は小腸閉塞の特徴的な超音波所見。拡張した小腸（内径2.5cm以上）の内腔に小腸の輪状ヒダ（Kerckring弁）が等間隔に並び、ピアノの鍵盤に見える。液体の貯留を伴うことも特徴的。<br><br>
+        ・急性虫垂炎：右下腹部の盲端管腔・6mm超・圧迫非変形性<br>
+        ・急性腸間膜虚血：腸管壁の肥厚・血流減少（カラードプラ）・腹腔内フリーエア<br>
+        ・潰瘍性大腸炎：大腸（特に直腸〜S状結腸）の壁肥厚・ハウストラの消失<br><br>
+        超音波でのSBO診断感度は<mark>約85〜95%</mark>と高く、CTが施行できない状況でも有用。
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INPUT LINK ── -->
+  <div class="input-banner">
+    <div>
+      <h3>解説を復習する →</h3>
+      <p>Ch18のインプット教材で各概念を再確認しましょう。</p>
+    </div>
+    <a class="input-btn" href="../input/ch18_input.html">解説ページへ ›</a>
+  </div>
+
+</main>
+
+<!-- ── SCORE PANEL ── -->
+<div class="score-panel">
+  <div class="score-num" id="scoreDisp">0/20</div>
+  <div>正解数</div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p><strong>POCUS-LOOP</strong> — Point-of-Care Ultrasound Learning & Optimization Operations Platform</p>
+  <p style="margin-top:6px;">
+    参考文献：Hoppmann et al. <em>The evolution of an integrated ultrasound curriculum</em> (2011) ／ D4.157–D4.160：腹部超音波描出断面の定義と臨床応用
+  </p>
+  <p style="margin-top:6px; color:#475569;">D4番号はPOCUS教育タクソノミーにおける項目分類番号です。</p>
+</footer>
+
+<script>
+// ── STATE ──
+const state = {
+  answered: {}, // qId -> 'correct' | 'incorrect'
+  get correctCount() { return Object.values(this.answered).filter(v => v === 'correct').length; },
+  get answeredCount() { return Object.keys(this.answered).length; }
+};
+
+function updateScore() {
+  document.getElementById('scoreDisp').textContent = state.correctCount + '/20';
+  document.getElementById('answeredCount').textContent = state.answeredCount;
+}
+
+function selectChoice(el, qId, isCorrect) {
+  if (state.answered[qId]) return; // lock after answer
+
+  const card = document.getElementById(qId);
+  const choices = card.querySelectorAll('.choice');
+  choices.forEach(c => {
+    c.onclick = null; // disable further clicks
+    const correct = c.onclick === null && c === el ? isCorrect : false;
+  });
+
+  // Mark each choice
+  card.querySelectorAll('.choice').forEach(c => {
+    const cIsCorrect = c.getAttribute('onclick') !== null
+      ? false
+      : false; // will re-check below
+  });
+
+  // Re-derive correctness by checking all choices
+  const allChoices = card.querySelectorAll('.choice');
+  allChoices.forEach(c => {
+    // We encoded isCorrect as the second param of selectChoice in onclick attr
+    const onclickStr = c.getAttribute('onclick') || '';
+    const match = onclickStr.match(/selectChoice\(this,\s*'[^']+',\s*(true|false)\)/);
+    const thisIsCorrect = match && match[1] === 'true';
+    if (c === el) {
+      c.classList.add(isCorrect ? 'correct' : 'incorrect');
+    } else if (thisIsCorrect) {
+      c.classList.add('correct'); // reveal correct answer
+    }
+    c.style.cursor = 'default';
+    c.onclick = null;
+  });
+
+  state.answered[qId] = isCorrect ? 'correct' : 'incorrect';
+  updateScore();
+
+  // Auto-open explanation
+  setTimeout(() => {
+    const panel = document.getElementById('ans-' + qId);
+    const toggle = card.querySelector('.answer-toggle');
+    if (panel && !panel.classList.contains('open')) {
+      panel.classList.add('open');
+      if (toggle) toggle.classList.add('open');
+    }
+  }, 300);
+}
+
+function toggleAnswer(qId) {
+  const panel = document.getElementById('ans-' + qId);
+  const toggle = document.querySelector('#' + qId + ' .answer-toggle');
+  if (!panel) return;
+  panel.classList.toggle('open');
+  if (toggle) toggle.classList.toggle('open');
+}
+
+function revealAll() {
+  document.querySelectorAll('.answer-panel').forEach(p => p.classList.add('open'));
+  document.querySelectorAll('.answer-toggle').forEach(t => t.classList.add('open'));
+}
+
+function filterCards(level, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const cards = document.querySelectorAll('.q-card');
+  const heads = document.querySelectorAll('.section-head');
+
+  cards.forEach(card => {
+    if (level === 'all' || card.dataset.level === level) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  heads.forEach(head => {
+    if (level === 'all' || head.dataset.level === level) {
+      head.style.display = '';
+    } else {
+      head.style.display = 'none';
+    }
+  });
+}
+
+updateScore();
+</script>
+</body>
+</html>

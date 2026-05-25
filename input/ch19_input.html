@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch19 腹部：構造と病態 | POCUS—LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --surface2: #f0ece4;
+    --border: #e2dbd0;
+    --text: #1c1814;
+    --text-soft: #5a5248;
+    --text-muted: #9a9088;
+    --accent: #c45a1a;
+    --accent2: #2a6e52;
+    --accent3: #1a4a8a;
+    --accent4: #7a3a8a;
+    --tag-bg: #f5ede4;
+    --tag-border: #e8d5c0;
+    --shadow: 0 2px 12px rgba(28,24,20,0.08);
+    --shadow-lg: 0 8px 32px rgba(28,24,20,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--text);
+    color: #f7f4ef;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: #f7f4ef;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .back-link {
+    font-size: 0.78rem;
+    color: #c8bfb0;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: #f7f4ef; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--text);
+    color: #f7f4ef;
+    padding: 3rem 1.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(196,90,26,0.18) 0%, transparent 70%);
+  }
+  .hero-inner { max-width: 800px; margin: 0 auto; position: relative; }
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(196,90,26,0.2);
+    border: 1px solid rgba(196,90,26,0.4);
+    border-radius: 4px;
+    padding: 0.25rem 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: #e8a070;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+    color: #f7f4ef;
+  }
+  .hero-sub {
+    font-size: 0.85rem;
+    color: #9a9088;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.75rem;
+    color: #c8bfb0;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+  }
+  .progress-inner { max-width: 800px; margin: 0 auto; }
+  .progress-label { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #e07840);
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.6s ease;
+  }
+
+  /* ── MAIN CONTENT ── */
+  main { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── SECTION NAV ── */
+  .section-nav {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+  .section-nav h3 { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.12em; margin-bottom: 0.75rem; font-weight: 500; }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.4rem;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--accent); }
+  .nav-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+  .nav-item[data-color="orange"] .nav-dot { background: var(--accent); }
+  .nav-item[data-color="green"] .nav-dot { background: var(--accent2); }
+  .nav-item[data-color="blue"] .nav-dot { background: var(--accent3); }
+  .nav-item[data-color="purple"] .nav-dot { background: var(--accent4); }
+
+  /* ── ACCORDION ITEM ── */
+  .accordion {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .accordion.open { box-shadow: var(--shadow-lg); }
+
+  .accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s;
+  }
+  .accordion-trigger:hover { background: var(--surface2); }
+
+  .item-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+  }
+  .num-orange { background: #fdf0e8; color: var(--accent); border: 1px solid #f0d0b8; }
+  .num-green  { background: #e8f5f0; color: var(--accent2); border: 1px solid #b8e0d0; }
+  .num-blue   { background: #e8f0f8; color: var(--accent3); border: 1px solid #b8cce8; }
+  .num-purple { background: #f4e8f8; color: var(--accent4); border: 1px solid #d8b8e8; }
+
+  .trigger-text { flex: 1; }
+  .trigger-title { font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+  .trigger-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
+  .trigger-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s, background 0.2s;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+  }
+  .accordion.open .trigger-icon { transform: rotate(180deg); background: var(--border); }
+
+  .accordion-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .accordion.open .accordion-body { display: block; }
+
+  /* ── SECTION BLOCKS inside accordion ── */
+  .section-block {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--border);
+  }
+  .section-block.beginner { border-color: #f0c080; background: #fffbf5; }
+  .section-block.definition { border-color: var(--accent3); background: #f5f8fd; }
+  .section-block.mechanism { border-color: var(--accent2); background: #f5fbf8; }
+  .section-block.clinical { border-color: var(--accent); background: #fdf8f5; }
+  .section-block.related { border-color: var(--accent4); background: #faf5fd; }
+  .section-block.caution { border-color: #d04040; background: #fdf5f5; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .sl-beginner  { color: #b87820; }
+  .sl-def       { color: var(--accent3); }
+  .sl-mech      { color: var(--accent2); }
+  .sl-clinical  { color: var(--accent); }
+  .sl-related   { color: var(--accent4); }
+  .sl-caution   { color: #d04040; }
+
+  .section-block p, .section-block ul, .section-block ol { font-size: 0.88rem; color: var(--text); }
+  .section-block ul { padding-left: 1.2rem; }
+  .section-block li { margin-bottom: 0.3rem; }
+
+  .analogy-box {
+    background: linear-gradient(135deg, #fff8e8, #fdf2d8);
+    border: 1px solid #f0daa0;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #6a5020;
+    margin-bottom: 0.75rem;
+  }
+  .analogy-box::before { content: '💡 '; font-style: normal; }
+
+  /* ── VALUE CHIPS ── */
+  .value-chip {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1rem 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent3);
+    font-weight: 600;
+    margin: 0 0.15rem;
+  }
+
+  /* ── SUPPLEMENT BLOCK ── */
+  .supplement {
+    background: linear-gradient(135deg, #f0f8f4, #e8f5ee);
+    border: 2px solid var(--accent2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .supplement-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .supplement-icon {
+    width: 36px; height: 36px;
+    background: var(--accent2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .supplement-header h2 { font-family: 'Fraunces', serif; font-size: 1.05rem; color: var(--accent2); }
+  .supplement p { font-size: 0.85rem; color: #1c4a38; margin-bottom: 0.6rem; }
+  .supplement strong { color: var(--accent2); }
+  .supplement ul { padding-left: 1.2rem; }
+  .supplement li { font-size: 0.85rem; color: #1c4a38; margin-bottom: 0.4rem; }
+
+  /* ── QUIZ LINK ── */
+  .quiz-cta {
+    background: var(--text);
+    color: #f7f4ef;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .quiz-cta-text { font-size: 0.9rem; }
+  .quiz-cta-text strong { font-family: 'Fraunces', serif; font-size: 1.1rem; display: block; margin-bottom: 0.2rem; }
+  .quiz-cta-text span { color: #9a9088; font-size: 0.8rem; }
+  .quiz-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .quiz-btn:hover { background: #a84a10; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: #6a6058;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    line-height: 2;
+  }
+  footer a { color: #9a9088; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 2rem 1rem 2rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .accordion-trigger { padding: 1rem; }
+    .accordion-body { padding: 0 1rem 1rem; }
+    .nav-grid { grid-template-columns: 1fr 1fr; }
+    .quiz-cta { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+  <a class="back-link" href="../index.html">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="chapter-badge">CH.19 &nbsp;|&nbsp; D4.166–D4.190</div>
+    <h1>腹部：構造と病態</h1>
+    <p class="hero-sub">Abdominal Structures and Pathology</p>
+    <div class="hero-tags">
+      <span class="hero-tag">胆嚢</span>
+      <span class="hero-tag">腎臓</span>
+      <span class="hero-tag">脾臓</span>
+      <span class="hero-tag">モリソン窩</span>
+      <span class="hero-tag">腹水</span>
+      <span class="hero-tag">腹腔内出血</span>
+      <span class="hero-tag">水腎症</span>
+      <span class="hero-tag">Murphy sign</span>
+      <span class="hero-tag">胆石症</span>
+    </div>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-inner">
+    <div class="progress-label">学習進捗 — このページを読み進めましょう</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ── SECTION NAV ── -->
+  <div class="section-nav">
+    <h3>CONTENTS</h3>
+    <div class="nav-grid">
+      <a class="nav-item" href="#d4-166" data-color="orange"><div class="nav-dot"></div>D4.166 胆嚢の正常解剖</a>
+      <a class="nav-item" href="#d4-167" data-color="orange"><div class="nav-dot"></div>D4.167 胆嚢の描出手技</a>
+      <a class="nav-item" href="#d4-168" data-color="orange"><div class="nav-dot"></div>D4.168 胆嚢のアーチファクト</a>
+      <a class="nav-item" href="#d4-169" data-color="green"><div class="nav-dot"></div>D4.169 両側腎臓の解剖</a>
+      <a class="nav-item" href="#d4-170" data-color="green"><div class="nav-dot"></div>D4.170 腎臓の描出手技</a>
+      <a class="nav-item" href="#d4-171" data-color="green"><div class="nav-dot"></div>D4.171 中央複合エコー(CEC)</a>
+      <a class="nav-item" href="#d4-172" data-color="blue"><div class="nav-dot"></div>D4.172 脾臓</a>
+      <a class="nav-item" href="#d4-173" data-color="blue"><div class="nav-dot"></div>D4.173 モリソン窩</a>
+      <a class="nav-item" href="#d4-174" data-color="blue"><div class="nav-dot"></div>D4.174 脾周囲液体貯留</a>
+      <a class="nav-item" href="#d4-175" data-color="purple"><div class="nav-dot"></div>D4.175 腹水</a>
+      <a class="nav-item" href="#d4-176" data-color="purple"><div class="nav-dot"></div>D4.176 腹腔内出血</a>
+      <a class="nav-item" href="#d4-177" data-color="purple"><div class="nav-dot"></div>D4.177 水腎症</a>
+      <a class="nav-item" href="#d4-178" data-color="orange"><div class="nav-dot"></div>D4.178 Murphy sign</a>
+      <a class="nav-item" href="#d4-179" data-color="orange"><div class="nav-dot"></div>D4.179 胆石症</a>
+      <a class="nav-item" href="#d4-180" data-color="green"><div class="nav-dot"></div>D4.180 急性胆嚢炎診断基準</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.166 胆嚢の正常解剖
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-166">
+    <button class="accordion-trigger">
+      <span class="item-num num-orange">D4.166</span>
+      <span class="trigger-text">
+        <div class="trigger-title">胆嚢の正常解剖と画像的特徴</div>
+        <div class="trigger-sub">Gallbladder — Normal Anatomy & Sonographic Appearance</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">肝臓の下にぶら下がった「胆汁の貯蔵タンク」。形は洋梨そのものです。エコーで見ると、中は胆汁で満たされているため、まるで深海のように真っ黒に映ります。</div>
+        <p>胆嚢は肝臓の真下に位置する袋状の臓器です。食事のたびに胆汁を十二指腸へ送り出します。超音波では液体が詰まった袋であるため「無エコー（黒）」の構造物として映し出されます。</p>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>胆嚢は肝臓下面に位置する洋梨型の胆汁貯蔵臓器。解剖学的に <strong>底部（fundus）・体部（body）・頸部（neck）</strong> の3部位に区分される。頸部は肝門部で結合組織により固定されている。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ メカニズム／画像的特徴</div>
+        <ul>
+          <li><strong>形状：</strong> 西洋梨型（pear-shaped）</li>
+          <li><strong>長径：</strong> <span class="value-chip">6〜8 cm</span> が正常範囲</li>
+          <li><strong>短径：</strong> <span class="value-chip">2〜3 cm</span></li>
+          <li><strong>壁厚：</strong> 正常では <span class="value-chip">≤3 mm</span>（小児：<span class="value-chip">1〜3 mm</span>）</li>
+          <li><strong>内部エコー：</strong> 胆汁は液体のため <strong>無エコー（anechoic）</strong> — 黒く映る</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>正常値を把握することで、胆嚢炎や胆石の異常サインを即座に識別できる。長径 <span class="value-chip">&gt;8cm</span>・短径 <span class="value-chip">&gt;4cm</span>・壁厚 <span class="value-chip">&gt;4mm</span> は急性胆嚢炎を示唆する重要な基準値である。</p>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>空腹時 vs 食後：</strong> 食後は胆汁放出により胆嚢が縮小するため、空腹時（絶食 6〜8h）の検査が標準</li>
+          <li><strong>胆嚢腺筋腫症：</strong> 壁内のロキタンスキー・アショフ憩室（RAS）が存在し、コメットテールサインを呈する</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>食後では胆嚢が縮小し、壁が見かけ上肥厚して見えるため、必ず空腹時に観察する</li>
+          <li>壁厚は垂直断面で計測しなければ過大評価となる</li>
+          <li>低アルブミン血症・心不全・肝炎でも壁肥厚（続発性）が起こりうる</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.167 胆嚢の描出手技
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-167">
+    <button class="accordion-trigger">
+      <span class="item-num num-orange">D4.167</span>
+      <span class="trigger-text">
+        <div class="trigger-title">胆嚢の描出手技</div>
+        <div class="trigger-sub">Scanning Technique for Gallbladder</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">胆嚢を映すには「2つの玄関」から入る方法があります。正面玄関（右肋骨弓下）と横の窓（右肋間）を使い分けることで、胆嚢全体を隅々まで確認します。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>コンベックスプローブを使用し、<strong>右肋骨弓下走査</strong>および<strong>右肋間走査</strong>の2アプローチで胆嚢を描出する手技。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ メカニズム（手順）</div>
+        <ul>
+          <li><strong>右肋骨弓下走査：</strong> プローブを頭尾方向にスライド＆チルトして長軸断面を得る → 90° 回転で短軸断面</li>
+          <li><strong>右肋間走査：</strong> 肋骨に沿わせる → 胆嚢 <strong>頸部</strong>の描出に特に優れる</li>
+          <li>患者体位：背臥位が基本。左側臥位や立位では胆嚢が動いて観察しやすくなる（胆石の移動確認にも有用）</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>2方向からの観察により、結石・壁肥厚・胆嚢腫大を見落とすリスクを最小化できる。特に頸部は胆石が嵌頓しやすく、肋間走査での確認が不可欠。</p>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>腸管ガスが多い場合は呼吸調整（吸気保持）や体位変換で音響窓を確保</li>
+          <li>必ず長軸・短軸の2断面で観察すること</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.168 胆嚢のアーチファクト
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-168">
+    <button class="accordion-trigger">
+      <span class="item-num num-orange">D4.168</span>
+      <span class="trigger-text">
+        <div class="trigger-title">胆嚢に生じるアーチファクト</div>
+        <div class="trigger-sub">Artifacts in Gallbladder Imaging</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">胆嚢は液体で満たされた「暗室」のようなもの。暗室では光（音波）のいたずらで、実在しない幻像（偽像）が壁に映ることがあります。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>胆嚢内腔に生じる <strong>多重反射・サイドローブ・スライス幅アーチファクト</strong> の総称。実際には存在しない偽像が内腔に映り込む現象。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ メカニズム</div>
+        <ul>
+          <li><strong>多重反射（Reverberation）：</strong> 体表近傍の界面で音波が往復し、実際より深部に虚像が出現する → 前壁付近の縦縞模様</li>
+          <li><strong>サイドローブ（Side lobe）：</strong> 主ビーム外の副ビームが十二指腸・腸管ガスのエコーを拾い、胆嚢内に「汚れ」として描出</li>
+          <li><strong>スライス幅アーチファクト（Slice thickness）：</strong> 胆嚢外の構造物が画像上は胆嚢内に存在するように見える</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>アーチファクトを胆泥・ポリープ・結石と誤認すると、不要な処置につながる。特にサイドローブは胆泥との鑑別が必要。</p>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>アーチファクト vs 本物：</strong> 複数断面・体位変換で持続するか確認する。アーチファクトは角度依存性が高く消失しやすい</li>
+          <li><strong>コメットテールサイン：</strong> 胆嚢腺筋腫症で生じる「V字形の反響」—これは有意義なアーチファクト（病的変化の指標）</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>「胆嚢の中に何かある」と思ったら、まず角度を変えて再確認する</li>
+          <li>体位変換で動くか確認 → 動けば本物（胆泥・結石）の可能性が高い</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.169 両側腎臓の解剖
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-169">
+    <button class="accordion-trigger">
+      <span class="item-num num-green">D4.169</span>
+      <span class="trigger-text">
+        <div class="trigger-title">両側腎臓の解剖と正常エコー像</div>
+        <div class="trigger-sub">Bilateral Kidneys — Anatomy & Normal Sonography</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">腎臓は背中側の「豆型の浄水器」。右腎は肝臓の下、左腎は脾臓の内側にあります。中心部が白く光り、周囲が暗く映るのが特徴です。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>左右一対の後腹膜臓器。血液を濾過して尿を生成する。右腎は肝臓下方に、左腎は脾臓内側に位置し、左腎は右腎より約 <span class="value-chip">1 cm（1椎体分）</span> 頭側に位置する。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ 画像的特徴</div>
+        <ul>
+          <li><strong>長径：</strong> <span class="value-chip">9〜12 cm</span>（日本人男性平均約11.2cm、女性約10.7cm）</li>
+          <li><strong>横径：</strong> <span class="value-chip">4〜5 cm</span></li>
+          <li><strong>中央部（腎洞/CEC）：</strong> 脂肪・腎盂・血管などが集まり <strong>高エコー（白）</strong></li>
+          <li><strong>腎実質（皮質・髄質）：</strong> 肝臓・脾臓と同程度かそれ以下の <strong>低〜等エコー</strong></li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>腎臓サイズの評価（萎縮・腫大）、腎実質エコーの変化（腎障害の指標）、水腎症・結石の診断に必須。</p>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>皮質エコー上昇：</strong> 慢性腎臓病・ループス腎炎などで腎皮質が肝臓より明るくなる → 腎実質障害のサイン</li>
+          <li><strong>腎嚢胞：</strong> 球形の無エコー域、後方エコー増強あり → 通常は良性</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>サイズ計測は最長軸断面で行う（斜め断面では過小評価）</li>
+          <li>腎皮質エコーは肝臓・脾臓と常に比較して評価する</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.170 腎臓の描出手技
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-170">
+    <button class="accordion-trigger">
+      <span class="item-num num-green">D4.170</span>
+      <span class="trigger-text">
+        <div class="trigger-title">腎臓の描出手技</div>
+        <div class="trigger-sub">Scanning Technique for Kidneys</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">右腎は「肝臓という大きな窓」越しに見え、左腎は「脾臓という窓」越しに見ます。左腎は右腎より高い位置にあるので、プローブも少し高めから当てます。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>コンベックスプローブを使用し、左右それぞれの音響窓（肝臓・脾臓）を介して腎臓を描出する手技。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ 手技の詳細</div>
+        <ul>
+          <li><strong>右腎：</strong> 右中腋窩線上の肋間または右肋間 → <strong>肝臓を音響窓として利用</strong></li>
+          <li><strong>左腎：</strong> 左後腋窩線付近 → <strong>脾臓を音響窓として利用</strong>。左腎は右腎より頭側にあるため、より高い肋間からアプローチ</li>
+          <li>呼吸調整（吸気で横隔膜が下降）により観察しやすくなる</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>FAST検査での液体貯留評価（腎周囲液体）、水腎症・結石スクリーニング、腎サイズ評価すべての基礎となる手技。</p>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>左腎は脾臓より背側かつ頭側にあるため、プローブをより背側（ベッド方向）に向けて押し込む必要がある</li>
+          <li>腸管ガスによる遮蔽がある場合は体位変換や呼吸調整で対応</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.171 CEC
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-171">
+    <button class="accordion-trigger">
+      <span class="item-num num-green">D4.171</span>
+      <span class="trigger-text">
+        <div class="trigger-title">中央複合エコー（CEC）と腎結石・水腎症の所見</div>
+        <div class="trigger-sub">Central Echo Complex, Renal Calculi & Hydronephrosis Signs</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">腎臓の断面図を見ると、中心に明るい白い塊（CEC）があります。水腎症ではここが黒く広がり、「白い中に黒いスペース」が出現します。石があれば「白い粒＋黒い影」が見えます。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p><strong>CEC（Central Echo Complex / 中央複合エコー）：</strong> 腎臓中央部に位置する高エコー（高輝度）領域。腎盂・腎杯・脂肪・血管・リンパ管・神経から構成される。「腎洞」とも呼ばれる。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ 腎結石・水腎症の所見</div>
+        <ul>
+          <li><strong>腎結石：</strong> CEC内に <strong>高エコー点状像</strong> ＋ 後方に <strong>音響陰影（shadowing）</strong></li>
+          <li><strong>twinkleサイン：</strong> カラードプラ使用時、結石後方に色彩アーチファクトが出現 → 結石の感度向上</li>
+          <li><strong>水腎症：</strong> CEC内に <strong>無エコー（黒い）拡張領域</strong> が出現 → 腎盂・腎杯の拡張を示す</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>腰背部痛・血尿の患者において、CEC内の異常所見から <strong>尿管結石・水腎症</strong> を迅速に評価できる。</p>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>腎盂傍嚢胞：</strong> CEC内に位置するが腎盂との連続性なし → 水腎症と区別</li>
+          <li><strong>腎盂拡張 vs 腎盂傍嚢胞：</strong> 連続性の有無が鑑別の鍵</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>腎盂傍嚢胞はCEC内の「独立した球形の無エコー域」→ 水腎症との誤診に注意</li>
+          <li>twinkleサインは装置の設定（PRF・カラーゲイン）により出やすさが変わる</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.172 脾臓
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-172">
+    <button class="accordion-trigger">
+      <span class="item-num num-blue">D4.172</span>
+      <span class="trigger-text">
+        <div class="trigger-title">脾臓の解剖・描出・臨床的意義</div>
+        <div class="trigger-sub">Spleen — Anatomy, Scanning & Clinical Significance</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">脾臓は左脇腹の「サイレントガーディアン」。自ら症状を出すことは少ないですが、①左腎を映すための音響窓、②外傷での出血源として、POCUSでは重要な役割を担います。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>左上腹部（LUQ）に位置する実質臓器。免疫・赤血球処理に関与。左後腋窩線〜中腋窩線の第6〜9肋間からアプローチする。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ エコー像の特徴</div>
+        <ul>
+          <li>均一な中等度エコー（肝臓と同程度かやや高め）</li>
+          <li><strong>音響窓としての役割：</strong> 左腎を観察する際の音波の通路として機能する</li>
+          <li>損傷時：内部の不均一な輝度変化や周囲の無エコー域（出血）が出現</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <ul>
+          <li><strong>FAST検査：</strong> 左上腹部（LUQ）の液体貯留評価点として必須</li>
+          <li><strong>脾腫：</strong> 長径 <span class="value-chip">&gt;12 cm</span> で脾腫と判断（肝硬変・血液疾患など）</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>左腎は脾臓より背側かつ頭側にあるため、プローブを深く背側に押し込む必要がある</li>
+          <li>肺底部のガスが脾臓の観察を妨げる場合は呼気保持で対応</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.173 モリソン窩
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-173">
+    <button class="accordion-trigger">
+      <span class="item-num num-blue">D4.173</span>
+      <span class="trigger-text">
+        <div class="trigger-title">モリソン窩（肝腎境界）</div>
+        <div class="trigger-sub">Morison's Pouch — Hepatorenal Space</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">お腹の中で仰向けで寝た時、重力で液体が最も集まりやすい「谷底」がモリソン窩です。ここに黒いスペースが見えたら「お腹に液体（出血など）あり」のアラームです。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>肝臓と右腎の間の解剖学的スペース（肝腎境界）。正式には <strong>右傍結腸溝</strong> の一部であり、仰臥位において腹腔内で最も低い位置の一つ。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ 液体貯留のメカニズム</div>
+        <ul>
+          <li>正常：肝臓と右腎が接しており、高エコーの「腎周囲脂肪線」が存在する → スペースなし</li>
+          <li>異常：液体貯留により <strong>無エコーの帯状領域（黒い隙間）</strong> が出現</li>
+          <li>仰臥位では重力により液体が最初に集まりやすい → FAST最重要評価点</li>
+          <li>検出感度：約 <span class="value-chip">100 mL</span> 以上の液体貯留から検出可能とされる</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>外傷性腹腔内出血のFAST評価における <strong>最重要ビュー</strong>。液体の厚みからおよその出血量推定も可能（右横隔膜下 0.5cm → 約1,000mL、2.0cm → 約3,000mL）。</p>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>腎周囲脂肪（perinephric fat）：</strong> 高エコーに見えるため液体（無エコー）との混同に注意 → 両者を区別して評価</li>
+          <li><strong>腹水 vs 出血：</strong> 画像だけでは区別困難 → 外傷歴・バイタルサインを合わせて判断</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>腎周囲脂肪線（高エコー）を液体と見間違えないよう注意</li>
+          <li>少量の液体（<span class="value-chip">&lt;100 mL</span>）は見逃すことがある → 繰り返し評価（repeated FAST）が重要</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.174 脾周囲液体貯留
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-174">
+    <button class="accordion-trigger">
+      <span class="item-num num-blue">D4.174</span>
+      <span class="trigger-text">
+        <div class="trigger-title">脾周囲液体貯留</div>
+        <div class="trigger-sub">Perisplenic Fluid Accumulation</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">左わき腹の「脾臓と横隔膜の隙間」に黒いスペースが見えたら、それが脾周囲液体貯留。モリソン窩と並ぶFASTの重要評価点で、特に脾損傷の際にいち早く液体が溜まります。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>FASTにおける左上腹部（LUQ）評価項目。「脾臓と横隔膜の間」または「脾臓と左腎の間」に液体が貯留した状態。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ メカニズムと描出の特徴</div>
+        <ul>
+          <li>左上腹部では <strong>脾臓と横隔膜の間</strong> に先に液体が検出されやすい（モリソン窩より検出が先行することもある）</li>
+          <li>少量（約 <span class="value-chip">150 mL</span>）の液体から推定可能</li>
+          <li>描出：脾臓は右腎より <strong>背側かつ頭側</strong> → プローブを背側（ベッド方向）に深く押し込む</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>脾損傷・左横隔膜下出血・腹水の評価。特に脾損傷では横隔膜下に液体が貯留しやすく、見落とし防止のためプローブ操作に注意が必要。</p>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>プローブを背側まで十分に押し込まないと、肺底部のガスに隠れて液体を見落とす</li>
+          <li>左腎は脾臓より高位にあるため、意識して高い肋間からアプローチする</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.175 腹水
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-175">
+    <button class="accordion-trigger">
+      <span class="item-num num-purple">D4.175</span>
+      <span class="trigger-text">
+        <div class="trigger-title">腹水（Ascites）</div>
+        <div class="trigger-sub">Ascites — Non-hemorrhagic Peritoneal Fluid</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">お腹の内側（腹腔）に「サラサラの水（非血性の液体）」が溜まった状態。肝硬変が原因の約8割を占めます。エコーでは黒いスペースとして映り、大量になると腸が浮かんで見えます。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>腹腔内に貯留した <strong>非血性の液体</strong>。原因の約84%は肝硬変（自発性細菌性腹膜炎を含む）。その他：心不全・腎不全・膵炎・腹膜播種など。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ 超音波所見</div>
+        <ul>
+          <li>境界明瞭な <strong>無エコー領域</strong>（黒）として描出</li>
+          <li>貯留部位：モリソン窩（RUQ）・脾周囲（LUQ）・骨盤腔（膀胱周囲）</li>
+          <li>大量貯留：腸管が腹水内に浮遊する「浮遊腸管（floating bowel）」所見</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <ul>
+          <li><strong>腹腔穿刺のガイド：</strong> 液体が最も深く周囲に臓器がない安全な穿刺点を特定する</li>
+          <li>原因疾患の鑑別診断に活用（エコー誘導下での腹腔穿刺液の性状評価）</li>
+        </ul>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>腹水 vs 腹腔内出血：</strong> 超音波画像だけでは鑑別困難 → 外傷歴・血液検査・穿刺液の性状で判断</li>
+          <li><strong>腹水 vs 膀胱：</strong> 膀胱は前方正中に位置し、カテーテル排尿後に消失する</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>画像所見のみで腹水と出血を区別することはできない</li>
+          <li>少量の腹水は仰臥位で最低部（モリソン窩・骨盤腔）に集まるため、まずここを観察</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.176 腹腔内出血
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-176">
+    <button class="accordion-trigger">
+      <span class="item-num num-purple">D4.176</span>
+      <span class="trigger-text">
+        <div class="trigger-title">腹腔内出血（Hemoperitoneum）</div>
+        <div class="trigger-sub">Hemoperitoneum & FAST Evaluation</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">交通事故後などに「お腹の中で血が出ている」状態。エコーで4か所（心臓周囲・肝腎・脾周囲・骨盤）を素早くチェックするのがFAST検査。黒い隙間が「出血のサイン」です。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>外傷・臓器破裂などにより腹腔内に血液が貯留した状態。外傷性（肝・脾損傷、骨盤骨折）と非外傷性（子宮外妊娠破裂・腹部大動脈瘤破裂）がある。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ FAST評価の4点</div>
+        <ul>
+          <li><strong>心窩部：</strong> 心嚢液（心タンポナーデ）の有無</li>
+          <li><strong>右上腹部（モリソン窩）：</strong> 肝臓と右腎の間</li>
+          <li><strong>左上腹部（脾周囲）：</strong> 脾臓と横隔膜・左腎の間</li>
+          <li><strong>下腹部（骨盤腔）：</strong> 膀胱後方（ダグラス窩・膀胱直腸窩）</li>
+        </ul>
+        <p style="margin-top:0.75rem; font-size:0.85rem;">FASTの感度：<span class="value-chip">60〜100%</span>（受傷直後・少量では低下）</p>
+        <p style="font-size:0.85rem;">Repeated FAST：1回目 <span class="value-chip">31.1%</span> → 2回目 <span class="value-chip">72.1%</span> に検出率向上</p>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>外傷患者において緊急手術の適応を即座に判断するための最重要ツール。非外傷性（子宮外妊娠・大動脈瘤）でも生命を脅かすため速やかな評価が必要。</p>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>新鮮血 vs 血腫：</strong> 新鮮な血液は無エコー（黒）だが、凝固した血腫は等エコー〜高エコーとなり臓器と見紛う → 偽陰性の原因</li>
+          <li><strong>液体量の推定：</strong> 右横隔膜下の液体厚 0.5cm → 約1,000mL、2.0cm → 約3,000mL</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>受傷直後（&lt;6時間）や少量（<span class="value-chip">&lt;200 mL</span>）では検出困難 → 繰り返しFASTが重要</li>
+          <li>凝固血腫は等エコーとなり偽陰性になりやすい</li>
+          <li>FASTが陰性でも出血を除外できない（CT評価へ移行）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.177 水腎症
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-177">
+    <button class="accordion-trigger">
+      <span class="item-num num-purple">D4.177</span>
+      <span class="trigger-text">
+        <div class="trigger-title">水腎症（Hydronephrosis）</div>
+        <div class="trigger-sub">Hydronephrosis — Grading & Clinical Significance</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">おしっこの出口（尿管）が石などで詰まると、腎臓内に尿が逆流して膨らみます。エコーで腎臓の中心（CEC）が「黒く広がっている」のが水腎症のサインです。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>尿路閉塞により腎盂・腎杯が尿で拡張した状態。超音波では腎臓中央のCEC内に <strong>無エコーの拡張領域</strong> として描出される。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ 重症度分類（3段階）</div>
+        <ul>
+          <li><strong>軽度（mild）：</strong> 腎盂のみの軽度拡張 → CEC内に小さな無エコー域</li>
+          <li><strong>中等度（moderate）：</strong> 腎盂＋すべての腎杯の拡張 → CEC内の無エコー域が拡大</li>
+          <li><strong>高度（severe）：</strong> 腎盂・腎杯の著明拡張 ＋ <strong>腎実質の菲薄化</strong></li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <ul>
+          <li>腰背部痛・血尿の患者における <strong>尿管結石診断の重要な間接所見</strong></li>
+          <li>高度水腎症は腎機能障害のリスク → 緊急ドレナージの適応評価</li>
+        </ul>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>腎盂傍嚢胞：</strong> CEC内に位置するが腎盂との連続性がなく独立した球形 → 水腎症との区別に注意</li>
+          <li><strong>生理的水腎症（妊婦）：</strong> プロゲステロンによる平滑筋弛緩・子宮による尿管圧迫で生じる → 病的意義なし</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>発症直後（<span class="value-chip">&lt;6時間</span>）・脱水・小結石では水腎症が出現しないことがある</li>
+          <li>妊婦では生理的水腎症が多く、健側との比較や症状で判断する</li>
+          <li>腎盂傍嚢胞との鑑別は連続性の確認が必須</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.178 Murphy sign
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-178">
+    <button class="accordion-trigger">
+      <span class="item-num num-orange">D4.178</span>
+      <span class="trigger-text">
+        <div class="trigger-title">Sonographic Murphy sign</div>
+        <div class="trigger-sub">Ultrasound Murphy's Sign — Cholecystitis Marker</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">「胆嚢をプローブで直接押してみる」検査です。急性胆嚢炎があると炎症した胆嚢壁が刺激を受け、患者さんが「痛っ！」と息を止めます。これがMurphy signです。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>超音波プローブで胆嚢直上を圧迫した際に、患者が <strong>強い圧痛</strong> を訴える所見。急性胆嚢炎の診断において高い特異度を持つ重要な臨床指標。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ メカニズム</div>
+        <ul>
+          <li>炎症による胆嚢壁の知覚過敏 → プローブ圧迫で痛みが誘発される</li>
+          <li>通常の触診的Murphy sign（指での圧迫）と異なり、<strong>超音波では胆嚢を直視しながら圧迫できる</strong> → より正確な評価が可能</li>
+          <li>痛みで患者が吸気を止める様子が観察されることもある（inspired Murphy sign）</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>右上腹部痛・発熱の患者において、胆嚢壁肥厚・胆石と組み合わせることで急性胆嚢炎の診断精度が大幅に向上する。</p>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>鑑別：胆嚢捻転</strong>—胆嚢を直接押しても偽陰性になりうる</li>
+          <li><strong>陽性率低下の原因：</strong> 鎮痛剤投与後・意識障害・高齢者では痛みの表現が乏しく偽陰性になりやすい</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>胆嚢を確実に視認した状態で直上を押すこと（体の表面を漫然と押しても陽性にならない）</li>
+          <li>鎮痛剤投与後は感度が著しく低下する</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.179 胆石症
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-179">
+    <button class="accordion-trigger">
+      <span class="item-num num-orange">D4.179</span>
+      <span class="trigger-text">
+        <div class="trigger-title">胆石症（Cholelithiasis）</div>
+        <div class="trigger-sub">Cholelithiasis — Sonographic Features</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">胆嚢の中の「石ころ」です。エコーでは「白い粒＋その後ろに真っ黒い影」というセットで映ります。石は重力で動くので、体位変換するとコロコロ動くのも特徴です。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>胆嚢内に結石が存在する状態。コレステロール結石・ビリルビン結石などがある。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ 超音波所見（三徴）</div>
+        <ul>
+          <li>① <strong>高エコー（白い強反射）：</strong> 石の表面で音波が強く反射する</li>
+          <li>② <strong>後方音響陰影（acoustic shadow）：</strong> 石の後ろに音波が届かず「真っ黒な影」が出現</li>
+          <li>③ <strong>体位変換での移動：</strong> 重力に従って動く → 真の結石の証明</li>
+          <li><strong>追加所見：</strong> カラードプラで <strong>twinkleサイン</strong>（結石後方の色彩アーチファクト）→ 結石確認の感度向上</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <ul>
+          <li>急性胆嚢炎の多くは胆石による頸部閉塞が原因</li>
+          <li>胆石 ＋ 壁肥厚（<span class="value-chip">&gt;4mm</span>）＋ 胆嚢腫大 ＋ Murphy sign → 急性胆嚢炎の診断</li>
+        </ul>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>胆泥（sludge）：</strong> 高エコーだが音響陰影なし、体位変換でゆっくり動く</li>
+          <li><strong>胆嚢ポリープ：</strong> 壁に固着し体位変換で動かない。音響陰影なし</li>
+          <li><strong>コメットテールサイン：</strong> 壁内微細結石（胆嚢腺筋腫症）の指標 → 後方に尾を引く</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>胆嚢頸部・胆嚢管の結石は肋間走査で確認する</li>
+          <li>サイドローブアーチファクトが胆泥・結石と見紛うことがある → 複数断面で確認</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       D4.180 急性胆嚢炎診断基準
+  ══════════════════════════════════ -->
+  <div class="accordion" id="d4-180">
+    <button class="accordion-trigger">
+      <span class="item-num num-green">D4.180</span>
+      <span class="trigger-text">
+        <div class="trigger-title">急性胆嚢炎の超音波診断基準</div>
+        <div class="trigger-sub">Acute Cholecystitis — Ultrasound Diagnostic Criteria</div>
+      </span>
+      <span class="trigger-icon">▾</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="section-block beginner">
+        <div class="section-label sl-beginner">🔰 初学者向け説明</div>
+        <div class="analogy-box">「胆嚢が腫れて、壁が厚くなって、石があって、触ると痛い」—この4つが揃えば急性胆嚢炎を強く疑います。一つひとつの数値を押さえておくことが大切です。</div>
+      </div>
+
+      <div class="section-block definition">
+        <div class="section-label sl-def">📖 定義</div>
+        <p>胆嚢の急性炎症。多くは胆石による頸部閉塞に続発する。超音波で複数の所見を組み合わせて診断する。</p>
+      </div>
+
+      <div class="section-block mechanism">
+        <div class="section-label sl-mech">⚙️ 診断基準（超音波所見）</div>
+        <ul>
+          <li><strong>胆嚢腫大：</strong> 長径 <span class="value-chip">&gt;8 cm</span>、短径 <span class="value-chip">&gt;4 cm</span></li>
+          <li><strong>壁肥厚：</strong> <span class="value-chip">&gt;4 mm</span>（壁内輝度不均一を伴うことがある）</li>
+          <li><strong>胆嚢結石の存在</strong></li>
+          <li><strong>Sonographic Murphy sign 陽性</strong></li>
+          <li><strong>胆嚢周囲液体貯留：</strong> 胆嚢壁の外側への滲出液</li>
+        </ul>
+      </div>
+
+      <div class="section-block clinical">
+        <div class="section-label sl-clinical">🏥 臨床的意義</div>
+        <p>超音波による急性胆嚢炎の感度は <span class="value-chip">85〜95%</span>、特異度は <span class="value-chip">80〜95%</span> とされる。Murphy sign と壁肥厚の組み合わせが最も診断精度を高める。</p>
+      </div>
+
+      <div class="section-block related">
+        <div class="section-label sl-related">🔍 関連概念・鑑別</div>
+        <ul>
+          <li><strong>無石胆嚢炎（acalculous cholecystitis）：</strong> 石がなくても発症 → 重症患者・ICU管理中に注意</li>
+          <li><strong>壁肥厚の鑑別：</strong> 低アルブミン血症・肝炎・心不全でも続発性壁肥厚あり → Murphy sign の有無で区別</li>
+        </ul>
+      </div>
+
+      <div class="section-block caution">
+        <div class="section-label sl-caution">⚠️ 注意点</div>
+        <ul>
+          <li>鎮痛剤投与後や高齢者ではMurphy sign が偽陰性になりやすい</li>
+          <li>無石胆嚢炎は重症患者に多く、胆石がないからといって除外できない</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       Claude補足
+  ══════════════════════════════════ -->
+  <div class="supplement">
+    <div class="supplement-header">
+      <div class="supplement-icon">💡</div>
+      <h2>Claude 補足 — 試験・臨床に役立つ注意点</h2>
+    </div>
+    <ul>
+      <li><strong>モリソン窩 vs 脾周囲の検出順序：</strong> 仰臥位ではモリソン窩に先に液体が溜まりやすいとされますが、脾損傷時は横隔膜下（脾-横隔膜間）に先行して検出されることもあります。FAST評価は両者を必ず確認してください。</li>
+      <li><strong>水腎症の見落とし：</strong> 発症6時間以内・脱水・小結石では水腎症が出現しない「FAST陰性の尿管結石」が存在します。症状や尿検査（血尿）との統合が不可欠です。</li>
+      <li><strong>血腫の偽陰性：</strong> 凝固した血腫は等エコー〜高エコーを呈し、隣接臓器と見紛います。FASTが陰性でも外傷後は時間をおいてのrepeated FASTやCTへの移行を検討してください。</li>
+      <li><strong>壁肥厚の多原因：</strong> 胆嚢壁肥厚（&gt;4mm）は急性胆嚢炎以外にも低アルブミン血症・肝炎・心不全・食後でも生じます。必ずMurphy sign や胆石の有無と組み合わせて評価してください。</li>
+      <li><strong>twinkleサインの注意：</strong> 結石の検出感度を高めますが、装置のPRF設定やカラーゲインで出現率が変わります。陰性でも結石を除外できません。</li>
+      <li><strong>妊婦の水腎症：</strong> 生理的水腎症は妊婦で非常に多く（特に右側）、病的水腎症との鑑別が臨床的に重要です。症状・疼痛側・程度の変化で判断します。</li>
+    </ul>
+  </div>
+
+  <!-- ── QUIZ CTA ── -->
+  <div class="quiz-cta">
+    <div class="quiz-cta-text">
+      <strong>理解度チェック — 問題集に挑戦</strong>
+      <span>このチャプターの内容を4択問題で確認しましょう</span>
+    </div>
+    <a class="quiz-btn" href="../quiz/ch19_quiz.html">問題集へ →</a>
+  </div>
+
+</main>
+
+<footer>
+  <div>POCUS—LOOP &nbsp;|&nbsp; Ch19 腹部：構造と病態 &nbsp;|&nbsp; D4.166–D4.190</div>
+  <div style="margin-top:0.3rem;">参考文献：Hoppmann et al. (2022). Point-of-Care Ultrasound Curriculum. <em>Academic Medicine.</em></div>
+  <div style="margin-top:0.2rem; color:#4a4038;">D4.xx = POCUS コアカリキュラム項目番号</div>
+</footer>
+
+<script>
+  // Accordion toggle
+  document.querySelectorAll('.accordion-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const acc = btn.closest('.accordion');
+      const isOpen = acc.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.accordion.open').forEach(a => a.classList.remove('open'));
+      if (!isOpen) acc.classList.add('open');
+      updateProgress();
+    });
+  });
+
+  // Progress bar
+  function updateProgress() {
+    const opened = document.querySelectorAll('.accordion.open').length;
+    const total = document.querySelectorAll('.accordion').length;
+    const pct = Math.round((opened / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollHeight > 0 ? Math.round((scrollTop / scrollHeight) * 100) : 0;
+    const fill = document.getElementById('progressFill');
+    if (!document.querySelector('.accordion.open')) {
+      fill.style.width = pct + '%';
+    }
+  });
+</script>
+</body>
+</html>

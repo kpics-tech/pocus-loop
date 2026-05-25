@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch14 心臓：描出断面 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg2: #111827;
+    --bg3: #1a2236;
+    --card: #151e2e;
+    --border: #1e2d44;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --accent3: #34d399;
+    --accent4: #fb923c;
+    --accent5: #f472b6;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --plax: #38bdf8;
+    --psax: #818cf8;
+    --a4c: #34d399;
+    --s4c: #fb923c;
+    --ivcl: #f472b6;
+    --ivct: #facc15;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,17,32,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .logo span { color: var(--text-muted); }
+  .back-link {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 3.5rem 1.5rem 2.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .chapter-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 560px;
+  }
+
+  /* ── VIEWS GRID (visual index) ── */
+  .views-grid {
+    max-width: 860px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+  }
+  .view-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .view-chip:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .view-chip .d4-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    margin-bottom: 0.35rem;
+  }
+  .view-chip .abbr {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .view-chip .full {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .chip-plax { border-color: var(--plax); color: var(--plax); }
+  .chip-psax { border-color: var(--psax); color: var(--psax); }
+  .chip-a4c  { border-color: var(--a4c);  color: var(--a4c);  }
+  .chip-s4c  { border-color: var(--s4c);  color: var(--s4c);  }
+  .chip-ivcl { border-color: var(--ivcl); color: var(--ivcl); }
+  .chip-ivct { border-color: var(--ivct); color: var(--ivct); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  /* ── ITEM CARD ── */
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .item-header {
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .item-header:hover { background: rgba(255,255,255,0.03); }
+  .item-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+  }
+  .color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .item-title-block { min-width: 0; }
+  .item-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .item-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    margin-top: 0.2rem;
+  }
+  .item-abbr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .chevron {
+    color: var(--text-dim);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+  .item-card.open .chevron { transform: rotate(180deg); }
+
+  .item-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .item-card.open .item-body { display: block; }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-top: 1.4rem;
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label .icon { font-size: 0.95rem; }
+  .section p, .section li {
+    font-size: 0.92rem;
+    color: var(--text);
+    line-height: 1.85;
+  }
+  .section ul { padding-left: 1.3rem; }
+  .section li { margin-bottom: 0.3rem; }
+  strong { color: #fff; }
+
+  /* ── INFO BOXES ── */
+  .info-box {
+    background: var(--bg3);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    margin-top: 0.5rem;
+  }
+  .info-box.warn {
+    border-left: 3px solid #ef4444;
+    background: rgba(239,68,68,0.07);
+  }
+  .info-box.tip {
+    border-left: 3px solid var(--accent3);
+    background: rgba(52,211,153,0.07);
+  }
+
+  /* ── HIGHLIGHT ── */
+  .hl { color: var(--accent); font-weight: 600; }
+  .hl2 { color: var(--accent2); font-weight: 600; }
+  .hl3 { color: var(--accent3); font-weight: 600; }
+
+  /* ── ANATOMY TABLE ── */
+  .anatomy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 0.6rem;
+  }
+  .anatomy-table th {
+    background: var(--bg3);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .anatomy-table td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.65;
+  }
+  .anatomy-table tr:last-child td { border-bottom: none; }
+
+  /* ── PROBE DIAGRAM ── */
+  .probe-vis {
+    background: var(--bg3);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .probe-box {
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+  }
+  .probe-box .icon-big { font-size: 2.2rem; }
+  .probe-box .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ── IVC TABLE ── */
+  .ivc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 0.6rem;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .ivc-table th {
+    background: rgba(248,113,113,0.15);
+    color: #fca5a5;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+  }
+  .ivc-table td {
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .ivc-table tr:last-child td { border-bottom: none; }
+  .ivc-table .good { color: var(--accent3); font-weight: 600; }
+  .ivc-table .bad  { color: #f87171;        font-weight: 600; }
+
+  /* ── CLAUDE SUPPLEMENT ── */
+  .supplement {
+    background: linear-gradient(135deg, rgba(56,189,248,0.06), rgba(129,140,248,0.06));
+    border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-top: 3rem;
+  }
+  .supplement h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .supplement ul { padding-left: 1.3rem; }
+  .supplement li {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  footer a { color: var(--text-muted); }
+
+  /* ── COLOR THEMING PER VIEW ── */
+  .card-plax { --c: var(--plax); }
+  .card-psax { --c: var(--psax); }
+  .card-a4c  { --c: var(--a4c);  }
+  .card-s4c  { --c: var(--s4c);  }
+  .card-ivcl { --c: var(--ivcl); }
+  .card-ivct { --c: var(--ivct); }
+  .card-plax .color-dot, .card-psax .color-dot,
+  .card-a4c .color-dot,  .card-s4c .color-dot,
+  .card-ivcl .color-dot, .card-ivct .color-dot {
+    background: var(--c);
+  }
+  .card-plax .item-title, .card-psax .item-title,
+  .card-a4c .item-title,  .card-s4c .item-title,
+  .card-ivcl .item-title, .card-ivct .item-title { color: var(--c); }
+  .card-plax .item-subtitle, .card-psax .item-subtitle,
+  .card-a4c .item-subtitle,  .card-s4c .item-subtitle,
+  .card-ivcl .item-subtitle, .card-ivct .item-subtitle { color: var(--c); opacity: 0.75; }
+  .card-plax .item-abbr { background: rgba(56,189,248,0.12);  color: var(--plax); }
+  .card-psax .item-abbr { background: rgba(129,140,248,0.12); color: var(--psax); }
+  .card-a4c  .item-abbr { background: rgba(52,211,153,0.12);  color: var(--a4c);  }
+  .card-s4c  .item-abbr { background: rgba(251,146,60,0.12);  color: var(--s4c);  }
+  .card-ivcl .item-abbr { background: rgba(244,114,182,0.12); color: var(--ivcl); }
+  .card-ivct .item-abbr { background: rgba(250,204,21,0.12);  color: var(--ivct); }
+
+  @media (max-width: 600px) {
+    .views-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero h1 { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">POCUS<span>—</span>LOOP</div>
+  <a href="../index.html" class="back-link">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="chapter-badge">CH.14 &nbsp;·&nbsp; D4.93 – D4.98</div>
+  <h1>心臓：描出断面</h1>
+  <p class="hero-sub">FoCUS（重点超音波）で使用する標準6断面のプローブ操作・描出構造・臨床評価を体系的に学ぶ</p>
+</div>
+
+<div class="views-grid">
+  <a href="#d493" class="view-chip chip-plax">
+    <div class="d4-num">D4.93</div>
+    <span class="abbr">PLAX</span>
+    <span class="full">傍胸骨長軸像</span>
+  </a>
+  <a href="#d494" class="view-chip chip-psax">
+    <div class="d4-num">D4.94</div>
+    <span class="abbr">PSAX</span>
+    <span class="full">傍胸骨短軸像</span>
+  </a>
+  <a href="#d495" class="view-chip chip-a4c">
+    <div class="d4-num">D4.95</div>
+    <span class="abbr">A4C</span>
+    <span class="full">心尖四腔像</span>
+  </a>
+  <a href="#d496" class="view-chip chip-s4c">
+    <div class="d4-num">D4.96</div>
+    <span class="abbr">S4C</span>
+    <span class="full">心窩部四腔像</span>
+  </a>
+  <a href="#d497" class="view-chip chip-ivcl">
+    <div class="d4-num">D4.97</div>
+    <span class="abbr">IVC-L</span>
+    <span class="full">IVC縦断像</span>
+  </a>
+  <a href="#d498" class="view-chip chip-ivct">
+    <div class="d4-num">D4.98</div>
+    <span class="abbr">IVC-T</span>
+    <span class="full">IVC横断像</span>
+  </a>
+</div>
+
+<main>
+
+  <!-- ─── D4.93 PLAX ─── -->
+  <div class="item-card card-plax" id="d493">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-header-left">
+        <div class="color-dot"></div>
+        <div class="item-title-block">
+          <div class="item-title">傍胸骨長軸像</div>
+          <div class="item-subtitle">Parasternal Long Axis &nbsp;D4.93</div>
+        </div>
+      </div>
+      <span class="item-abbr">PLAX</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="item-body">
+      <div class="section">
+        <div class="section-label"><span class="icon">🔰</span>初学者向け説明</div>
+        <p>心臓を「横から見た断面写真」のイメージです。左胸の肋骨の間にプローブを置いて、心臓を縦方向にスライスします。家を横から見るように、部屋のつながりや柱（弁）の動きが一目でわかります。心臓エコーの"入口"となる最初の断面です。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>第3〜4肋間胸骨左縁にフェーズドアレイプローブを置き、<strong>プローブマーカーを患者の右肩方向</strong>に向けて描出する。心臓を長軸（長い方向）に切った断面。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム・描出原理</div>
+        <p>プローブマーカーを右肩に向けることで、心臓の長軸に対して並行なビームを当て、最も広い視野で心臓の縦断面を得る。<strong>左室が画面上で最長に描出</strong>され、中隔と後壁が並行になるよう傾けて調整する。心尖部は通常この断面には映らない。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <table class="anatomy-table">
+          <tr><th>観察対象</th><th>評価内容</th></tr>
+          <tr><td>左室（LV）</td><td>収縮能・拡大・壁肥厚の有無</td></tr>
+          <tr><td>右室（RV）</td><td>右室拡大（LVより大きい場合は肺塞栓を疑う）</td></tr>
+          <tr><td>大動脈（Ao）</td><td>上行大動脈径（4cm以上で拡大）、解離フラップ</td></tr>
+          <tr><td>僧帽弁・大動脈弁</td><td>弁の開閉・石灰化・逆流の有無</td></tr>
+          <tr><td>心嚢液</td><td>後壁側のエコーフリースペース</td></tr>
+        </table>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <ul>
+          <li>PLAXから<strong>90度時計回り回転</strong>させるとPSAX（短軸像）になる</li>
+          <li>大動脈解離フラップはこの断面で最もよく見えることが多い</li>
+          <li>LVの目視的EF評価（eyeballing）の出発点となる断面</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="info-box warn">
+          <ul style="padding-left:1.2rem;">
+            <li>心尖部はこの断面では描出されないため、A4Cと組み合わせて評価する</li>
+            <li>肺気腫・COPD患者では気腫肺が邪魔して描出困難なことがある</li>
+            <li>マーカーの方向（右肩）を間違えると左右が反転した画像になる</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.94 PSAX ─── -->
+  <div class="item-card card-psax" id="d494">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-header-left">
+        <div class="color-dot"></div>
+        <div class="item-title-block">
+          <div class="item-title">傍胸骨短軸像</div>
+          <div class="item-subtitle">Parasternal Short Axis &nbsp;D4.94</div>
+        </div>
+      </div>
+      <span class="item-abbr">PSAX</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="item-body">
+      <div class="section">
+        <div class="section-label"><span class="icon">🔰</span>初学者向け説明</div>
+        <p>心臓の「輪切り」断面です。PLAXから90度プローブを回すだけで得られます。左室が画面中央でドーナツ状に動いていれば理想的。このドーナツが歪んで「D字型」になっていたら、右室に大きな負荷がかかっているサインです。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>PLAXの体位から<strong>プローブを時計回りに90度回転</strong>させ、マーカーを<strong>患者の左肩</strong>に向けて描出する。心臓を短軸（輪切り）で観察する断面。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム・描出原理</div>
+        <p>プローブを心臓の短軸方向に向けることで円形の断面を得る。プローブの傾きを調整することで描出レベルを変えられる：</p>
+        <table class="anatomy-table">
+          <tr><th>レベル</th><th>描出構造</th></tr>
+          <tr><td>心基部</td><td>大動脈弁（三尖・魚口様）、肺動脈弁、三尖弁</td></tr>
+          <tr><td>乳頭筋レベル</td><td>LV・RV・2つの乳頭筋（FoCUSの標準レベル）</td></tr>
+          <tr><td>心尖部</td><td>LV・RVの細い断面</td></tr>
+        </table>
+        <p style="margin-top:0.6rem;">FoCUSでは<strong>乳頭筋レベル</strong>での評価が目標とされる。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>目視的EF評価</strong>：LVが収縮時にきれいに絞り込まれるか</li>
+          <li><strong>D-shape（右室圧負荷）</strong>：肺塞栓・肺高血圧で中隔が左室を圧迫し「D字型」に変形</li>
+          <li><strong>局所壁運動異常</strong>：心筋梗塞領域の収縮障害を全周で観察可能</li>
+          <li><strong>心嚢液</strong>：心臓周囲のエコーフリースペース</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <div class="info-box tip">
+          <strong>D-shape（D字サイン）</strong>：右室圧が亢進すると心室中隔が左方へ偏位し、短軸像で円形の左室が「D」のように平坦化する。肺塞栓や肺高血圧の重要な所見。
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="info-box warn">
+          <ul style="padding-left:1.2rem;">
+            <li>プローブの傾きが不十分だと楕円形になり、正確な評価ができない</li>
+            <li>乳頭筋が2本均等に映ることを目標に調整する</li>
+            <li>肥満・COPD患者では描出困難なことがある</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.95 A4C ─── -->
+  <div class="item-card card-a4c" id="d495">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-header-left">
+        <div class="color-dot"></div>
+        <div class="item-title-block">
+          <div class="item-title">心尖四腔像</div>
+          <div class="item-subtitle">Apical 4 Chamber &nbsp;D4.95</div>
+        </div>
+      </div>
+      <span class="item-abbr">A4C</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="item-body">
+      <div class="section">
+        <div class="section-label"><span class="icon">🔰</span>初学者向け説明</div>
+        <p>心臓の「正面顔」断面です。左の乳首の下（心尖拍動部）からプローブをやや寝かせて当てます。右・左の上の部屋（心房）と下の部屋（心室）が4つ全部見え、まるで蝶の羽のような画像になります。4つの部屋の大きさを比べるのに最適な断面です。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>第5肋間前腋窩線付近の<strong>心尖拍動位</strong>にプローブを置き、マーカーを<strong>右肩（または左腋窩）方向</strong>に向け、やや頭側に傾けて描出する。4つの心腔を同時に観察できる断面。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム・描出原理</div>
+        <p>心尖部からビームを打ち込むことで、心臓の4腔を最も広く観察できる。<strong>画面の最上部に心尖部が位置</strong>し、左室・右室・左房・右房が2列2段に並ぶ構図を目指す。僧帽弁（左）・三尖弁（右）も同時に観察できる。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <table class="anatomy-table">
+          <tr><th>観察対象</th><th>評価内容</th></tr>
+          <tr><td>RV/LV比</td><td>1.0を超える場合は右室拡大 → 肺塞栓を強く疑う</td></tr>
+          <tr><td>左室壁運動</td><td>前壁・下壁・側壁の局所壁運動異常（AMIスクリーニング）</td></tr>
+          <tr><td>心房・心室の大きさ</td><td>心不全・弁疾患の進行度評価</td></tr>
+          <tr><td>心嚢液</td><td>心尖部側でのエコーフリースペース</td></tr>
+        </table>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <ul>
+          <li><strong>McConnell sign</strong>：肺塞栓でRV側壁は収縮するが心尖部は動かない特徴的所見（A4Cで確認）</li>
+          <li>A4Cから少し後傾すると<strong>心尖二腔像（A2C）</strong>が得られ、左心系のみを評価できる</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="info-box warn">
+          <ul style="padding-left:1.2rem;">
+            <li>心尖拍動位の特定が困難な場合、左側臥位にすると心臓が胸壁に近づいて描出しやすくなる</li>
+            <li>プローブの向きを誤ると三腔像（A3C）になる — 4腔が均等に映っているか確認</li>
+            <li>肺気腫患者では心尖部が胸壁から離れ、描出が困難なことがある</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.96 S4C ─── -->
+  <div class="item-card card-s4c" id="d496">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-header-left">
+        <div class="color-dot"></div>
+        <div class="item-title-block">
+          <div class="item-title">心窩部四腔像</div>
+          <div class="item-subtitle">Subcostal 4 Chamber &nbsp;D4.96</div>
+        </div>
+      </div>
+      <span class="item-abbr">S4C</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="item-body">
+      <div class="section">
+        <div class="section-label"><span class="icon">🔰</span>初学者向け説明</div>
+        <p>「みぞおちから心臓を覗く」断面です。肺のガスが邪魔して胸から見えない時でも、肝臓を「窓」として使えば心臓が映ります。CPR中や人工呼吸器装着中でも撮影でき、救急・集中治療室での強い味方です。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>仰臥位で剣状突起下（心窩部）にプローブを置き、<strong>マーカーを患者の左方</strong>に向けて、プローブを水平に近い角度で肋骨弓の下へ押し込むように当てる。肝臓を音響窓として心臓4腔を観察する断面。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム・描出原理</div>
+        <p>肺のガスが超音波を大きく散乱・減衰させるのに対し、<strong>肝臓は音響的に均一で超音波が通りやすい</strong>。剣状突起下から肝臓越しに超音波を心臓に当てることで、肺を介さずに心臓を描出できる。プローブをほぼ水平（皮膚面に対し30〜45°）に傾けることがポイント。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>心タンポナーデ</strong>：心嚢液の評価に最も有用な断面のひとつ（右室の拡張期虚脱が見えやすい）</li>
+          <li><strong>COPD・肺気腫患者</strong>：胸部からの描出が困難な症例の代替アプローチ</li>
+          <li><strong>心停止・CPR中</strong>：胸部へのアクセスを妨げないため、蘇生中の評価に使用可能</li>
+          <li><strong>人工呼吸器管理下</strong>：PEEP高値で肺が過膨張している場合に有効</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <ul>
+          <li>S4CはA4Cと同じ4腔を見るが、<strong>見る方向（頭側→尾側）が異なる</strong>ため画像上の上下関係が逆</li>
+          <li>同じポジションからプローブを90度回転させることでIVC縦断像が得られる</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="info-box warn">
+          <ul style="padding-left:1.2rem;">
+            <li>プローブを強く押しすぎると患者に苦痛を与える（特に腹部手術後・圧痛のある患者）</li>
+            <li>胃内にガスが多い場合は描出困難になる（食後など）</li>
+            <li>画像の左右方向はA4Cと異なる — 「右心系が画面上・右側」になることを確認</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.97 IVC縦断 ─── -->
+  <div class="item-card card-ivcl" id="d497">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-header-left">
+        <div class="color-dot"></div>
+        <div class="item-title-block">
+          <div class="item-title">IVC縦断像</div>
+          <div class="item-subtitle">IVC Longitudinal View &nbsp;D4.97</div>
+        </div>
+      </div>
+      <span class="item-abbr">IVC-L</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="item-body">
+      <div class="section">
+        <div class="section-label"><span class="icon">🔰</span>初学者向け説明</div>
+        <p>「体の水分バロメーター」断面です。みぞおちで大きな静脈（下大静脈）を縦に切って観察します。この管が太くてパンパンなら水分過剰、細くて呼吸のたびにペシャンコになるなら脱水のサイン。点滴が必要か否かを瞬時に判断できます。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>心窩部にプローブを当て、<strong>マーカーを頭側（cranial）</strong>に向けて下大静脈（IVC）の走行に沿って描出する。肝臓を通り右房へ流入するIVCを長軸（縦断）で観察する断面。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム・描出原理</div>
+        <p>IVCは右房圧を反映する血管であり、右房圧が上昇すると拡張し、低下（脱水など）すると虚脱する。吸気時に胸腔内圧が低下すると右房への還流が増加し、IVCは虚脱する。この<strong>呼吸性変動（虚脱率）</strong>が右房圧推定の根拠となる。</p>
+        <p style="margin-top:0.6rem;">測定部位：<strong>右房合流部から0.5〜3cm末梢</strong>（肝静脈合流部より心臓側）</p>
+        <table class="ivc-table" style="margin-top:0.8rem;">
+          <tr>
+            <th>IVC径</th>
+            <th>呼吸性虚脱</th>
+            <th>推定右房圧</th>
+            <th>臨床解釈</th>
+          </tr>
+          <tr>
+            <td>≤ 2.1 cm</td>
+            <td class="good">≥ 50%虚脱</td>
+            <td class="good">≈ 3 mmHg（正常）</td>
+            <td>容量不足の可能性</td>
+          </tr>
+          <tr>
+            <td>> 2.1 cm</td>
+            <td class="bad">< 50%虚脱</td>
+            <td class="bad">≈ 15 mmHg（上昇）</td>
+            <td>右心不全・過負荷</td>
+          </tr>
+        </table>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>輸液反応性の推定</strong>：IVCが細く呼吸で虚脱するなら輸液を考慮</li>
+          <li><strong>心タンポナーデ</strong>：IVCが拡張・固定していれば右房圧上昇を示唆</li>
+          <li><strong>肺塞栓・右心不全</strong>：IVC拡張＋右室拡大の組み合わせ</li>
+          <li><strong>脱水・出血性ショック</strong>：IVC虚脱が顕著</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <ul>
+          <li>IVCと大動脈（Ao）は縦断像では形状が似るため誤認に注意 → <strong>横断像（D4.98）で確認</strong></li>
+          <li>人工呼吸器管理下では自発呼吸でないため虚脱率の解釈が異なる</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="info-box warn">
+          <ul style="padding-left:1.2rem;">
+            <li>肝静脈の合流部より末梢側（0.5〜3cm）で測定する — 合流直前では乱流のため不正確</li>
+            <li>機械的人工呼吸中は陽圧換気のためIVCが拡張傾向になり、虚脱率は低下する</li>
+            <li>右房への合流部を映さないと「IVCを見ている」確認ができない</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── D4.98 IVC横断 ─── -->
+  <div class="item-card card-ivct" id="d498">
+    <div class="item-header" onclick="toggle(this)">
+      <div class="item-header-left">
+        <div class="color-dot"></div>
+        <div class="item-title-block">
+          <div class="item-title">IVC横断像</div>
+          <div class="item-subtitle">IVC Transverse View &nbsp;D4.98</div>
+        </div>
+      </div>
+      <span class="item-abbr">IVC-T</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="item-body">
+      <div class="section">
+        <div class="section-label"><span class="icon">🔰</span>初学者向け説明</div>
+        <p>IVCを「輪切り」にして確認する断面です。縦断像だけではIVCと隣の大動脈を間違える可能性があるため、横断像で背骨（脊椎）との位置関係を確認します。「背骨の右側にある・壁が薄い・呼吸で動く」のがIVC、「背骨の左側にある・壁が厚い・拍動する」のが大動脈です。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">📖</span>定義</div>
+        <p>IVC縦断像を得た後、<strong>プローブを90度回転</strong>させ、<strong>マーカーを患者の右側（画面左）</strong>に向けて描出する。脊椎前面にIVCと大動脈を横断面（円形）として同時に観察できる断面。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚙️</span>メカニズム・描出原理</div>
+        <p>腹部大血管の解剖学的位置関係を利用した確認断面。横断像では：</p>
+        <div class="probe-vis">
+          <div class="probe-box">
+            <div class="icon-big">🦴</div>
+            <div class="label">脊椎（中央）</div>
+          </div>
+          <div class="probe-box">
+            <div class="icon-big">🩸</div>
+            <div class="label" style="color:var(--ivcl);">IVC（右側・薄壁・虚脱あり）</div>
+          </div>
+          <div class="probe-box">
+            <div class="icon-big">❤️</div>
+            <div class="label" style="color:var(--accent4);">大動脈（左側・厚壁・拍動）</div>
+          </div>
+        </div>
+        <p style="margin-top:0.8rem;">脊椎の<strong>右側（画面左）= IVC</strong>、<strong>左側（画面右）= 大動脈</strong>という位置関係で確認する。</p>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🏥</span>臨床的意義</div>
+        <ul>
+          <li><strong>IVC同定の確認</strong>：縦断像での大動脈誤認を防ぐ</li>
+          <li>腹部大動脈瘤（AAA）の簡易スクリーニング（大動脈径の評価）</li>
+          <li>腹腔内の大血管の解剖学的確認（カテーテル挿入前など）</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">🔍</span>関連概念・鑑別</div>
+        <table class="anatomy-table">
+          <tr><th>特徴</th><th>IVC</th><th>大動脈（Ao）</th></tr>
+          <tr><td>脊椎との位置</td><td>脊椎の右側（画面左）</td><td>脊椎の左側（画面右）</td></tr>
+          <tr><td>壁の厚さ</td><td>薄い</td><td>厚い・石灰化あり</td></tr>
+          <tr><td>呼吸性変動</td><td>あり（虚脱）</td><td>なし</td></tr>
+          <tr><td>拍動</td><td>弱い（伝導性）</td><td>強い（収縮期拍動）</td></tr>
+          <tr><td>流入方向</td><td>右房へ流入</td><td>左室から流出</td></tr>
+        </table>
+      </div>
+      <div class="section">
+        <div class="section-label"><span class="icon">⚠️</span>注意点</div>
+        <div class="info-box warn">
+          <ul style="padding-left:1.2rem;">
+            <li>腹部エコーと循環器エコーではプローブマーカーの画面対応（左右）が異なる場合がある — 装置設定を確認する</li>
+            <li>IVCが虚脱している（脱水時）と、横断像で確認しにくくなることがある</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CLAUDE補足 ─── -->
+  <div class="supplement">
+    <h2>💡 Claude 補足</h2>
+    <ul>
+      <li><strong>RV/LV比の閾値について：</strong>FoCUSの文脈では「RV/LV > 1.0」が右室拡大の目安としてよく引用されるが、より厳密にはA4Cで右室横径/左室横径 ≥ 0.6以上を拡大とする基準（ASE）もある。臨床現場では「RVがLVと同等以上の大きさ」を異常の目安とする視覚評価が実用的。</li>
+      <li><strong>IVC径の参照値：</strong>NotebookLMの出力（2.1 cm / 50%虚脱）はASE 2015ガイドラインに準拠しており正確。ただし機械的人工呼吸中は陽圧換気のため基準値の解釈が根本的に変わる（虚脱率ではなくIVC径単独や拡張コリアビリティで評価）。</li>
+      <li><strong>「肝臓を音響窓として利用」の原理：</strong>肝臓は音速がほぼ一定（約1,540 m/s）で超音波の減衰係数が低く、均一な組織であるため音響窓として機能する。これは脾臓を窓にするLUPS（左上腹部アプローチ）と同じ原理。</li>
+      <li><strong>McLobe sign / McConnell sign（A4C）：</strong>McConnell signは急性肺塞栓で右室側壁収縮が保たれ心尖部収縮が低下する特異的所見（特異度94%）。A4Cで評価する重要な所見だが、試験では「PSAX」でなく「A4C」で評価することを確認しておく。</li>
+      <li><strong>「FoCUS」と「完全心エコー」の断面数：</strong>本章のD4.93〜D4.98は6断面（PLAX・PSAX・A4C・S4C・IVC縦・IVC横）だが、完全な経胸壁心エコー（TTE）はさらに多くの断面（心尖二腔・三腔・大動脈弓断面など）を含む。FoCUSは「yes/no」の緊急評価に特化している点を理解しておくと整理しやすい。</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <p>参考文献：Hoppmann et al. (2022) — The POCUS Atlas, D4.93–D4.98</p>
+  <p style="margin-top:0.3rem;">D4.93 PLAX &nbsp;|&nbsp; D4.94 PSAX &nbsp;|&nbsp; D4.95 A4C &nbsp;|&nbsp; D4.96 S4C &nbsp;|&nbsp; D4.97 IVC-L &nbsp;|&nbsp; D4.98 IVC-T</p>
+  <p style="margin-top:0.5rem;"><a href="../index.html">← POCUS-LOOP 目次へ</a></p>
+</footer>
+
+<script>
+function toggle(header) {
+  const card = header.closest('.item-card');
+  card.classList.toggle('open');
+}
+// Open first card by default
+document.querySelectorAll('.item-card')[0].classList.add('open');
+</script>
+</body>
+</html>

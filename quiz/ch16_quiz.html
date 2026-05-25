@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch16 Quiz 心臓：病態 | POCUS-LOOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1923;
+    --bg2: #162030;
+    --bg3: #1d2d40;
+    --accent: #38bdf8;
+    --accent2: #f59e0b;
+    --accent3: #34d399;
+    --accent4: #f87171;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --border: #2d3f52;
+    --card: #172030;
+    --beginner: #34d399;
+    --intermediate: #f59e0b;
+    --advanced: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a1628 0%, #0f2340 50%, #0a1628 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent2); }
+  .back-link {
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #0d1f33 0%, #0a1628 60%, #0d1f33 100%);
+    padding: 48px 20px 36px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .chapter-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent2);
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 4px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+    letter-spacing: 0.1em;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--accent2); }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 16px;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* SCORE PANEL */
+  .score-panel {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+  .score-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .score-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--text2);
+  }
+  .score-display strong {
+    color: var(--accent2);
+    font-size: 20px;
+  }
+  .level-filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active-all { color: var(--accent); border-color: var(--accent); background: rgba(56,189,248,0.1); }
+  .filter-btn.active-beg { color: var(--beginner); border-color: var(--beginner); background: rgba(52,211,153,0.1); }
+  .filter-btn.active-int { color: var(--intermediate); border-color: var(--intermediate); background: rgba(245,158,11,0.1); }
+  .filter-btn.active-adv { color: var(--advanced); border-color: var(--advanced); background: rgba(248,113,113,0.1); }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  /* QUESTION CARD */
+  .q-card {
+    margin-bottom: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .q-card:hover { box-shadow: 0 2px 16px rgba(56,189,248,0.08); }
+  .q-header {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text2);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .level-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .level-beg { color: var(--beginner); background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); }
+  .level-int { color: var(--intermediate); background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); }
+  .level-adv { color: var(--advanced); background: rgba(248,113,113,0.12); border: 1px solid rgba(248,113,113,0.3); }
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.7;
+    flex: 1;
+  }
+  .q-body { padding: 16px 20px; }
+  .choices { display: grid; gap: 8px; margin-bottom: 14px; }
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .choice:hover { border-color: var(--accent); background: rgba(56,189,248,0.06); }
+  .choice-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 4px;
+    padding: 1px 7px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ANSWER TOGGLE */
+  .ans-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(56,189,248,0.06);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    transition: all 0.2s;
+    user-select: none;
+    width: fit-content;
+  }
+  .ans-toggle:hover { background: rgba(56,189,248,0.12); }
+  .ans-toggle .toggle-icon { transition: transform 0.25s; font-size: 16px; }
+  .ans-toggle.open .toggle-icon { transform: rotate(180deg); }
+  .ans-body {
+    display: none;
+    margin-top: 14px;
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(52,211,153,0.05), rgba(56,189,248,0.05));
+    border: 1px solid rgba(52,211,153,0.2);
+    border-radius: 10px;
+  }
+  .ans-body.visible { display: block; }
+  .ans-correct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent3);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ans-correct::before {
+    content: '✓';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    background: var(--accent3);
+    color: #0f1923;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .ans-explanation {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--text);
+  }
+  .ans-explanation strong { color: var(--accent2); }
+  .ans-explanation .key-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent2);
+    background: rgba(245,158,11,0.1);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+  .ans-explanation .key-r {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent4);
+    background: rgba(248,113,113,0.1);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+  .ans-explanation .key-g {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent3);
+    background: rgba(52,211,153,0.1);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  /* SECTION DIVIDER */
+  .section-div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 16px;
+  }
+  .section-div span {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text2);
+    white-space: nowrap;
+  }
+  .section-div::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* STUDY LINK */
+  .study-banner {
+    margin-top: 48px;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(52,211,153,0.08), rgba(56,189,248,0.08));
+    border: 1px solid rgba(52,211,153,0.25);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .study-banner p { color: var(--text2); font-size: 14px; margin-bottom: 14px; }
+  .study-banner a {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent3), var(--accent));
+    color: #0f1923;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .study-banner a:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 28px 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.8;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    main { padding: 20px 14px 60px; }
+    .q-text { font-size: 14px; }
+    .choice { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+    <a class="back-link" href="../index.html">← 目次に戻る</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="chapter-badge">CHAPTER 16 — QUIZ</div>
+    <h1>心臓：<span>病態</span></h1>
+    <div class="hero-meta">
+      <span><span class="dot" style="background:var(--accent2)"></span>D4.119 〜 D4.137</span>
+      <span><span class="dot" style="background:var(--beginner)"></span>初級</span>
+      <span><span class="dot" style="background:var(--intermediate)"></span>中級</span>
+      <span><span class="dot" style="background:var(--advanced)"></span>上級</span>
+    </div>
+  </div>
+</section>
+
+<div class="score-panel">
+  <div class="score-inner">
+    <div class="score-display">
+      解答済み: <strong id="ans-count">0</strong> / <span id="total-count">0</span>問
+    </div>
+    <div class="level-filter">
+      <button class="filter-btn active-all" onclick="filterLevel('all', this)">ALL</button>
+      <button class="filter-btn" onclick="filterLevel('beg', this)">初級</button>
+      <button class="filter-btn" onclick="filterLevel('int', this)">中級</button>
+      <button class="filter-btn" onclick="filterLevel('adv', this)">上級</button>
+    </div>
+  </div>
+</div>
+
+<main id="quiz-main">
+
+  <!-- ===== 初級 ===== -->
+  <div class="section-div"><span>🟢 初級</span></div>
+
+  <!-- Q1 -->
+  <div class="q-card" data-level="beg">
+    <div class="q-header">
+      <span class="q-num">Q1</span>
+      <span class="level-badge level-beg">初級</span>
+      <span class="q-text">EF（駆出率）の正常範囲として正しいのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>30〜50%</div>
+        <div class="choice"><span class="choice-key">B</span>50〜70%</div>
+        <div class="choice"><span class="choice-key">C</span>70〜90%</div>
+        <div class="choice"><span class="choice-key">D</span>40〜60%</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          EF（駆出率）の正常範囲は <span class="key-g">50〜70%</span> とされる。EF &lt; <span class="key-r">50%</span> を収縮能低下とし、さらに &lt; <span class="key-r">30%</span> を高度低下と分類する。EF &gt; <span class="key-val">70%</span> は「過収縮」で脱水や低容量性ショックのサインとなりうる。A（30–50%）は軽度低下の範囲。C（70–90%）は過収縮の範囲。D（40–60%）は正常下限と低下範囲にまたがり正確ではない。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" data-level="beg">
+    <div class="q-header">
+      <span class="q-num">Q2</span>
+      <span class="level-badge level-beg">初級</span>
+      <span class="q-text">EPSSが高値（≥ 7 mm）であることが示唆するのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>EF ≥ 70%（過収縮）</div>
+        <div class="choice"><span class="choice-key">B</span>EF 50〜70%（正常）</div>
+        <div class="choice"><span class="choice-key">C</span>EF ≤ 30%（高度収縮能低下）</div>
+        <div class="choice"><span class="choice-key">D</span>右室収縮能低下</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：C</div>
+        <div class="ans-explanation">
+          EPSSは拡張早期における僧帽弁前尖と心室中隔の距離。左室収縮能が低下するほど心腔が広がり僧帽弁が中隔から遠ざかるため、EPSSは増大する。EPSS ≥ <span class="key-r">7 mm</span> は EF &lt; 30% の高度収縮能低下を示唆する。AとBはEFが良好であるためEPSSは小さい。Dの右室収縮能はTAPSEで評価する（EPSS ではない）。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" data-level="beg">
+    <div class="q-header">
+      <span class="q-num">Q3</span>
+      <span class="level-badge level-beg">初級</span>
+      <span class="q-text">右室収縮能を評価するMモード指標はどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>EPSS</div>
+        <div class="choice"><span class="choice-key">B</span>MAPSE</div>
+        <div class="choice"><span class="choice-key">C</span>TAPSE</div>
+        <div class="choice"><span class="choice-key">D</span>LVEDD</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：C</div>
+        <div class="ans-explanation">
+          TAPSE（三尖弁輪収縮期移動距離）は右室の長軸方向収縮機能を評価する。 &lt; <span class="key-r">17 mm</span> で右室収縮能低下と判断する。A（EPSS）は左室収縮能のスクリーニング指標、B（MAPSE）は左室長軸収縮機能、D（LVEDD）は左室拡張末期径で大きさを測る。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" data-level="beg">
+    <div class="q-header">
+      <span class="q-num">Q4</span>
+      <span class="level-badge level-beg">初級</span>
+      <span class="q-text">腹部大動脈瘤（AAA）の定義として正しいのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>腹部大動脈径 ≥ 2 cm</div>
+        <div class="choice"><span class="choice-key">B</span>腹部大動脈径 ≥ 3 cm</div>
+        <div class="choice"><span class="choice-key">C</span>腹部大動脈径 ≥ 4 cm</div>
+        <div class="choice"><span class="choice-key">D</span>腹部大動脈径 ≥ 5 cm</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          腹部大動脈の正常径は通常 <span class="key-g">≤ 2 cm</span>。正常径の1.5倍以上（≥ 3 cm）に拡大した場合を大動脈瘤（AAA）と定義する。≥ <span class="key-r">5 cm</span> になると破裂危険性が著明に上昇し、男性 ≥ 5.5 cm・女性 ≥ 5.0 cm で手術適応となる。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" data-level="beg">
+    <div class="q-header">
+      <span class="q-num">Q5</span>
+      <span class="level-badge level-beg">初級</span>
+      <span class="q-text">心膜液貯留のエコー所見として正しいのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>心臓周囲の高エコー（白い）領域</div>
+        <div class="choice"><span class="choice-key">B</span>心臓周囲の無エコー（黒い）領域</div>
+        <div class="choice"><span class="choice-key">C</span>心臓内腔の均一な高輝度</div>
+        <div class="choice"><span class="choice-key">D</span>心筋の著明な肥厚</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          液体は超音波をほとんど減衰させないため、エコー上は<strong>無エコー（真っ黒）</strong>として描出される。心膜液は心嚢内に溜まるため、心臓の周囲を取り囲む黒い空間として観察される。高エコー（白い）のは石灰化や線維化組織。心内腔の高輝度は血栓や石灰化弁の所見。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" data-level="beg">
+    <div class="q-header">
+      <span class="q-num">Q6</span>
+      <span class="level-badge level-beg">初級</span>
+      <span class="q-text">DVT（深部静脈血栓症）を診断する最も重要なエコー操作はどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>カラードプラで静脈を観察する</div>
+        <div class="choice"><span class="choice-key">B</span>Mモードで静脈径を計測する</div>
+        <div class="choice"><span class="choice-key">C</span>プローブで静脈を圧迫し虚脱するか確認する</div>
+        <div class="choice"><span class="choice-key">D</span>静脈内に高エコー（白い）構造物を探す</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：C</div>
+        <div class="ans-explanation">
+          DVT診断において最も重要なのは<strong>圧迫法（Compression）</strong>。健康な静脈はプローブ圧迫で完全に虚脱するが、血栓があると押してもビクともしない。急性血栓は低エコー（黒い）なため、Dのような高エコー所見だけでは見つけられない。カラードプラは補助的に有用だが、入射角の問題で血流信号が消えやすく単独での判断は危険。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" data-level="beg">
+    <div class="q-header">
+      <span class="q-num">Q7</span>
+      <span class="level-badge level-beg">初級</span>
+      <span class="q-text">傍胸骨長軸像（PLAX）で心嚢液と左側胸水を鑑別するランドマークはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>僧帽弁</div>
+        <div class="choice"><span class="choice-key">B</span>下大静脈（IVC）</div>
+        <div class="choice"><span class="choice-key">C</span>下行大動脈（DA）</div>
+        <div class="choice"><span class="choice-key">D</span>肺動脈</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：C</div>
+        <div class="ans-explanation">
+          PLAX像の左房後方に描出される<strong>下行大動脈（DA）</strong>を指標に使う。無エコー領域がDAの<strong>前方（手前）</strong>に見えれば心嚢液、DAの<strong>後方（深部）</strong>に広がれば左側胸水と判断できる。IVCは心窩部像で評価するランドマーク。僧帽弁や肺動脈はこの鑑別には使わない。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" data-level="beg">
+    <div class="q-header">
+      <span class="q-num">Q8</span>
+      <span class="level-badge level-beg">初級</span>
+      <span class="q-text">血管内容量が著明に低下しているときのIVC所見として正しいのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>IVC径 &gt; 2.1 cm、呼吸性変動消失</div>
+        <div class="choice"><span class="choice-key">B</span>IVC径 &lt; 1 cm、吸気時に50%以上虚脱</div>
+        <div class="choice"><span class="choice-key">C</span>IVC径 1.5 cm、呼吸性変動50%</div>
+        <div class="choice"><span class="choice-key">D</span>IVC径 2.5 cm、呼吸性変動80%</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          血管内容量低下（脱水・出血）では IVC は<strong>細く（&lt; 1 cm）かつ高度に虚脱する</strong>。吸気時の陰圧で右房への血液が流れ込むと、空の IVC はペシャンコになる。Aは IVC 怒張で心原性ショック・タンポナーデ・PEを示唆。C・Dは中間的な所見で特異的ではない。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 中級 ===== -->
+  <div class="section-div"><span>🟡 中級</span></div>
+
+  <!-- Q9 -->
+  <div class="q-card" data-level="int">
+    <div class="q-header">
+      <span class="q-num">Q9</span>
+      <span class="level-badge level-int">中級</span>
+      <span class="q-text">心尖四腔像（A4C）でRV/LV比 &gt; 1と判断した場合、最も可能性が高い緊急病態はどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>心原性ショック（拡張型心筋症）</div>
+        <div class="choice"><span class="choice-key">B</span>低容量性ショック（出血）</div>
+        <div class="choice"><span class="choice-key">C</span>閉塞性ショック（肺血栓塞栓症）</div>
+        <div class="choice"><span class="choice-key">D</span>敗血症性ショック（初期）</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：C</div>
+        <div class="ans-explanation">
+          RV/LV比 &gt; <span class="key-r">1.0</span> は右室が左室よりも大きい、つまり<strong>右室拡大</strong>を意味する。急性右室拡大の最も緊急性が高い原因は<strong>肺血栓塞栓症（PE）</strong>。PEによる急性の後負荷増大が右室を拡張させる。心原性ショックでは主に左室が拡大・収縮低下する。低容量性ショックでは両室とも小さく過収縮。敗血症初期も左室が小さく過収縮が多い。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" data-level="int">
+    <div class="q-header">
+      <span class="q-num">Q10</span>
+      <span class="level-badge level-int">中級</span>
+      <span class="q-text">McConnellサインの説明として正しいのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>右室全体の壁運動が低下し、心尖部も含めて動かない</div>
+        <div class="choice"><span class="choice-key">B</span>左室自由壁の動きが低下し、中隔の動きは保たれる</div>
+        <div class="choice"><span class="choice-key">C</span>右室自由壁中部〜基部の壁運動が低下し、心尖部の動きは保たれる</div>
+        <div class="choice"><span class="choice-key">D</span>左室心尖部の動きが消失し、基部は過収縮を示す</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：C</div>
+        <div class="ans-explanation">
+          McConnellサインは<strong>右室自由壁の中部〜基部の壁運動が低下（akinesis）し、心尖部の壁運動は保たれている（正常〜亢進）</strong>状態。PE診断の感度77%・特異度94%。Aは右室梗塞の全体的低下。Bは解説として不正確。Dはたこつぼ心筋症（Takotsubo）の特徴的パターン（心尖部akinesis + 基部hyperkinesis）で、支配血管と不一致なのが特徴。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" data-level="int">
+    <div class="q-header">
+      <span class="q-num">Q11</span>
+      <span class="level-badge level-int">中級</span>
+      <span class="q-text">MAPSEについての記述で正しいのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>傍胸骨長軸像のMモードで計測する</div>
+        <div class="choice"><span class="choice-key">B</span>MAPSE &lt; 17 mm でEF 30%未満を示唆する</div>
+        <div class="choice"><span class="choice-key">C</span>心尖四腔像のMモードで計測し、MAPSE &lt; 7 mm でEF 30%未満を示唆する</div>
+        <div class="choice"><span class="choice-key">D</span>右室収縮機能の評価に使用する</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：C</div>
+        <div class="ans-explanation">
+          MAPSEは<strong>心尖四腔像（A4C）のMモード</strong>で計測。僧帽弁輪が収縮期に心尖方向へ動く距離（mm）を測る。<span class="key-r">&lt; 7 mm</span> でEF 30%未満の診断に有効（感度92%・特異度67%）。Aは断面が違う（PLAXはEPSSの断面）。B（17 mm）はTAPSEのカットオフ値。Dは右室ではなく左室収縮を評価する。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" data-level="int">
+    <div class="q-header">
+      <span class="q-num">Q12</span>
+      <span class="level-badge level-int">中級</span>
+      <span class="q-text">左室拡大の主な原因として容量負荷（遠心性肥大）を起こす弁膜症の組み合わせで正しいのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>大動脈弁狭窄症（AS）、僧帽弁狭窄症（MS）</div>
+        <div class="choice"><span class="choice-key">B</span>大動脈弁閉鎖不全症（AR）、僧帽弁閉鎖不全症（MR）</div>
+        <div class="choice"><span class="choice-key">C</span>大動脈弁狭窄症（AS）、僧帽弁閉鎖不全症（MR）</div>
+        <div class="choice"><span class="choice-key">D</span>大動脈弁閉鎖不全症（AR）、僧帽弁狭窄症（MS）</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          容量負荷は逆流性弁膜症（閉鎖不全症）で生じる。<strong>AR（大動脈弁閉鎖不全）</strong>では拡張期に大動脈から左室への逆流が生じ、<strong>MR（僧帽弁閉鎖不全）</strong>では収縮期に左室から左房への逆流で左室への前負荷が増大する。いずれも慢性的容量負荷 → 遠心性肥大 → 左室拡大。狭窄症（AS・MS）は圧負荷を生じ、求心性肥大（壁肥厚）が主体となる。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" data-level="int">
+    <div class="q-header">
+      <span class="q-num">Q13</span>
+      <span class="level-badge level-int">中級</span>
+      <span class="q-text">心タンポナーデの初期エコー所見として最も早期に現れるのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>左室拡張早期虚脱</div>
+        <div class="choice"><span class="choice-key">B</span>右房収縮期虚脱</div>
+        <div class="choice"><span class="choice-key">C</span>振り子様運動（swinging heart）</div>
+        <div class="choice"><span class="choice-key">D</span>左室収縮能低下（EF &lt; 30%）</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          心嚢内圧が上昇すると、最も壁が薄く内圧が低い<strong>右房</strong>から順に圧迫される。<strong>右房収縮期虚脱</strong>はタンポナーデの早期かつ感度・特異度の高い所見。続いて右室拡張早期虚脱が現れる（右室は右房より内圧がやや高い）。左室は内圧が最も高いためタンポナーデでも虚脱しにくい（Aは通常見られない）。振り子様運動（C）は大量貯留時の遅発所見。EF低下（D）はタンポナーデの直接所見ではない。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" data-level="int">
+    <div class="q-header">
+      <span class="q-num">Q14</span>
+      <span class="level-badge level-int">中級</span>
+      <span class="q-text">DVTエコー評価における「2点法（2-region US）」で評価する2か所の静脈として正しいのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>大伏在静脈と小伏在静脈</div>
+        <div class="choice"><span class="choice-key">B</span>総大腿静脈と膝窩静脈</div>
+        <div class="choice"><span class="choice-key">C</span>外腸骨静脈と下大静脈</div>
+        <div class="choice"><span class="choice-key">D</span>前脛骨静脈と後脛骨静脈</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          2点法は血栓の好発部位である<strong>総大腿静脈（鼠径部）</strong>と<strong>膝窩静脈（膝裏）</strong>の2か所を重点的に評価する手法。時間効率が高く、救急外来でのPOCUSとして広く普及している。大伏在静脈（A）は表在静脈でDVTの評価対象外。外腸骨・下大静脈（C）は2点法の対象ではない。前・後脛骨静脈（D）は下腿静脈で2点法には含まれない（全スキャン法の対象）。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" data-level="int">
+    <div class="q-header">
+      <span class="q-num">Q15</span>
+      <span class="level-badge level-int">中級</span>
+      <span class="q-text">D-shapeが傍胸骨短軸像（PSAX）で見られる場合、収縮期・拡張期ともに中隔が平坦化しているとすれば何を示唆するか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>右室容量負荷（主に容量）</div>
+        <div class="choice"><span class="choice-key">B</span>右室圧負荷（主に圧）</div>
+        <div class="choice"><span class="choice-key">C</span>左室容量負荷</div>
+        <div class="choice"><span class="choice-key">D</span>左室収縮能高度低下</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          D-shape の出現タイミングで負荷の種類が分かる：<strong>収縮期・拡張期ともに</strong>中隔が平坦化 → <strong>圧負荷（pressure overload）</strong>が主体（急性PE・肺高血圧）。<strong>拡張期のみ</strong>平坦化 → 容量負荷（volume overload）が主体（心房中隔欠損・右室梗塞後容量増加）。左室の負荷ではD-shapeは生じない。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" data-level="int">
+    <div class="q-header">
+      <span class="q-num">Q16</span>
+      <span class="level-badge level-int">中級</span>
+      <span class="q-text">ドプラで動脈と静脈を鑑別する際、ドプラ入射角が90度に近い場合に起こる問題はどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>血流速度を過大評価する</div>
+        <div class="choice"><span class="choice-key">B</span>血流信号が消失し、「血流なし」と誤認しやすい</div>
+        <div class="choice"><span class="choice-key">C</span>静脈が動脈に見える</div>
+        <div class="choice"><span class="choice-key">D</span>カラードプラの色が反転する</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          ドプラ偏移（周波数変化）は入射角のcosθに比例する。θ = 90°のとき cosθ = 0 となり、<strong>ドプラ信号が消失する</strong>。このため動脈でも「血流なし」と誤認し、「静脈（血流なし）」と判断してしまう危険がある。最適な入射角は<strong>30〜60度</strong>。プローブをわずかに傾ける（スラント）か、探触子の位置を変えて角度をつけることで改善できる。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 上級 ===== -->
+  <div class="section-div"><span>🔴 上級</span></div>
+
+  <!-- Q17 -->
+  <div class="q-card" data-level="adv">
+    <div class="q-header">
+      <span class="q-num">Q17</span>
+      <span class="level-badge level-adv">上級</span>
+      <span class="q-text">【臨床シナリオ】55歳男性。長時間フライト後に呼吸困難と血圧低下で救急搬送。POCUSで次の所見：①A4CでRV/LV比 1.2、②PSAXで乳頭筋レベルのD-shape、③右室自由壁の中部低収縮・心尖部は動いている、④IVC径 2.3 cm・変動消失。最も可能性が高い診断と、次の優先処置を選べ。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>心原性ショック → 強心薬投与</div>
+        <div class="choice"><span class="choice-key">B</span>肺血栓塞栓症（大量PE）→ 緊急抗凝固または溶血栓療法</div>
+        <div class="choice"><span class="choice-key">C</span>低容量性ショック → 大量輸液</div>
+        <div class="choice"><span class="choice-key">D</span>心タンポナーデ → 心嚢穿刺</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          本症例はPE（大量）の典型的エコー像。① <strong>RV/LV &gt; 1</strong>（右室拡大）+ ② <strong>D-shape</strong>（右室圧負荷）+ ③ <strong>McConnellサイン</strong>（右室自由壁中部低収縮・心尖保持）= PE三徴候。④ IVC怒張・変動消失は右房圧上昇（閉塞性ショック）を示す。長時間フライト後のDVT → PE移行と合致。血行動態不安定なためCTA施行前でも緊急tPA（溶血栓療法）または抗凝固療法の即時開始が必要。心原性（A）では左室拡大・低収縮が主体。低容量性（C）ではIVC細小・右室小・過収縮。タンポナーデ（D）では心嚢液貯留が必須所見。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" data-level="adv">
+    <div class="q-header">
+      <span class="q-num">Q18</span>
+      <span class="level-badge level-adv">上級</span>
+      <span class="q-text">【臨床シナリオ】70歳男性。腹痛・腰背部痛、血圧90/60 mmHg。腹部エコーで腹部大動脈の最大短軸径が7 cmと計測された。この患者の対応として最も適切なのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>外来でフォローし3か月後に再評価する</div>
+        <div class="choice"><span class="choice-key">B</span>降圧薬を開始し経過観察する</div>
+        <div class="choice"><span class="choice-key">C</span>緊急外科コンサルトを行い、手術を含む緊急処置を検討する</div>
+        <div class="choice"><span class="choice-key">D</span>造影CTを予定してから方針を決定する（緊急性なし）</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：C</div>
+        <div class="ans-explanation">
+          腹部大動脈径 <span class="key-r">7 cm</span> は AAA の手術適応（男性 ≥ 5.5 cm）を大幅に超えており、破裂のリスクが極めて高い。腰背部痛 + 血圧低下の組み合わせは<strong>破裂AAA</strong>を強く疑う三徴（腹痛・背部痛・ショック）。血行動態不安定であり<strong>緊急外科コンサルト</strong>が最優先。安定していれば造影CTで確認するが、不安定ならエコー所見のみで手術に進む場合もある。AとBは重大なリスクを見逃す対応として不適切。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" data-level="adv">
+    <div class="q-header">
+      <span class="q-num">Q19</span>
+      <span class="level-badge level-adv">上級</span>
+      <span class="q-text">EPSS が偽高値になりうる病態の組み合わせとして正しいのはどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>僧帽弁狭窄症（MS）と大動脈弁閉鎖不全症（AR）</div>
+        <div class="choice"><span class="choice-key">B</span>大動脈弁狭窄症（AS）と僧帽弁閉鎖不全症（MR）</div>
+        <div class="choice"><span class="choice-key">C</span>拡張型心筋症（DCM）と右室梗塞</div>
+        <div class="choice"><span class="choice-key">D</span>心タンポナーデと肺高血圧症</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：A</div>
+        <div class="ans-explanation">
+          EPSSが偽高値になる主な病態：<br>
+          ① <strong>僧帽弁狭窄症（MS）</strong>：弁の開口が機械的に制限されるため、EFが正常でも僧帽弁前尖の動きが制限されEPSSが増大する。<br>
+          ② <strong>大動脈弁閉鎖不全症（AR）</strong>：拡張期の逆流ジェットが直接僧帽弁前尖に当たり、弁が閉じる方向（中隔から離れる方向）に押されてEPSSが増大する（Austin-Flint関連の弁振動）。<br>
+          いずれも収縮能は正常でもEPSSが高くなるため「EF低下」と誤解しやすい。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" data-level="adv">
+    <div class="q-header">
+      <span class="q-num">Q20</span>
+      <span class="level-badge level-adv">上級</span>
+      <span class="q-text">人工呼吸器（IPPV）管理中の患者でIVC変動を評価した場合、自発呼吸下とどのように異なるか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>同様に評価でき、吸気で虚脱すれば低容量性を示す</div>
+        <div class="choice"><span class="choice-key">B</span>陽圧換気では吸気時にIVCが増大（怒張）するため、自発呼吸下とは逆の変動を示す</div>
+        <div class="choice"><span class="choice-key">C</span>機械換気中はIVCの評価は完全に不可能</div>
+        <div class="choice"><span class="choice-key">D</span>IPPV中は常にIVCが虚脱し容量評価に使えない</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          自発呼吸では吸気で胸腔内が陰圧になり静脈還流が増加 → IVCが虚脱。一方、陽圧換気（IPPV）では吸気時に胸腔内を<strong>陽圧</strong>で押し込む → 右房への静脈還流が逆に阻害 → IVCは吸気時に<strong>増大（怒張）</strong>する。このため「dIVC（吸気時IVC拡張率）」を輸液反応性の指標として使う場合、自発呼吸と逆になることを理解しておく必要がある。完全に使えないわけではないが（C・Dは誤り）、解釈が異なる点が重要。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-card" data-level="adv">
+    <div class="q-header">
+      <span class="q-num">Q21</span>
+      <span class="level-badge level-adv">上級</span>
+      <span class="q-text">【臨床シナリオ】65歳女性。胸痛と発熱で受診。POCUSで心嚢液（最大径 1.8 cm、全周性）を認めるが、右室の虚脱なし、IVC正常。最も適切な解釈はどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>心タンポナーデであり、緊急心嚢穿刺が必要</div>
+        <div class="choice"><span class="choice-key">B</span>中等量の心膜液貯留だが血行動態的タンポナーデの所見はなく、原因検索と経過観察が優先される</div>
+        <div class="choice"><span class="choice-key">C</span>胸水との合併が確定しており、胸腔ドレナージが必要</div>
+        <div class="choice"><span class="choice-key">D</span>即座にtPAを投与すべき大量PEである</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          心嚢液最大径 1.8 cm は<strong>中等量（1〜2 cm）</strong>に相当するが、右室虚脱なし・IVC正常 = <strong>血行動態的タンポナーデの所見なし</strong>。つまり「解剖学的な液体貯留はあるが、心臓は圧迫されていない」状態。緊急心嚢穿刺の適応はない（A は誤り）。胸水の合併はPLAXでDA後方への液体流入で判定するが、本問では確定していない（C は誤り）。発熱 + 胸痛 + 心膜液 → <strong>心膜炎（ウイルス・細菌・自己免疫）を疑い</strong>、原因検索・NSAIDs投与・経過観察が優先される。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card" data-level="adv">
+    <div class="q-header">
+      <span class="q-num">Q22</span>
+      <span class="level-badge level-adv">上級</span>
+      <span class="q-text">左室収縮能を目視（Eyeballing）で評価する際、局所壁運動異常（RWMA）がある場合に全体EFを過大評価しやすい理由はどれか。</span>
+    </div>
+    <div class="q-body">
+      <div class="choices">
+        <div class="choice"><span class="choice-key">A</span>低収縮領域が画面の奥に位置し見えにくいため</div>
+        <div class="choice"><span class="choice-key">B</span>正常領域の過収縮（代償性収縮亢進）が観察者の印象に影響するため</div>
+        <div class="choice"><span class="choice-key">C</span>RWMAは常に心尖部に生じるため評価が困難なため</div>
+        <div class="choice"><span class="choice-key">D</span>Mモードで測定するため局所情報が反映されないため</div>
+      </div>
+      <div class="ans-toggle" onclick="toggleAns(this)">
+        <span>答えと解説を見る</span><span class="toggle-icon">▾</span>
+      </div>
+      <div class="ans-body">
+        <div class="ans-correct">正解：B</div>
+        <div class="ans-explanation">
+          ACS（心筋梗塞）後の患者では、梗塞部位は低収縮・無収縮になるが、残存する正常心筋（非梗塞部）は Starling 機序により<strong>代償性に収縮が亢進</strong>する。目視評価では活発に動いている正常領域に目が引かれ、全体的なEFが「良好に見える」という認知バイアスが生じやすい。このためACSが疑われる場合は複数断面で全周を系統的に確認し、局所的な壁運動異常を見落とさないことが重要。Eyeballingのみに頼らず、必要に応じて定量指標（Simpson法など）を使用する。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDY LINK BANNER -->
+  <div class="study-banner">
+    <p>間違えた問題は解説ページで復習しましょう</p>
+    <a href="../input/ch16_input.html">📖 解説ページに戻る → Ch16 Input</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>参考文献：Hoppmann et al. (2022) — Ultrasound in Medical Education</p>
+  <p style="margin-top:6px; font-size:11px; color:#64748b">D4.119–D4.137 は心臓病態の収縮能・心腔・血管・血栓評価に関するPOCUSコンピテンシー項目</p>
+  <p style="margin-top:10px"><a href="../index.html">← 目次に戻る</a></p>
+</footer>
+
+<script>
+function toggleAns(btn) {
+  btn.classList.toggle('open');
+  const body = btn.nextElementSibling;
+  body.classList.toggle('visible');
+  // Update counter
+  updateCount();
+}
+
+function updateCount() {
+  const total = document.querySelectorAll('.q-card:not([style*="none"])').length;
+  const answered = document.querySelectorAll('.q-card:not([style*="none"]) .ans-body.visible').length;
+  document.getElementById('ans-count').textContent = answered;
+  document.getElementById('total-count').textContent = total;
+}
+
+function filterLevel(level, btn) {
+  // Update buttons
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.className = 'filter-btn';
+  });
+  if (level === 'all') btn.className = 'filter-btn active-all';
+  else if (level === 'beg') btn.className = 'filter-btn active-beg';
+  else if (level === 'int') btn.className = 'filter-btn active-int';
+  else if (level === 'adv') btn.className = 'filter-btn active-adv';
+
+  // Filter cards
+  document.querySelectorAll('.q-card').forEach(card => {
+    if (level === 'all' || card.dataset.level === level) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  // Also show/hide section dividers based on visible cards
+  document.querySelectorAll('.section-div').forEach(div => {
+    div.style.display = '';
+  });
+
+  updateCount();
+}
+
+// Init count
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('total-count').textContent = document.querySelectorAll('.q-card').length;
+});
+</script>
+</body>
+</html>

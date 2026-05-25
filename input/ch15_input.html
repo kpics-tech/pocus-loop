@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch15 心臓：構造と生理 | POCUS-LOOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f6f1;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #e2ddd4;
+    --text: #1a1714;
+    --text-muted: #6b6560;
+    --accent: #c0392b;
+    --accent2: #e74c3c;
+    --accent-light: #fdecea;
+    --teal: #16a085;
+    --teal-light: #e8f5f2;
+    --gold: #d4a017;
+    --gold-light: #fdf8e8;
+    --blue: #2c5f8a;
+    --blue-light: #eaf2fb;
+    --purple: #7d3c98;
+    --purple-light: #f5eef8;
+    --green: #1e8449;
+    --green-light: #eafaf1;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--text);
+    color: white;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: white;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent2); }
+  .back-link {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: white; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1a1714 0%, #2d1f1c 50%, #3d1a1a 100%);
+    color: white;
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '♥';
+    position: absolute;
+    font-size: 280px;
+    opacity: 0.04;
+    top: -40px;
+    right: -20px;
+    line-height: 1;
+  }
+  .chapter-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 400;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* RANGE BAR */
+  .range-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+  }
+  .range-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .range-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .d4-tag {
+    display: inline-flex;
+    align-items: center;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(192,57,43,0.2);
+  }
+
+  /* TOC */
+  .toc-section {
+    max-width: 900px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .toc-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    grid-column: 1 / -1;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+  .toc-item:hover { background: var(--surface2); }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    min-width: 48px;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  /* SECTION GROUP */
+  .section-group {
+    margin-bottom: 16px;
+  }
+  .section-group-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 24px 0 10px;
+    border-top: 2px solid var(--border);
+    margin-top: 32px;
+  }
+
+  /* ACCORDION ITEM */
+  .item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .item:hover { box-shadow: var(--shadow-lg); }
+
+  .item-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .item-header:hover { background: var(--surface2); }
+
+  .item-d4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    background: var(--accent);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .item-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    flex: 1;
+    line-height: 1.3;
+  }
+  .item-chevron {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s, background 0.2s;
+    font-size: 12px;
+  }
+  .item.open .item-chevron {
+    transform: rotate(180deg);
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .item-body {
+    display: none;
+    padding: 0 20px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .item.open .item-body { display: block; }
+
+  /* CONTENT BLOCKS */
+  .block {
+    margin-top: 18px;
+  }
+  .block-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .block-label.beginner { color: var(--teal); }
+  .block-label.definition { color: var(--blue); }
+  .block-label.mechanism { color: var(--purple); }
+  .block-label.clinical { color: var(--green); }
+  .block-label.related { color: var(--gold); }
+  .block-label.caution { color: var(--accent); }
+
+  .block-content {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+  .block-content.beginner { background: var(--teal-light); border-left: 3px solid var(--teal); }
+  .block-content.definition { background: var(--blue-light); border-left: 3px solid var(--blue); }
+  .block-content.mechanism { background: var(--purple-light); border-left: 3px solid var(--purple); }
+  .block-content.clinical { background: var(--green-light); border-left: 3px solid var(--green); }
+  .block-content.related { background: var(--gold-light); border-left: 3px solid var(--gold); }
+  .block-content.caution { background: var(--accent-light); border-left: 3px solid var(--accent); }
+
+  .block-content ul { padding-left: 18px; }
+  .block-content li { margin-bottom: 4px; }
+  .block-content strong { font-weight: 700; }
+
+  /* FORMULA BOX */
+  .formula {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--text);
+    color: #a8d8ea;
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-size: 13px;
+    margin: 10px 0;
+    display: inline-block;
+  }
+
+  /* NORMAL VALUE BADGE */
+  .normal-val {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin: 2px 4px 2px 0;
+  }
+  .abnormal-val {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin: 2px 4px 2px 0;
+  }
+
+  /* SUPPLEMENT BOX */
+  .supplement {
+    background: linear-gradient(135deg, #1a1714, #2d1f1c);
+    color: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-top: 48px;
+  }
+  .supplement h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .supplement-item {
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+    border-left: 3px solid var(--accent2);
+  }
+  .supplement-item strong { color: #ffc8c0; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.5);
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer a { color: rgba(255,255,255,0.7); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 32px 16px 28px; }
+    main { padding: 20px 16px 48px; }
+    .item-header { padding: 14px 16px; }
+    .item-title { font-size: 16px; }
+    .toc-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">POCUS<span>—</span>LOOP</a>
+    <a href="../index.html" class="back-link">← 目次に戻る</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="chapter-badge">CHAPTER 15</div>
+  <h1>心臓：構造と生理</h1>
+  <div class="hero-sub">D4.99 — D4.118 &nbsp;|&nbsp; Heart Structure & Physiology</div>
+</div>
+
+<div class="range-bar">
+  <div class="range-inner">
+    <span class="range-label">収録項目：</span>
+    <span class="d4-tag">D4.99</span><span class="d4-tag">D4.100</span><span class="d4-tag">D4.101</span>
+    <span class="d4-tag">D4.102</span><span class="d4-tag">D4.103</span><span class="d4-tag">D4.104</span>
+    <span class="d4-tag">D4.105</span><span class="d4-tag">D4.106</span><span class="d4-tag">D4.107</span>
+    <span class="d4-tag">D4.108</span><span class="d4-tag">D4.109</span><span class="d4-tag">D4.110</span>
+    <span class="d4-tag">D4.111</span><span class="d4-tag">D4.112</span><span class="d4-tag">D4.113</span>
+    <span class="d4-tag">D4.114</span><span class="d4-tag">D4.115</span><span class="d4-tag">D4.116</span>
+    <span class="d4-tag">D4.117</span><span class="d4-tag">D4.118</span>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc-section">
+  <div class="toc-grid">
+    <div class="toc-title">📋 目次</div>
+    <a href="#d99" class="toc-item"><span class="toc-num">D4.99</span>左室・右室・左房・右房</a>
+    <a href="#d100" class="toc-item"><span class="toc-num">D4.100</span>僧帽弁（MV）</a>
+    <a href="#d101" class="toc-item"><span class="toc-num">D4.101</span>大動脈弁（AV）</a>
+    <a href="#d102" class="toc-item"><span class="toc-num">D4.102</span>三尖弁（TV）</a>
+    <a href="#d103" class="toc-item"><span class="toc-num">D4.103</span>心筋（Myocardium）</a>
+    <a href="#d104" class="toc-item"><span class="toc-num">D4.104</span>心膜と心嚢液</a>
+    <a href="#d105" class="toc-item"><span class="toc-num">D4.105</span>下行大動脈・大動脈弓</a>
+    <a href="#d106" class="toc-item"><span class="toc-num">D4.106</span>腹部大動脈・総腸骨動脈</a>
+    <a href="#d107" class="toc-item"><span class="toc-num">D4.107</span>心電図同期</a>
+    <a href="#d108" class="toc-item"><span class="toc-num">D4.108</span>総頚動脈・頚動脈系</a>
+    <a href="#d109" class="toc-item"><span class="toc-num">D4.109</span>下大静脈（IVC）</a>
+    <a href="#d110" class="toc-item"><span class="toc-num">D4.110</span>IVCサイズ評価</a>
+    <a href="#d111" class="toc-item"><span class="toc-num">D4.111</span>IVC呼吸性変動</a>
+    <a href="#d112" class="toc-item"><span class="toc-num">D4.112</span>内頚静脈（IJV）</a>
+    <a href="#d113" class="toc-item"><span class="toc-num">D4.113</span>僧帽弁閉鎖不全症（MR）</a>
+    <a href="#d114" class="toc-item"><span class="toc-num">D4.114</span>大動脈弁閉鎖不全症（AR）</a>
+    <a href="#d115" class="toc-item"><span class="toc-num">D4.115</span>大動脈弁狭窄症（AS）</a>
+    <a href="#d116" class="toc-item"><span class="toc-num">D4.116</span>三尖弁逆流（TR）と右室圧推定</a>
+    <a href="#d117" class="toc-item"><span class="toc-num">D4.117</span>TAPSE</a>
+    <a href="#d118" class="toc-item"><span class="toc-num">D4.118</span>EPSS</a>
+  </div>
+</div>
+
+<main>
+
+<!-- GROUP 1: CARDIAC CHAMBERS -->
+<div class="section-group-title">🫀 心腔・房室</div>
+
+<!-- D4.99 -->
+<div class="item" id="d99">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.99</span>
+    <span class="item-title">左室・右室・左房・右房</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        心臓は「4部屋のポンプ」です。左側2部屋（左房・左室）は酸素たっぷりの血液を全身へ、右側2部屋（右房・右室）は酸素を使い切った血液を肺へ送ります。上の部屋（心房）は血液を受け取る「玄関ホール」、下の部屋（心室）はぐっと力強く血液を押し出す「ポンプ本体」です。エコーで部屋の大きさのバランスを見るだけで、多くの緊急疾患が分かります。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        心臓は左心系（左房・左室）と右心系（右房・右室）の4腔からなる筋性臓器。<strong>左心系</strong>は体循環（高圧系）、<strong>右心系</strong>は肺循環（低圧系）を担う。エコーでは各断面（PLAX・PSAX・A4C・S4C）で観察し、腔径・壁厚・収縮能を評価する。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>PLAX（傍胸骨長軸像）</strong>：LA・LV・RVが描出。LVが最長断面で描出され、中隔と後壁が平行になるよう調整する。</li>
+          <li><strong>PSAX（傍胸骨短軸像）</strong>：LVが画面中央に「円形（ドーナツ状）」、RVが左室周囲に三日月状に出現。</li>
+          <li><strong>A4C（心尖四腔像）</strong>：4腔すべてを同時観察できる最重要断面。</li>
+          <li><strong>S4C（心窩部四腔像）</strong>：仰臥位で肝臓を音響窓として利用。A4Cが取れない場合の代替。</li>
+          <li><strong>RV/LV比</strong>：通常0.6以下。1.0を超えると右室拡大と判断。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        <ul>
+          <li><strong>心停止</strong>：心静止（無収縮）か細動（fine VF）かをリアルタイム判別。</li>
+          <li><strong>ショック鑑別</strong>：LV虚脱→脱水/出血、LV収縮低下→心原性、RV拡大→肺塞栓、心嚢液→心タンポナーデ。</li>
+          <li><strong>D-shape</strong>：PSAX乳頭筋レベルでLVが押しつぶされてD字型になる＝右室圧上昇のサイン。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        RV拡大の鑑別：肺塞栓（急性）、慢性肺高血圧、右室心筋梗塞。LV収縮低下：拡張型心筋症、急性心筋炎、虚血性心疾患。D-shapeは急性RV圧負荷で顕著だが、慢性例では右室が肥大して代償される点に注意。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        D-shape評価は乳頭筋レベルのPSAXが必要。心尖部レベルでは評価不可。RV/LV比は切断面依存性があるため、複数断面で確認する。心尖四腔像でのアパーチャ幅設定が不適切だと各腔が過小・過大評価される。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.100 -->
+<div class="item" id="d100">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.100</span>
+    <span class="item-title">僧帽弁（MV：Mitral Valve）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        左房と左室の間にある「2枚扉のドア」です。心臓が血液を送り出す時はピシャッと閉まり、溜まる時はサッと開きます。このドアの動きをMモードで見ると、まるでM字を描くように揺れます。ドアが開きにくくなった（狭窄）り、閉まりが甘くなった（逆流）状態をエコーで素早く見つけます。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        僧帽弁は左房・左室間の房室弁。前尖（AML）と後尖（PML）の2枚の弁尖から構成される。PLAX・PSAX（心基部レベル）・A4C・S4Cで観察可能。開放時に「魚口様」の形態を呈する。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>Mモード</strong>：弁尖の時間的動きを精密に記録。E波（拡張早期・急速流入）、A波（心房収縮期）に対応する2つのピークがM字様を描く。</li>
+          <li><strong>ホッケースティックサイン</strong>：リウマチ性MSでは前尖が舌側に膨隆し、長軸像でホッケースティック（ドーム）形態を示す。</li>
+          <li><strong>カラードプラ</strong>：MRでは収縮期に左室→左房方向のモザイクジェットが出現。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        急性MRは心原性ショックの重要原因（乳頭筋断裂）。MSの評価は僧帽弁面積（MVA）と平均圧較差で行う。EPSS（後述D4.118）はMV運動からLV機能を反映する簡便指標として有用。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        MV vs TV：位置（左vs右）・弁尖数（2vs3）・断面（PLAX/A4CのLV側vsRV側）で区別。MVのE/A比は左室拡張能の指標となる（正常ではE&gt;A）。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        MモードはPLAXで弁先端を通るよう設定する。心尖部からのMモードは誤差が大きい。カラードプラの弁逆流評価は入射角依存性があるため、方向を変えて観察。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.101 -->
+<div class="item" id="d101">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.101</span>
+    <span class="item-title">大動脈弁（AV：Aortic Valve）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        左室から大動脈へ血液が出る出口の「3枚扉ゲート」です。開く時は逆三角形（Y字）に開き、閉まる時にはちゃんと3枚が合わさります。このゲートが狭くなると、左室が凄まじい圧力で血液を押し出さなければならず、最終的にポンプが疲弊してしまいます。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        大動脈弁は左室流出路（LVOT）と大動脈起始部の間に位置する半月弁。通常は3枚の弁尖（右冠尖・左冠尖・無冠尖）から構成される。PLAXでは長軸断面、PSAXでは「メルセデスベンツサイン（Y字）」の短軸断面として描出される。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>AS（大動脈弁狭窄症）</strong>：弁の石灰化・癒合による開放制限。連続波ドプラ（CWD）でVmax≥4 m/s→重症AS。</li>
+          <li><strong>AR（大動脈弁閉鎖不全症）</strong>：拡張期に大動脈→左室方向の逆流。カラードプラで確認。</li>
+          <li><strong>二尖弁（BAV）</strong>：2枚しか弁尖がない先天異常。若年ASの重要原因。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        ASの重症度評価（Vmax・平均圧較差・AVA）はTAVI（経カテーテル大動脈弁置換）の適応判断に直結。急性ARは大動脈解離の合併として重要。重症ARは急性心不全を呈しうる。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        大動脈弁 vs 肺動脈弁：AV（LVOT出口、右後方位置）、PV（RVOT出口、左前方位置）。PSAXで同時観察可能。二尖弁は「ラグビーボール形」の開口形態が特徴的。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        CWDによるVmax計測は心尖部からの入射角が最重要（<20°で誤差小）。サンプルライン方向がずれると流速が過小評価される。石灰化エコーとAS逆流ジェットの混同に注意。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.102 -->
+<div class="item" id="d102">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.102</span>
+    <span class="item-title">三尖弁（TV：Tricuspid Valve）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        右房と右室の間の「3枚扉」です。右心系の弁なので僧帽弁より少しやさしい圧力環境にありますが、ここの逆流（TR）は「肺の血管の圧力（肺動脈圧）を超音波で間接測定する」という驚くべき用途があります。喘ぎながら寝ている患者さんの肺動脈圧を、非侵襲的に推定できるのです。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        三尖弁は右房・右室間の房室弁。前尖・後尖・中隔尖の3枚の弁尖から構成される。A4C・S4Cで観察される。生理的TRは健常者の70%以上に認められる。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>TR逆流速度と肺動脈圧</strong>：CWDでTR Vmaxを計測。</li>
+        </ul>
+        <div class="formula">RVSP = 4 × (TR Vmax)² + RAP</div>
+        <ul>
+          <li>RVSP≒収縮期肺動脈圧（sPAP）</li>
+          <li>RAP（右房圧）はIVC径・呼吸変動から推定（D4.110・111参照）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        肺高血圧症（PAH）の非侵襲的スクリーニング。右室収縮機能の代表指標TAPSEと組み合わせてRV-PA連関を評価。重症TRは右心不全の原因かつ結果でもある（原因疾患：カルチノイド、心内膜炎、外傷）。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        TV vs MV：位置関係（右・やや心尖側）、弁尖数（3枚）、断面（A4CのRV側）。TAPSE（D4.117）は三尖弁輪の動きを利用した指標。Ebstein奇形では三尖弁が著しく心尖部に偏位する。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        RVSPの算出にはTR波形が完全なドプラエンベロープを描いていることが必要。TRが軽微で波形の頂点が不明瞭な場合は過大・過小評価の危険がある。右房圧（RAP）の仮定値（通常3または8mmHg）も誤差の源。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.103 -->
+<div class="item" id="d103">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.103</span>
+    <span class="item-title">心筋（Myocardium）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        心筋は心臓の「筋肉の壁」です。胸を打つ"ドクン"の正体。エコーでこの壁の厚さや動き方を観察します。一部の壁が全く動いていない（アキネジア）場合は、その部分の心筋に血液が届いていない——つまり心筋梗塞の強力な証拠です。壁の「動き具合」を地図のように評価するのが「局所壁運動評価」です。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        心筋は心臓壁を構成する特殊な横紋筋。エコーでは壁厚（WTh）・壁運動（WM）・収縮能（%FS、EF）を評価する。左室は17セグメントモデル（AHA分類）で評価される。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>局所壁運動異常（RWMA）</strong>：Normokinesis（正常）→Hypokinesis（低下）→Akinesis（消失）→Dyskinesis（奇異性）の順に重症化。</li>
+          <li><strong>壁厚評価</strong>：PLAX・PSAXで中隔厚（IVS）・後壁厚（LVPW）を計測。正常は拡張末期で6〜11mm。</li>
+          <li><strong>肥大型心筋症（HCM）</strong>：非対称性中隔肥大（ASH）が典型。15mm以上で肥大と判断。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        急性ST上昇型MI（STEMI）の早期診断：症状発症後数分でRWMAが出現（心電図変化より早いことも）。RWMA分布から冠動脈支配領域を推定し、責任冠動脈を予測。壁肥大は高血圧心疾患・HCMの評価に有用。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        RWMAの分布：前壁中隔→LAD領域、後壁・下壁→RCA領域、側壁→LCx領域。全周性収縮低下（びまん性）は拡張型心筋症・心筋炎に特徴的。心尖部バルーニング（たこつぼ心筋症）はSTEMIとの鑑別が重要。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        肋骨・肺気腫による描出不良では偽性壁運動異常が生じうる。束枝ブロック（LBBB）では中隔運動が異常パターンになるが虚血とは異なる。壁厚は拡張末期に計測するのが原則。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.104 -->
+<div class="item" id="d104">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.104</span>
+    <span class="item-title">心膜と心嚢液（Pericardium & Pericardial Effusion）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        心臓は「薄い袋（心膜）」に入っています。この袋に液体（心嚢液）が溜まりすぎると、外から心臓が押しつぶされて血液を送れなくなります——これが心タンポナーデです。エコーでは心臓の周囲に「黒い水のスペース（エコーフリー領域）」が広がり、右室が息を吸うたびにペコッと潰れる様子が見えます。これは命に関わる緊急疾患です。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        心膜は壁側心膜と臓側心膜（心外膜）の2層構造。正常では15〜50 mLの少量の心嚢液を含む。心嚢液が増加すると「エコーフリースペース（EFS）」として描出される。心タンポナーデは心嚢液による心臓圧迫で心拍出量が著減した病態。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>エコーフリースペース（EFS）</strong>：心筋外側の無エコー領域。少量（&lt;10mm）：主に後壁側。大量（>20mm）：全周性に出現。</li>
+          <li><strong>心タンポナーデのサイン</strong>：①拡張期右室虚脱（最初に出現）、②拡張期右房虚脱、③呼吸による流速変動（パルスドプラ）、④IVC拡大・変動消失、⑤swinging heart（心臓の振り子様運動）。</li>
+          <li><strong>心嚢液vs胸水</strong>：PLAX断面で下行大動脈（DA）を基準に判別：EFSがDAの前方→心嚢液、DAの後方→胸水。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        心タンポナーデは即時心嚢穿刺（ペリカルジオセンテシス）の適応。エコーガイド下穿刺では剣状突起下アプローチが標準。外傷性心嚢血腫、癌性心膜炎、ウイルス性心膜炎が主な原因。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        心嚢液：通常無エコー（漿液性）。血性（外傷・解離）では内部エコー増強。癌性は線維性索状物を伴うことも。収縮性心膜炎は心嚢液なしに心膜の肥厚・石灰化・癒着で生じ、タンポナーデとは異なる。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        少量の心嚢液を胸水と誤認しないよう下行大動脈との位置関係で確認。右室虚脱は心嚢液量だけでなく貯留速度にも依存（急性100 mLでもタンポナーデになりうる）。低血圧・頻脈・頚静脈怒張（Beck三徴）があればエコーを急ぐ。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GROUP 2: AORTA -->
+<div class="section-group-title">🩸 大動脈系</div>
+
+<!-- D4.105 -->
+<div class="item" id="d105">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.105</span>
+    <span class="item-title">下行大動脈・大動脈弓</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        大動脈は心臓を出た後、弓状に曲がって（大動脈弓）、背中側を下りていきます（下行大動脈）。大動脈弓からは脳や腕への血管が3本分岐します。エコーでは心臓の断面に「おまけ」のようにこっそり写っている丸い構造物として見えます。ここに「内膜がベリッと剥がれたひらひら（フラップ）」が見えたら大動脈解離です——命がかかった所見です。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        大動脈弓：大動脈が弓状に曲走する部分。胸骨上窩アプローチで長軸像が描出。腕頭動脈・左総頚動脈・左鎖骨下動脈の3分岐が確認できる。下行大動脈（胸部）：PLAX断面で左房後方に「円形の短軸像」として描出。直径通常≤30mm。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>大動脈解離</strong>：内膜の亀裂から生じる偽腔形成。エコーでは「内膜フラップ（Intimal Flap）」＝血管内を揺れ動く線状高エコーとして描出。</li>
+          <li><strong>Stanford分類</strong>：A型（上行大動脈を含む、緊急手術）、B型（下行大動脈のみ）。</li>
+          <li><strong>大動脈弁逆流の合併</strong>：A型解離では大動脈弁輪の支持組織が破綻しARを合併。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        胸痛患者でのPOCUSスクリーニング：PLAX断面でLA後方の下行大動脈を観察→フラップ確認。胸骨上窩アプローチで大動脈弓の解離進展を確認。CTAが金標準だがPOCUSは初期トリアージとして有用。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        心嚢液（LA後方のEFS）と下行大動脈の位置関係：DA前方のEFS→心嚢液。心嚢液がDA後方まで及ぶ→胸水の可能性。アーチファクト（鏡像・多重反射）による偽フラップに注意。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        内膜フラップは複数断面・複数アプローチで確認必須。アーチファクトとの鑑別には「フラップが心周期に同期して動く」ことを確認。経食道心エコー（TEE）はPOCUSより感度・特異度が高い。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.106 -->
+<div class="item" id="d106">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.106</span>
+    <span class="item-title">腹部大動脈・総腸骨動脈分岐（AAA）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        お腹の中の大動脈（腹部大動脈）は、横隔膜の下から始まりへそのちょっと下（第4腰椎）で左右の足へ向かう血管に分かれます。この血管が「コブ状に膨らんだ（動脈瘤）」状態がAAA（腹部大動脈瘤）です。3cm以上で動脈瘤と診断。破裂すると数分で死に至る超緊急疾患。お腹を痛がる高齢男性のエコーではまず確認すべき項目です。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        腹部大動脈：横隔膜直下から第4腰椎（L4）レベルで左右総腸骨動脈に分岐するまでの大動脈。正常径は≤20mm（2cm）。AAA：大動脈径≥30mm（3cm）、または正常径の1.5倍以上の拡張。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>解剖学的位置</strong>：脊椎（背骨）の前面左側（画面右側に表示）を走行。IVCより左（患者の左）に位置。</li>
+          <li><strong>IVCとの鑑別</strong>：大動脈→壁が厚く、拍動あり、圧迫で潰れない。IVC→壁薄く、拍動なし、圧迫で容易に虚脱。</li>
+          <li><strong>計測法</strong>：外壁から外壁（outer-to-outer）を最大径の垂直断面で計測。石灰化・附壁血栓も含めた真の外径を測る。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        腹背部痛・低血圧の高齢患者：AAA破裂を最優先に除外。FAST拡張型（eFAST）の一部として腹部大動脈評価を含める。5.5cm以上は外科的修復の適応。POCUSの診断精度はAAA検出で感度97-100%。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        大動脈 vs IVC：横断像で脊椎の左（大動脈）・右（IVC）を確認。縦断像では大動脈は直線的、IVCは肝静脈流入を確認。腸管ガスによる遮蔽では体位変換・圧迫で回避。附壁血栓は内腔を狭窄して見かけ上径が小さく見える→外径で計測する理由。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        計測は必ず最大外径。内腔径のみだと附壁血栓の厚みを見落とす。腸管ガスが多い場合は深吸気・体位変換で描出改善を試みる。腹部肥満患者では低周波プローブ（コンベックス）使用。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GROUP 3: ECG & VESSELS -->
+<div class="section-group-title">🔬 心電図・血管</div>
+
+<!-- D4.107 -->
+<div class="item" id="d107">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.107</span>
+    <span class="item-title">心電図同期（ECG Gating）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        超音波の画面に心電図の波形を一緒に映す機能です。心臓の動きは「収縮期か拡張期か」で全く意味が変わります。「今ドクンと縮んでいる時に逆流が見えた→これはMR」と判断するためには、「今が収縮期か拡張期か」を同時に知る心電図が不可欠です。心電図のQRS波の直後が収縮期、T波の後が拡張期です。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        心臓超音波検査（特にMモードおよびドプラ法）において、心電図を同時記録・表示することで心周期の位相（収縮期・拡張期）を正確に判断するための技術。R波頂点は左室拡張末期の基準点として用いられる。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>R波</strong>：左室拡張末期→その直後から収縮期開始。</li>
+          <li><strong>QRS波</strong>：心室収縮開始のトリガー。Mモード波形のS点（弁閉鎖）と対応。</li>
+          <li><strong>MモードでのMV動き</strong>：QRS波→D点（弁閉鎖）、P波→A波（心房収縮に対応するMV開放の第2ピーク）。</li>
+          <li><strong>ドプラ波形</strong>：E波（QRS後の急速流入）・A波（P波に対応した心房収縮）のタイミング確認に必須。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        不整脈（心房細動など）がある場合に心周期判断が特に重要。Afではリズムが不規則なため、波形を個別に識別するためにECG同期は必須。心膜疾患での弁逆流の位相判定（収縮期か拡張期か）もECGなしには困難。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        収縮期：QRS〜T波終末まで（機械的）。拡張期：T波終末〜次のQRS開始まで。MR（収縮期）vsAR（拡張期）の鑑別にも役立つ。心電図不整脈時はMモード・ドプラ計測に「代表的なビート」を選択して計測する。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        電極接触不良によるECGノイズが波形判読を困難にする。乾燥肌・発汗・動揺アーチファクトへの対処が必要。POCUSでは簡易ECGリードで十分だが、心房細動・頻脈時には丁寧なECG確認が必要。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.108 -->
+<div class="item" id="d108">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.108</span>
+    <span class="item-title">総頚動脈と頚動脈系（CCA / ICA / ECA）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        首を通って脳へ向かう「脳のハイウェイ」です。喉の左右に1本ずつ走り、頚部上方で「脳行き（内頚動脈）」と「顔行き（外頚動脈）」に分岐します。脳は24時間休まず大量の血流を必要とするため、内頚動脈の流れは「ドドドド…」と途切れない波形（低抵抗型）を示します。この「分岐部」は動脈硬化が起きやすく、プラークが脳梗塞の原因になります。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        総頚動脈（CCA）：頚部中央で甲状腺（内側）と内頚静脈（外側）に挟まれた位置に走行。頚部上方でICA（内頚動脈）とECA（外頚動脈）に分岐。プローブ：5〜10MHz高周波リニアプローブを使用。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>ICA（内頚動脈）</strong>：脳への高需要→拡張期も血流が維持される低抵抗型波形（RI &lt;0.75）。</li>
+          <li><strong>ECA（外頚動脈）</strong>：顔面・頭皮の筋肉系→収縮に同期した高抵抗型波形（RI &gt;0.75）。</li>
+          <li><strong>IMT（内膜中膜複合体厚）</strong>：正常&lt;1.0mm。1.5mm以上はプラーク（突出性病変）と定義。</li>
+          <li><strong>狭窄評価</strong>：PSV（収縮期最高血流速度）：ICA PSV &gt;125 cm/s→50%以上の狭窄を示唆。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        脳梗塞・TIAの血管原因精査。頚動脈解離（スポーツ・外傷後の若年脳梗塞）の内膜フラップ確認。CCA・ICAは内頚静脈穿刺（CVC挿入）時の誤刺防止のランドマークとしても機能。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        ICA vs ECA：波形（低抵抗vs高抵抗）、顎や側頭部を軽打すると「ノッチング」が出るのがECA。ICA周囲に分岐枝がない（ECAには上甲状腺・顔面動脈が近い）。CCA vs IJV：軽圧迫で潰れるのが静脈。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        頚動脈へのプローブ強圧迫→迷走神経反射による血圧低下。頚動脈洞を刺激しないよう注意。高度石灰化プラークは超音波シャドウを作り、後方の血管内腔を評価困難にする。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.109 -->
+<div class="item" id="d109">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.109</span>
+    <span class="item-title">下大静脈（IVC：Inferior Vena Cava）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        全身を巡った血液が心臓（右房）へ帰ってくる「帰り道の大きな高速道路」です。お腹の右側（背骨の右）を通り、肝臓の中を通り抜けて右房に合流します。この管の「太さ」と「息を吸ったときに細くなるか（呼吸変動）」を見るだけで、体の水分量・心臓の具合・血圧ショックの原因が分かります。POCUSの中でも特に実用的な所見です。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        下大静脈（IVC）：全身の静脈血を右房に還流する最大静脈。剣状突起下心窩部アプローチで肝臓を音響窓として縦断・横断観察する。脊椎の右側（画面左側）を走行し、肝静脈が合流して右房へ流入する。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>確認ポイント</strong>：①右房への合流部（肝静脈流入を確認）、②脊椎との位置関係（右側=IVC、左側=Ao）、③プローブ圧迫で容易に虚脱（大動脈とは逆）。</li>
+          <li><strong>横断像での位置</strong>：腹部大動脈（脊椎左）と並列して右（脊椎右）に描出。"アヒルの嘴サイン"で確認。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        右房圧（前負荷）の非侵襲的代替指標。ショック患者の輸液反応性・原因鑑別に直結する最重要POCUSサイン。CVP（中心静脈圧）の代替として使用可能（絶対値よりもトレンドが重要）。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        IVC vs 腹部大動脈：①脊椎の右（IVC）vs左（Ao）、②壁の厚さ（薄い vs 厚い）、③拍動の有無（なし vs あり）、④圧迫による虚脱（容易 vs しにくい）。肝静脈（IVCへの流入）を確認することでIVCと確定。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        腸管ガスや肥満で描出困難な場合は体位変換や深い圧迫を試みる。急性腹症では過度の腹部圧迫は禁忌。大量腹水があるとIVCが描出困難な場合がある。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.110 -->
+<div class="item" id="d110">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.110</span>
+    <span class="item-title">IVCサイズ評価</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        IVCの「太さ（最大径）」を測ります。水道管の太さで水の量が分かるように、IVCの太さで心臓に戻る血液量が分かります。ペシャンコ（細い）なら「血液・水分が足りない（脱水・出血）」、パンパン（太い）なら「心臓が詰まっていて血液が還れない（心不全・タンポナーデ・肺塞栓）」のサインです。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        IVC最大径の計測：右房合流部から0.5〜3cm末梢の位置で、吸気直前の最大径を縦断像（Mモードまたは2D）で計測。正常：≤21mm（2.1cm）。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><span class="normal-val">正常 ≤21mm</span>：右房圧0〜5mmHgと推定</li>
+          <li><span class="abnormal-val">拡大 &gt;21mm</span>：右房圧上昇、心不全、容量過負荷、心タンポナーデ、肺塞栓を疑う</li>
+          <li><span class="abnormal-val">細小 &lt;10mm</span>：脱水、低容量性ショック、出血（外傷・産科出血）を示唆</li>
+          <li><strong>産科領域</strong>：子宮による圧迫を避けるため体位（左側臥位）に注意が必要</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        急性ショック患者のベッドサイドトリアージ：細小→輸液、拡大・変動消失→輸液過剰リスク。救急・ICUでの体液管理指標。外傷では腹腔内出血や骨盤出血の間接所見として有用。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        IVC径単独よりも「呼吸変動（虚脱指数）」と組み合わせた評価が精度を上げる（D4.111参照）。大量三尖弁逆流があるとIVCが拡大するが右心不全による場合と同様に扱う。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        測定部位（RA合流部から0.5〜3cm）を守ること。遠すぎると下行肝静脈との合流部で過大評価になる。食道静脈瘤・門脈圧亢進症の患者ではIVCの解釈が通常とは異なる場合がある。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.111 -->
+<div class="item" id="d111">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.111</span>
+    <span class="item-title">IVC呼吸性変動（Collapsibility Index）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        IVCが「息を吸ったときどれだけ細くなるか」を評価します。息を吸うと胸の中が陰圧になり、血液が心臓に「吸い込まれる」のでIVCが細くなります。この「ペコッ」という細くなり方が50%以上あれば心臓は元気→右房圧は正常。ほとんど変化しない（ピンと張っている）なら、何かが心臓に負担をかけているサインです。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        IVC虚脱指数（Collapsibility Index, CI）：自発呼吸下での吸気による最大収縮率。<br>
+        <div class="formula">CI = (IVC最大径 − IVC最小径) / IVC最大径 × 100%</div>
+        基準：CI≥50%→右房圧正常（0〜5mmHg）、CI&lt;50%→右房圧上昇（≥10mmHg）と推定。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>自発呼吸下</strong>：吸気→胸腔内圧低下→右房への血液還流増加→IVC虚脱。</li>
+          <li><strong>Sniff test</strong>：「鼻すすり」動作でより明確な呼吸変動を誘発し評価精度を上げる。</li>
+          <li><strong>人工呼吸器（陽圧換気）下</strong>：吸気時に胸腔内圧が上昇→IVCが拡大する（逆転）。<br>→ 「Distensibility Index」を用いて評価：吸気時拡大率＞18%で輸液反応性ありと判断。</li>
+          <li><strong>心タンポナーデ</strong>：IVC著明拡大＋呼吸変動消失（CI&lt;50%）が典型的。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        輸液反応性予測（CI≥50%で輸液に反応しやすい）。心タンポナーデのスクリーニング（IVC拡大+変動消失）。肺塞栓（PE）：IVC拡大+RV拡大の組み合わせが高度PE示唆。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        IVCコラップスがない（&lt;50%）鑑別：心不全、心タンポナーデ、重症肺塞栓、過剰輸液。コラップスが正常（≥50%）でも容量不足とは限らない（交感神経緊張状態では正常化する場合も）。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        人工呼吸器装着患者では評価法が逆転する（Distensibility Index使用）。慢性右心不全患者は常にIVC拡大しており、急性変化の判断に追加指標が必要。腹部の圧迫・体位変化でIVC径は変化するため一定条件で計測すること。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.112 -->
+<div class="item" id="d112">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.112</span>
+    <span class="item-title">内頚静脈（IJV：Internal Jugular Vein）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        首の動脈（CCA）のすぐ外側にある太い静脈です。最大の特徴は「軽く押すだけでペチャンコに潰れる」こと。静脈は内圧が低いから、プローブの重さだけで潰れてしまうのです。この性質を活かして、ICUや救急で「太い点滴ライン（CVC）」を入れる際のガイドとして使います。動脈を間違えて刺すと大変なので、エコーで確認しながら安全に穿刺します。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        内頚静脈（IJV）：頚部で総頚動脈（CCA）の外側に位置する大静脈。頚部から脳・顔面の静脈血を上大静脈（SVC）を経由して右房へ還流する。右IJVは右房への解剖学的直線性に優れるため中心静脈穿刺（CVC）の第一選択。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>圧迫虚脱</strong>：低内圧のためプローブで軽く圧迫するだけで完全虚脱→CCAとの最重要鑑別点。</li>
+          <li><strong>呼吸変動</strong>：吸気（陰圧）で拡大、バルサルバ手技で著明拡大。</li>
+          <li><strong>CVC穿刺</strong>：リアルタイムエコーガイド下（短軸・長軸ビュー）での穿刺が標準。針先を常に視認することが動脈誤刺防止の鉄則。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        CVC挿入の安全性向上：エコーガイドにより動脈誤刺・血胸・気胸のリスクを著減。IJVは気胸リスクが鎖骨下静脈より低く救急・ICUで好まれる。IVCが観察困難な場合のショック評価代替指標にもなる。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        IJV vs CCA：①圧迫で虚脱（IJV）vs拍動して潰れない（CCA）、②カラードプラで動脈性波形がないことを確認、③短軸断面では楕円形（IJV）vs真円（CCA）。IJV vs 外頚静脈（EJV）：EJVは皮下に浅く位置し、総頚動脈の外側表在。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        過剰な頚部圧迫→迷走神経反射（血圧低下・徐脈）のリスク。穿刺時は短軸での位置確認後、長軸ビューで針先を追いながら進める。動脈誤刺時は圧迫止血で対応するが、高抗凝固状態では気管圧迫リスクあり。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GROUP 4: VALVE PATHOLOGY -->
+<div class="section-group-title">🩺 弁膜症・機能評価</div>
+
+<!-- D4.113 -->
+<div class="item" id="d113">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.113</span>
+    <span class="item-title">僧帽弁閉鎖不全症（MR：Mitral Regurgitation）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        僧帽弁が完全に閉まらず、血液が左室から左房へ「逆漏れ」する状態です。カラードプラでは収縮期に左室から左房へ向かう「噴水状の色のついた乱流（モザイクパターン）」として見えます。急性MR（乳頭筋断裂など）は突然の急性肺水腫・ショックを起こす緊急疾患です。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        僧帽弁の閉鎖不全により収縮期に左室→左房方向の逆流が生じる弁膜症。一次性（弁自体の異常）と二次性（LV拡大による弁輪拡大）に分類。カラードプラで収縮期モザイクジェットとして描出。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>カラードプラ</strong>：収縮期、左室→左房方向の乱流（モザイク・aliasing）。ジェット面積/左房面積比で重症度評価。</li>
+          <li><strong>急性MR原因</strong>：乳頭筋断裂（AMI後）、腱索断裂（MVP）、感染性心内膜炎（弁破壊）。</li>
+          <li><strong>慢性MR</strong>：代償性LV拡大→EF低下。LV容量負荷による拡張型変化。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        急性MRは突然発症の肺水腫・ショックの原因として心エコーで即時診断が必要。乳頭筋断裂はAMI後1〜5日で生じ、緊急手術の適応。POCUSでの発見が手術決定のトリガーになる。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        MR vs VSD（心室中隔欠損）：どちらも収縮期雑音だが、VSDは中隔を横切る左→右の色信号。MR vs AS：MRは収縮期・左房向き逆流、ASは収縮期・大動脈向き高速流（CWD使用）。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        カラードプラの「ゲイン」設定が過大だとアーチファクトが逆流に見える。入射角・Nyquist limitの設定が逆流の見え方に大きく影響。重症MRは偏心ジェット（Coanda効果）を呈し、ジェット面積が小さく見えて過小評価されることがある。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.114 -->
+<div class="item" id="d114">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.114</span>
+    <span class="item-title">大動脈弁閉鎖不全症（AR：Aortic Regurgitation）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        大動脈弁が完全に閉まらず、拡張期に大動脈から左室へ血液が逆流する状態です。カラードプラでは拡張期に大動脈→LVOTへ向かうモザイクジェットとして見えます。急性AR（大動脈解離合併）は超緊急疾患で、POCUS発見が手術決定を大きく左右します。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        大動脈弁閉鎖不全により拡張期に大動脈→左室方向の逆流が生じる弁膜症。PLAXでカラードプラを使い、拡張期のLVOT内モザイクジェットとして確認。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>急性AR原因</strong>：大動脈解離（A型）、感染性心内膜炎。慢性：大動脈弁二尖弁、リウマチ性、梅毒性。</li>
+          <li><strong>MV前尖フラッタ</strong>：AR逆流ジェットが僧帽弁前尖に当たり、Mモードで高周波振動（flutter）を示す→ARの間接所見。</li>
+          <li><strong>PHT（圧半減時間）</strong>：CWDのAR波形から計算。PHT&lt;200msec→重症ARの目安。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        大動脈解離A型にARが合併すると急性左心不全リスクが高く、緊急手術の決定材料。慢性ARの経過観察：LV拡大進行（LVEDD>70mm、LVESD>50mm）が手術適応の目安。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        AR vs MR：ARは拡張期の大動脈→左室方向（LVOT内）、MRは収縮期の左室→左房方向。ECG同期が鑑別に必須。AR vs PDA（動脈管開存）：どちらも連続性雑音だが、PDAはPA内に描出される。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        ARの色信号はLVOT内に見えるため、MVからのMRと混同しないよう位置（LVOT vs LA）で判別。重症急性ARは拡張末期LV圧上昇→MVの早期閉鎖（Mモード）を来す——これも重症ARの間接所見。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.115 -->
+<div class="item" id="d115">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.115</span>
+    <span class="item-title">大動脈弁狭窄症（AS：Aortic Stenosis）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        大動脈弁が硬くなって開きにくくなった状態です。心臓は狭い出口から血液を押し出すために猛烈な圧力（圧較差）をかけ続け、最終的にポンプ（左室）が疲弊します。エコーで弁の白く硬い石灰化が見え、連続波ドプラで血流速度（Vmax）を測れば重症度がひと目で分かります。4 m/sを超えたら重症です。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        大動脈弁の狭窄により左室-大動脈間に収縮期圧較差が生じる弁膜症。重症度：<br>
+        <div class="formula">Vmax: 軽症&lt;3m/s ｜ 中等症 3-4m/s ｜ 重症≥4m/s</div>
+        平均圧較差≥40mmHg、弁口面積（AVA）≤1.0cm²も重症の基準。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>石灰化</strong>：Bモードでの弁尖高輝度エコー（白い硬い弁）として描出。</li>
+          <li><strong>CWD計測</strong>：心尖部からサンプルラインを大動脈に向け、入射角&lt;20°でVmaxを計測。修正ベルヌーイ式：ΔP = 4×Vmax²。</li>
+          <li><strong>连続方程式</strong>：AVA = (LVOT面積 × LVOT VTI) / AV VTI（精密評価時）。</li>
+          <li><strong>二尖弁（BAV）</strong>：若年AS原因。PSAXで「ラグビーボール形」開口が特徴。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        三徴（失神・狭心症・心不全）が出現すれば平均余命2〜3年。TAVI（経カテーテル大動脈弁置換術）の適応評価に直結。POCUSでのスクリーニングは症状のある高齢患者全員に推奨される。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        AS vs HOCM（肥大型閉塞性心筋症）：どちらもCWDで高速流だが、HCMのサイン（Spade形波形）はAS（対称的なドーム形）と異なる。LF-LG AS（低流量・低圧較差AS）：EF低下例ではVmaxが低く「中等症」に見えるが真重症のことがある。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        CWDの入射角が20°以上になるとVmaxが過小評価→重症度の見落とし。複数窓（心尖・胸骨右縁・頚動脈）から最高速度を採用。不整脈（Af）では5〜10拍の平均値を使用。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.116 -->
+<div class="item" id="d116">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.116</span>
+    <span class="item-title">三尖弁逆流（TR）と右室収縮期圧（RVSP）推定</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        三尖弁の逆流ジェットの「速さ」を測ると、肺の血管の圧力（肺動脈圧）が分かります。蛇口から出る水の勢いで水圧が分かるのと同じ原理です。逆流速が速い（ジェットが強い）ほど、右室が高圧で血液を押し出しているということ＝肺動脈圧が高いということです。これで「肺高血圧症」を非侵襲的にスクリーニングできます。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        三尖弁逆流（TR）：収縮期に右室→右房へ逆流する弁膜症（生理的TRは健常者にも多い）。RVSP（右室収縮期圧）推定：
+        <div class="formula">RVSP = 4 × (TR Vmax)² + RAP</div>
+        ※ RAP（右房圧）はIVC径・変動から推定（0〜5, 8, または15mmHg）。RVSP ≒ 収縮期肺動脈圧（肺動脈弁異常がない場合）。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li><strong>簡易ベルヌーイ式</strong>：ΔP = 4V²（修正ベルヌーイ式）を三尖弁逆流に適用。</li>
+          <li>TR Vmax &gt; 2.8 m/s → RVSP &gt; 36 mmHg（RAP=8を仮定）→ 肺高血圧疑い。</li>
+          <li><strong>A4C・S4C断面</strong>：CWDサンプルラインをTR逆流ジェット方向に合わせ計測。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        肺高血圧症（PAH）の非侵襲的スクリーニング。急性肺塞栓：RV拡大+TR逆流速上昇→急性肺動脈圧上昇を確認。慢性肺疾患（COPD・IPF）の肺高血圧合併評価。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        RVSP推定の前提：肺動脈弁に狭窄がないこと（RVSP=sPAP）。TAPSEとの組み合わせ（RV-PA連関）：RVSP高値+TAPSE低値→右室不全・予後不良のサイン。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        TRが微量（軽度）で波形エンベロープが不完全な場合、Vmaxが不正確になる。CWD入射角がジェット方向とずれると過小評価。RAPの推定誤差がRVSP計算に累積されるため、IVC評価を先に行うこと。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.117 -->
+<div class="item" id="d117">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.117</span>
+    <span class="item-title">TAPSE（三尖弁輪収縮期移動距離）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        右室の「ポンプ力」を測る簡単な指標です。心臓が縮む時に三尖弁の輪（リング）が心尖部に向かってどれだけ動くかを測ります。A4Cでの弁輪にMモードを当てるだけで計測できる簡便さが魅力。正常は約16mm以上。これより小さいと右室が弱くなっているサインです。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        TAPSE（Tricuspid Annular Plane Systolic Excursion）：三尖弁輪の収縮期における心尖方向への移動距離。A4C断面で三尖弁輪（側壁側）にMモードを当て計測。正常値：≥17mm（≥16mmとする報告もあり）。<span class="abnormal-val">&lt;17mm→右室機能低下</span>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li>右室は縦方向（心基部→心尖方向）の収縮が主体→弁輪の心尖方向移動がポンプ機能を反映。</li>
+          <li>Mモード計測：A4Cで弁輪側壁部にMモードサンプルラインを水平に設定→収縮期偏位の距離を計測。</li>
+          <li>TAPSE&lt;17mm：右室機能低下（右心不全、肺塞栓、肺高血圧など）を示唆。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        急性肺塞栓の重症度評価（McConnell's sign + TAPSE低下）。肺高血圧症の右室予備能評価。心臓手術後・ICU患者の右室機能モニタリング。TAPSE/sPAP比：右室-肺動脈カップリングの指標（正常&gt;0.55mm/mmHg）。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        TAPSE vs EF：TAPSEは右室用（一平面・Mモード）、EF（シンプソン法）は左室用（二平面・2D）。右室の3D形状は複雑でEF計算が困難なためTAPSEが広く使われる。S'（組織ドプラ法による弁輪運動速度）もRV機能指標だが装置依存性が高い。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        Mモードラインが弁輪の中隔側（左側）にずれると過大評価になる。必ず側壁側に設定。右室ペーシング・LBBB・右室容量負荷では偽高値になる場合がある。A4C断面でのアプローチ角度（foreshortening）がTAPSEの精度に影響する。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D4.118 -->
+<div class="item" id="d118">
+  <div class="item-header" onclick="toggle(this)">
+    <span class="item-d4">D4.118</span>
+    <span class="item-title">EPSS（E-Point Septal Separation）</span>
+    <span class="item-chevron">▼</span>
+  </div>
+  <div class="item-body">
+    <div class="block">
+      <div class="block-label beginner">🔰 初学者向け説明</div>
+      <div class="block-content beginner">
+        「僧帽弁の開き方でLVの力が分かる」という逆転の発想の指標です。正常では僧帽弁が拡張期にパカッと大きく開き、中隔にぐいっと近づきます。左室が弱くなると、弁が十分に開けず、弁と中隔の間に大きな隙間（セパレーション）ができます。この隙間（EPSS）が7mmを超えたらEF低下（30%以下）を疑いましょう、という覚えやすいカットオフがあります。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label definition">📖 定義</div>
+      <div class="block-content definition">
+        EPSS（E-point Septal Separation）：僧帽弁のMモードにおけるE点（拡張早期最大開放点）と左室中隔との距離。PLAXで弁先端にMモードを設定して計測。正常：≤6mm。
+        <div class="formula">EPSS &gt; 7mm → EF &lt; 30% を示唆</div>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label mechanism">⚙️ メカニズム</div>
+      <div class="block-content mechanism">
+        <ul>
+          <li>LV機能低下→一回拍出量低下→拡張期LV内への血流量低下→MV開放力が弱まりE点が中隔に近づかない→EPSS増大。</li>
+          <li>E点：急速充満期（第一ピーク）。A点：心房収縮期（第二ピーク）。E-A間隔はLV弛緩能を反映。</li>
+          <li>MモードはPLAXで弁の先端を通るよう設定することが精度の鍵。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label clinical">🏥 臨床的意義</div>
+      <div class="block-content clinical">
+        LV収縮機能（EF）の迅速スクリーニングとして極めて有用。CXRや心電図より先にベッドサイドで1分でできる評価。ショック患者の心原性ショック鑑別（EPSS↑→収縮不全→心原性）。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label related">🔍 関連概念・鑑別</div>
+      <div class="block-content related">
+        EPSS vs EF（シンプソン法）：EPSSはスクリーニング指標（感度高・特異度中程度）、シンプソン法が定量的EF計算のゴールドスタンダード。MR・ARではEPSSが偽低値になる（代償性LV過収縮）。MS（僧帽弁狭窄症）ではMV自体の開放制限があるためEPSSの解釈が変わる。
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-label caution">⚠️ 注意点</div>
+      <div class="block-content caution">
+        MモードがMV先端でなく中間部を通ると過大評価。PLAXでMV先端が画面に来るよう深さ・角度を調整する。ARがある場合は拡張期にARジェットがMV前尖をフラッタさせるため誤判定に注意。中隔肥大（HCM・高血圧）でも見かけ上のEPSS増大を来す。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLAUDE SUPPLEMENT -->
+<div class="supplement">
+  <h2>💡 Claude 補足</h2>
+  <div class="supplement-item">
+    <strong>【D4.99 / 心臓4腔】</strong> RV/LV比の「正常は0.6以下」について：NotebookLM資料には「1を超えると右室拡大」とのみ記載されていますが、より精密には正常RV/LV比は0.6（または2/3）以下とされており、0.7〜1.0は「境界〜軽度拡大」として評価されます。POCUSでは「1以上＝拡大」の二値判定が現実的です。
+  </div>
+  <div class="supplement-item">
+    <strong>【D4.104 / 心タンポナーデ】</strong> 心タンポナーデの最初のエコーサインは「拡張期右室虚脱」です。右房→右室の順で虚脱が進みます。心嚢液量は少量（100mL以下）でも急性出血では容易にタンポナーデになり得る点は試験で頻出の重要概念です。
+  </div>
+  <div class="supplement-item">
+    <strong>【D4.111 / IVC呼吸変動】</strong> 人工呼吸器（陽圧換気）下では吸気時にIVCが「拡大」します（自発呼吸と逆転）。この場合は「Distensibility Index（膨張指数）＝(最大径−最小径)/最小径」を使い、18%以上で輸液反応性ありと判断します。自発呼吸とのモード違いは試験の最頻出ポイントの一つです。
+  </div>
+  <div class="supplement-item">
+    <strong>【D4.115 / AS重症度】</strong> 低流量・低圧較差AS（LF-LG AS）は重要な概念です。EFが低下していると心拍出量が低下し、狭窄が重症でもVmaxが低く「中等症」に誤分類されます。この場合はdobutamine負荷エコーや連続方程式によるAVA計算が必要です。
+  </div>
+  <div class="supplement-item">
+    <strong>【D4.117 / TAPSE正常値】</strong> 資料には「正常値は約23±7mm」と記載がありますが、最新のESCガイドライン（2023）では右室機能低下のカットオフは<strong>TAPSE &lt; 17mm</strong>が推奨されています。「23mm±7mm」は参考値として知っておき、実際の判断は17mmをカットオフとして使用してください。
+  </div>
+  <div class="supplement-item">
+    <strong>【D4.118 / EPSS vs EF】</strong> EPSSはMR・ARがある患者では偽低値になる（代償性収縮亢進でMVが大きく開く）ことに注意。重症弁膜症患者へのEPSS適用は慎重に。MS患者ではMV開放制限のためEPSSが偽高値になり「EF低下」と誤判断されます。
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p>参考文献：Hoppmann et al. <em>Point-of-Care Ultrasound</em> 2022 &nbsp;|&nbsp; D4.99–D4.118：心臓構造・生理・血管系に関するPOCUS評価項目</p>
+  <p style="margin-top:8px"><a href="../index.html">← POCUS-LOOP 目次に戻る</a></p>
+</footer>
+
+<script>
+function toggle(header) {
+  const item = header.parentElement;
+  item.classList.toggle('open');
+}
+// Open first item by default
+document.addEventListener('DOMContentLoaded', () => {
+  const first = document.querySelector('.item');
+  if (first) first.classList.add('open');
+});
+</script>
+</body>
+</html>

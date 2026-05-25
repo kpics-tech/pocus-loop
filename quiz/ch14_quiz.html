@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch14 クイズ：心臓 描出断面 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg2: #111827;
+    --bg3: #1a2236;
+    --card: #151e2e;
+    --border: #1e2d44;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --accent3: #34d399;
+    --accent4: #fb923c;
+    --accent5: #f472b6;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --beginner: #34d399;
+    --intermediate: #fb923c;
+    --advanced: #f472b6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,17,32,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .logo span { color: var(--text-muted); }
+  .back-link {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 3.5rem 1.5rem 2.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .chapter-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    max-width: 860px;
+    margin: 0 auto 2.5rem;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+  }
+  .stat-chip .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .dot-b { background: var(--beginner); }
+  .dot-i { background: var(--intermediate); }
+  .dot-a { background: var(--advanced); }
+
+  /* ── PROGRESS ── */
+  .progress-section {
+    max-width: 860px;
+    margin: 0 auto 2rem;
+    padding: 0 1.5rem;
+  }
+  .progress-bar-wrap {
+    background: var(--bg3);
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .level-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2.5rem 0 1.2rem;
+  }
+  .level-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+  }
+  .badge-b { background: rgba(52,211,153,0.15);  color: var(--beginner);     border: 1px solid rgba(52,211,153,0.3); }
+  .badge-i { background: rgba(251,146,60,0.15);  color: var(--intermediate); border: 1px solid rgba(251,146,60,0.3); }
+  .badge-a { background: rgba(244,114,182,0.15); color: var(--advanced);     border: 1px solid rgba(244,114,182,0.3); }
+  .level-header hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card.answered { border-color: rgba(56,189,248,0.25); }
+  .q-card.correct  { border-color: rgba(52,211,153,0.35); }
+  .q-card.wrong    { border-color: rgba(248,113,113,0.35); }
+
+  .q-top {
+    padding: 1.2rem 1.5rem 1rem;
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+  .q-tag {
+    font-size: 0.68rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: var(--bg3);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .q-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  /* ── CHOICES ── */
+  .choices {
+    padding: 0 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .choice-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    transition: all 0.15s;
+    line-height: 1.65;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(56,189,248,0.06);
+  }
+  .choice-btn:disabled { cursor: default; }
+  .choice-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+    min-width: 18px;
+  }
+  .choice-btn.correct-ans {
+    border-color: var(--accent3);
+    background: rgba(52,211,153,0.1);
+    color: #6ee7b7;
+  }
+  .choice-btn.correct-ans .choice-letter { color: var(--accent3); }
+  .choice-btn.wrong-ans {
+    border-color: #f87171;
+    background: rgba(248,113,113,0.08);
+    color: #fca5a5;
+  }
+  .choice-btn.wrong-ans .choice-letter { color: #f87171; }
+
+  /* ── EXPLANATION ── */
+  .explanation {
+    display: none;
+    margin: 0 1.5rem 1.2rem;
+    background: var(--bg3);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    font-size: 0.87rem;
+    line-height: 1.8;
+    color: var(--text);
+    border-left: 3px solid var(--accent);
+  }
+  .explanation.show { display: block; }
+  .explanation strong { color: #fff; }
+  .explanation .correct-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent3);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  /* ── REVEAL BTN ── */
+  .reveal-wrap {
+    padding: 0 1.5rem 1.2rem;
+  }
+  .reveal-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.15s;
+  }
+  .reveal-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── RESET BTN ── */
+  .reset-section {
+    text-align: center;
+    margin-top: 3rem;
+  }
+  .reset-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text-muted);
+    padding: 0.7rem 2rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── LINK ── */
+  .input-link {
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+  .input-link a {
+    color: var(--accent);
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+  .input-link a:hover { text-decoration: underline; }
+
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  footer a { color: var(--text-muted); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.7rem; }
+    .stats-bar { gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">POCUS<span>—</span>LOOP</div>
+  <a href="../index.html" class="back-link">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="chapter-badge">CH.14 QUIZ &nbsp;·&nbsp; D4.93 – D4.98</div>
+  <h1>心臓：描出断面</h1>
+  <p class="hero-sub">PLAX / PSAX / A4C / S4C / IVC縦断・横断 の6断面を問う問題集</p>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-chip"><div class="dot dot-b"></div>初級 7問</div>
+  <div class="stat-chip"><div class="dot dot-i"></div>中級 8問</div>
+  <div class="stat-chip"><div class="dot dot-a"></div>上級 5問</div>
+  <div class="stat-chip">計 20問</div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="progress-label">
+    <span id="progressText">0 / 20 問回答済み</span>
+    <span id="scoreText"></span>
+  </div>
+</div>
+
+<main>
+
+<!-- ══ 初級 ══ -->
+<div class="level-header">
+  <span class="level-badge badge-b">初級</span>
+  <hr>
+</div>
+
+<!-- Q1 -->
+<div class="q-card" data-ans="B">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q1</span>
+      <span class="q-tag">定義・プローブ位置</span>
+      <span class="q-tag" style="color:var(--beginner);">初級</span>
+    </div>
+    <div class="q-text">傍胸骨長軸像（PLAX）を描出する際、プローブマーカーはどの方向に向けるか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>患者の左肩</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>患者の右肩</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>患者の頭側</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>患者の右側（水平方向）</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：B — 患者の右肩</span>
+    PLAXではプローブを第3〜4肋間胸骨左縁に置き、マーカーを<strong>患者の右肩（右上）</strong>に向けることで心臓の長軸断面が得られる。これにより心室の長軸に沿った最大径の断面が描出される。左肩方向はPSAX（短軸像）のマーカー方向。
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="q-card" data-ans="C">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q2</span>
+      <span class="q-tag">断面の特徴</span>
+      <span class="q-tag" style="color:var(--beginner);">初級</span>
+    </div>
+    <div class="q-text">傍胸骨短軸像（PSAX）で左室はどのように描出されるか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>楕円形</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>三角形</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>円形（ドーナツ状）</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>D字型</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：C — 円形（ドーナツ状）</span>
+    正しく描出されたPSAXでは、左室は画面中央に<strong>きれいな円形（ドーナツ状）</strong>に描出される。D字型はPSAXでの所見だが、これは右室圧上昇による「異常所見」であり、正常では円形となる。
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="q-card" data-ans="A">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q3</span>
+      <span class="q-tag">プローブ操作</span>
+      <span class="q-tag" style="color:var(--beginner);">初級</span>
+    </div>
+    <div class="q-text">PLAXからPSAXを描出するには、プローブをどのように操作するか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>時計回りに約90度回転させる</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>反時計回りに約90度回転させる</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>プローブを心尖部へスライドさせる</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>剣状突起下へ移動させる</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：A — 時計回りに約90度回転</span>
+    PLAXの位置から<strong>時計回りに90度</strong>プローブを回転させ、マーカーを患者の左肩に向けることでPSAXが得られる。同一肋間から短軸に切り替えられるため、臨床上最もよく行われる操作の一つ。
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="q-card" data-ans="D">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q4</span>
+      <span class="q-tag">断面の定義</span>
+      <span class="q-tag" style="color:var(--beginner);">初級</span>
+    </div>
+    <div class="q-text">心尖四腔像（A4C）でプローブを置く位置として正しいのはどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>第3〜4肋間胸骨左縁</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>剣状突起下（心窩部）</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>第2肋間胸骨右縁</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>第5肋間前腋窩線付近（心尖拍動位）</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：D — 第5肋間前腋窩線付近（心尖拍動位）</span>
+    A4Cは<strong>第5肋間前腋窩線付近の心尖拍動位</strong>にプローブを置き、マーカーを右肩方向に向けて撮影する。第3〜4肋間胸骨左縁はPLAX/PSAXの位置。
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="q-card" data-ans="B">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q5</span>
+      <span class="q-tag">音響窓</span>
+      <span class="q-tag" style="color:var(--beginner);">初級</span>
+    </div>
+    <div class="q-text">心窩部四腔像（S4C）で心臓を観察する際に「音響窓」として機能する臓器はどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>脾臓</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>肝臓</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>腎臓</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>胃</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：B — 肝臓</span>
+    S4Cでは<strong>肝臓を音響窓</strong>として利用する。肝臓は超音波を通しやすい均一な組織であり、剣状突起下から肝臓越しに超音波を送ることで、肺のガスを避けて心臓を描出できる。脾臓は左上腹部アプローチ（LUPS）で使用される。
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="q-card" data-ans="C">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q6</span>
+      <span class="q-tag">IVC評価</span>
+      <span class="q-tag" style="color:var(--beginner);">初級</span>
+    </div>
+    <div class="q-text">IVC縦断像で右房圧が正常（約3 mmHg）と推定されるのはどの組み合わせか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>IVC径 > 2.1 cm かつ 虚脱 ≥ 50%</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>IVC径 > 2.1 cm かつ 虚脱 < 50%</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>IVC径 ≤ 2.1 cm かつ 虚脱 ≥ 50%</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>IVC径 ≤ 2.1 cm かつ 虚脱 < 50%</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：C</span>
+    ASE 2015ガイドラインに基づき、IVC径<strong>≤ 2.1 cm かつ 吸気時虚脱 ≥ 50%</strong>の場合、右房圧は正常（≈3 mmHg）と推定される。IVC径が2.1 cmを超えかつ虚脱が50%未満の場合は右房圧上昇（≈15 mmHg）を示す。
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="q-card" data-ans="A">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q7</span>
+      <span class="q-tag">IVC鑑別</span>
+      <span class="q-tag" style="color:var(--beginner);">初級</span>
+    </div>
+    <div class="q-text">IVC横断像において、脊椎に対するIVCの位置として正しいのはどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>脊椎の右側（画面左側）</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>脊椎の左側（画面右側）</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>脊椎の前方（画面上方）</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>脊椎と重なって見える</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：A — 脊椎の右側（画面左側）</span>
+    横断像では脊椎の<strong>右側（標準設定では画面左側）</strong>にIVC、左側に大動脈が並ぶ。大動脈と間違えやすいため、横断像でこの位置関係を確認するのがIVC-T断面の主な目的。
+  </div>
+</div>
+
+<!-- ══ 中級 ══ -->
+<div class="level-header">
+  <span class="level-badge badge-i">中級</span>
+  <hr>
+</div>
+
+<!-- Q8 -->
+<div class="q-card" data-ans="C">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q8</span>
+      <span class="q-tag">臨床応用</span>
+      <span class="q-tag" style="color:var(--intermediate);">中級</span>
+    </div>
+    <div class="q-text">PLAXで上行大動脈径を評価する場合、何 cm 以上を「拡大」と判断するか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>2.5 cm</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>3.0 cm</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>4.0 cm</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>5.0 cm</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：C — 4.0 cm</span>
+    PLAXで観察できる上行大動脈について、<strong>径 4 cm 以上</strong>を拡大とみなす（成人の正常上行大動脈径は約2.0〜3.7 cm）。5 cm 以上になると手術適応が考慮される。大動脈解離のフラップもPLAXで確認できる重要な所見。
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="q-card" data-ans="B">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q9</span>
+      <span class="q-tag">PSAX・臨床</span>
+      <span class="q-tag" style="color:var(--intermediate);">中級</span>
+    </div>
+    <div class="q-text">PSAXの乳頭筋レベルで左室が「D字型」に変形している場合、最も疑うべき病態はどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>左心不全</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>右室圧負荷（肺塞栓・肺高血圧）</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>心タンポナーデ</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>僧帽弁閉鎖不全症</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：B — 右室圧負荷</span>
+    <strong>D-shape（D字サイン）</strong>は右室圧が急激に上昇した際、右室容積拡大により心室中隔が左室側に偏位し、短軸像で左室が円形から「D字型」に変形する現象。急性肺塞栓や肺高血圧の重要な所見。PSAXで確認した後A4CでのRV/LV比評価と組み合わせて診断精度を高める。
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="q-card" data-ans="D">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q10</span>
+      <span class="q-tag">A4C・臨床</span>
+      <span class="q-tag" style="color:var(--intermediate);">中級</span>
+    </div>
+    <div class="q-text">A4Cで右室（RV）と左室（LV）の横径比（RV/LV）が「1.0を超える」場合、何を強く疑うべきか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>左心不全</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>高血圧性心疾患</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>心タンポナーデ</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>右室拡大（肺塞栓など）</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：D — 右室拡大（肺塞栓など）</span>
+    A4Cでの<strong>RV/LV横径比 ≥ 1.0</strong>は右室拡大を示し、特に急性肺塞栓の強力な所見となる。通常、右室は左室の約0.6倍程度が正常。PSAXのD-shapeと組み合わせることで診断感度が向上する。
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="q-card" data-ans="A">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q11</span>
+      <span class="q-tag">S4Cの適応</span>
+      <span class="q-tag" style="color:var(--intermediate);">中級</span>
+    </div>
+    <div class="q-text">心窩部四腔像（S4C）が特に有用な臨床状況として最も適切なのはどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>COPD患者での心嚢液評価</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>大動脈弁狭窄症の圧較差測定</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>心尖部血栓の評価</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>左室流出路（LVOT）径の計測</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：A — COPD患者での心嚢液評価</span>
+    S4Cは<strong>肺のガスが邪魔で胸部断面が困難なCOPD・肺気腫患者</strong>で特に重要な代替アプローチ。また心停止・CPR中も使用可能。心嚢液（タンポナーデ）評価に最も有用な断面のひとつでもある。大動脈弁圧較差やLVOT径の計測は通常A4C系断面やPLAXから行う。
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="q-card" data-ans="B">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q12</span>
+      <span class="q-tag">IVC測定</span>
+      <span class="q-tag" style="color:var(--intermediate);">中級</span>
+    </div>
+    <div class="q-text">IVC径を測定する正確な部位として正しいのはどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>右房とIVCの合流部そのもの</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>右房合流部から0.5〜3 cm末梢</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>腹部大動脈分岐部の高さ</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>横隔膜貫通部</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：B — 右房合流部から0.5〜3 cm末梢</span>
+    IVC径の測定は<strong>右房への合流部より0.5〜3 cm末梢（肝静脈合流部を含む領域）</strong>で行う。合流部直前では乱流が生じて測定が不正確になるため、やや末梢側で計測するのが標準的。
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="q-card" data-ans="C">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q13</span>
+      <span class="q-tag">鑑別・断面比較</span>
+      <span class="q-tag" style="color:var(--intermediate);">中級</span>
+    </div>
+    <div class="q-text">IVC縦断像で大動脈との鑑別点として正しいのはどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>IVCは壁が厚く、強い拍動がある</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>IVCは右心室に流入する</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>IVCは呼吸性変動があり吸気時に虚脱する</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>IVCは脊椎の左側に位置する</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：C — IVCは呼吸性変動あり・吸気時に虚脱</span>
+    IVCは<strong>吸気時に虚脱（萎縮）する</strong>呼吸性変動が特徴的。大動脈は呼吸性変動がなく強い収縮期拍動を示す。IVCは壁が薄く（大動脈は厚い）、脊椎の右側（大動脈は左側）に位置し、右房に流入する（正確には右房、左室に流出するのは大動脈）。
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="q-card" data-ans="D">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q14</span>
+      <span class="q-tag">PSAX・レベル</span>
+      <span class="q-tag" style="color:var(--intermediate);">中級</span>
+    </div>
+    <div class="q-text">FoCUS（重点超音波）でPSAXの標準観察レベルとして推奨されているのはどこか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>心基部レベル（大動脈弁レベル）</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>心尖部レベル</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>肺動脈弁レベル</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>乳頭筋レベル</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：D — 乳頭筋レベル</span>
+    FoCUSでは<strong>乳頭筋レベル</strong>のPSAXが標準観察レベルとして推奨される。2つの乳頭筋が均等に描出されることが良好な断面の目安。このレベルでは左室・右室の大きさ比較、D-shapeの評価、局所壁運動異常の評価が可能。心基部レベルでは大動脈弁の三尖弁葉が「魚口様」に観察できる。
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="q-card" data-ans="A">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q15</span>
+      <span class="q-tag">臨床シナリオ</span>
+      <span class="q-tag" style="color:var(--intermediate);">中級</span>
+    </div>
+    <div class="q-text">70歳男性。突然の呼吸困難で搬送。SpO₂ 85%。PLAXで右室が左室より大きく見える。次に確認すべき断面と所見の組み合わせとして最も適切なのはどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>PSAX（乳頭筋レベル）でD-shape を確認</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>S4Cで心嚢液の量を測定</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>IVC縦断像で虚脱率を測定</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>PLAX で大動脈弁の性状を確認</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：A — PSAX でD-shapeを確認</span>
+    PLAXで右室拡大を認めた場合、<strong>PSAXへの移行が最短かつ最も情報量が多い</strong>。D-shapeが確認されれば右室圧負荷（急性肺塞栓の可能性）が支持される。A4Cへ進んでMcConnell signも確認する流れが典型的なFoCUS手順。
+  </div>
+</div>
+
+<!-- ══ 上級 ══ -->
+<div class="level-header">
+  <span class="level-badge badge-a">上級</span>
+  <hr>
+</div>
+
+<!-- Q16 -->
+<div class="q-card" data-ans="B">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q16</span>
+      <span class="q-tag">臨床シナリオ</span>
+      <span class="q-tag" style="color:var(--advanced);">上級</span>
+    </div>
+    <div class="q-text">ICUで管理中の敗血症性ショック患者（PEEP 14 cmH₂O、人工呼吸器装着）。IVC縦断像でIVC径は2.4 cm、虚脱率10%だった。この評価の解釈として最も適切なのはどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>右房圧上昇と確定し輸液制限を行う</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>陽圧換気下では虚脱率の解釈が変わり、通常の基準値は適用しにくい</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>自発呼吸がないため評価は完全に無意味である</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>IVC径が2.1 cm以上なので輸液反応性は確実にない</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：B</span>
+    <strong>陽圧換気（機械的人工呼吸）下</strong>では、吸気時に胸腔内圧が上昇するためIVCが拡張傾向となり、通常の自発呼吸ベースの虚脱率基準（≥50%が正常）は直接適用できない。この場合はIVC径単独、またはEchoによるSV変化（呼吸性変動指数）、受動的下肢拳上テスト（PLR）との組み合わせで評価するのが適切。
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="q-card" data-ans="C">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q17</span>
+      <span class="q-tag">McConnell sign</span>
+      <span class="q-tag" style="color:var(--advanced);">上級</span>
+    </div>
+    <div class="q-text">McConnell signについて正しい記述はどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>PSAXで右室側壁が収縮せず心尖部のみ動く所見</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>A4Cで左室側壁収縮が低下する所見</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>A4Cで右室側壁収縮は保たれるが心尖部収縮が低下する所見</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>PLAXで右室が左室より大きく描出される所見</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：C</span>
+    <strong>McConnell sign</strong>は<strong>A4C断面</strong>で評価する所見で、急性肺塞栓に特徴的。右室側壁の収縮は比較的保たれる一方、<strong>右室心尖部の収縮が低下</strong>する（"apical sparing" of the RV）。特異度94%と高く、急性肺塞栓の強力な超音波所見。ただし右室梗塞でも類似所見が出ることがある。
+  </div>
+</div>
+
+<!-- Q18 -->
+<div class="q-card" data-ans="D">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q18</span>
+      <span class="q-tag">断面オリエンテーション</span>
+      <span class="q-tag" style="color:var(--advanced);">上級</span>
+    </div>
+    <div class="q-text">IVC横断像を描出する際、腹部エコーと循環器エコーで「プローブマーカーの画面対応」が異なる場合があることの意味として正しいのはどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>画像は常に同じになるため、臨床的影響はない</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>腹部エコー設定では画面左がプローブマーカー側だが、循環器設定では逆になる場合がある</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>IVCは必ず画面右側に映るため確認不要</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>装置設定によって画面上の左右が変わるため、IVCと大動脈の位置が逆に見える可能性がある</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：D</span>
+    超音波装置の<strong>オリエンテーション設定</strong>によって、プローブマーカー側が画面左（腹部エコー標準）か画面右（循環器エコー標準）かが異なる。腹部設定でIVC横断像を取ると、IVCが画面左・大動脈が画面右に映るのに対し、循環器設定では逆になることがある。施設の設定を確認した上で解釈することが重要。
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="q-card" data-ans="A">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q19</span>
+      <span class="q-tag">臨床シナリオ・総合</span>
+      <span class="q-tag" style="color:var(--advanced);">上級</span>
+    </div>
+    <div class="q-text">55歳女性、救急搬送。低血圧・頸静脈怒張・心音微弱。POCUSで以下の所見：S4Cで心嚢液あり、IVC縦断像でIVC拡張（2.8 cm）・虚脱なし。最も考えられる緊急診断と、次のステップとして正しい組み合わせはどれか？</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>心タンポナーデ → 心嚢穿刺（pericardiocentesis）を準備</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>肺塞栓 → 抗凝固療法開始</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>脱水性ショック → 急速輸液</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>敗血症性ショック → 血液培養・抗菌薬投与</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：A — 心タンポナーデ → 心嚢穿刺</span>
+    Beck三徴（低血圧・頸静脈怒張・心音微弱）＋POCUS所見（心嚢液＋IVC拡張・虚脱なし）は<strong>心タンポナーデ</strong>の典型像。IVC拡張（右房圧上昇）と心嚢液の組み合わせは心嚢穿刺の緊急適応。心嚢液はS4Cで右室拡張期虚脱の有無も確認する（タンポナーデ診断の要素）。
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="q-card" data-ans="C">
+  <div class="q-top">
+    <div class="q-meta">
+      <span class="q-num">Q20</span>
+      <span class="q-tag">断面選択の根拠</span>
+      <span class="q-tag" style="color:var(--advanced);">上級</span>
+    </div>
+    <div class="q-text">心停止患者に対して蘇生中のPOCUS評価において、最も実施しやすく推奨される断面はどれか？その理由も考慮せよ。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A')"><span class="choice-letter">A</span>A4C（心尖四腔像） — 心臓が最もよく見えるため</button>
+    <button class="choice-btn" onclick="answer(this,'B')"><span class="choice-letter">B</span>PLAX（傍胸骨長軸像） — 心嚢液が評価できるため</button>
+    <button class="choice-btn" onclick="answer(this,'C')"><span class="choice-letter">C</span>S4C（心窩部四腔像） — 胸部圧迫操作を妨げずに評価できるため</button>
+    <button class="choice-btn" onclick="answer(this,'D')"><span class="choice-letter">D</span>IVC縦断像 — 循環動態が即座に評価できるため</button>
+  </div>
+  <div class="explanation">
+    <span class="correct-label">✓ 正解：C — S4C</span>
+    心停止・CPR中は<strong>胸部へのアクセスが制限</strong>されるため、みぞおち（剣状突起下）からアプローチする<strong>S4C</strong>が推奨される。胸骨圧迫の中断を最小限にしながらパルスチェック時の短い時間（< 10秒）に心嚢液・心収縮の有無・PEA（無脈性電気活動）を評価できる。ACLS/AHAガイドラインでもPOCUS実施時のS4C優先が推奨されている。
+  </div>
+</div>
+
+<!-- Reset & Link -->
+<div class="reset-section">
+  <button class="reset-btn" onclick="resetAll()">🔄 すべてリセット</button>
+</div>
+<div class="input-link">
+  <a href="../input/ch14_input.html">📖 解説ページに戻る →</a>
+</div>
+
+</main>
+
+<footer>
+  <p>参考文献：Hoppmann et al. (2022) — The POCUS Atlas, D4.93–D4.98</p>
+  <p style="margin-top:0.3rem;">D4.93 PLAX &nbsp;|&nbsp; D4.94 PSAX &nbsp;|&nbsp; D4.95 A4C &nbsp;|&nbsp; D4.96 S4C &nbsp;|&nbsp; D4.97 IVC-L &nbsp;|&nbsp; D4.98 IVC-T</p>
+  <p style="margin-top:0.5rem;"><a href="../index.html">← POCUS-LOOP 目次へ</a></p>
+</footer>
+
+<script>
+let answered = 0;
+let correct = 0;
+const total = 20;
+
+function answer(btn, choice) {
+  const card = btn.closest('.q-card');
+  if (card.dataset.done) return;
+  card.dataset.done = '1';
+
+  const correctAns = card.dataset.ans;
+  const allBtns = card.querySelectorAll('.choice-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const choiceLetters = ['A','B','C','D'];
+  allBtns.forEach((b, i) => {
+    if (choiceLetters[i] === correctAns) b.classList.add('correct-ans');
+  });
+
+  if (choice !== correctAns) {
+    btn.classList.add('wrong-ans');
+    card.classList.add('wrong');
+  } else {
+    card.classList.add('correct');
+    correct++;
+  }
+
+  // Show explanation
+  const exp = card.querySelector('.explanation');
+  if (exp) exp.classList.add('show');
+
+  answered++;
+  card.classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.round((answered / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${answered} / ${total} 問回答済み`;
+  if (answered > 0) {
+    document.getElementById('scoreText').textContent = `正解率 ${Math.round((correct/answered)*100)}%`;
+  }
+}
+
+function resetAll() {
+  document.querySelectorAll('.q-card').forEach(card => {
+    delete card.dataset.done;
+    card.classList.remove('answered','correct','wrong');
+    card.querySelectorAll('.choice-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct-ans','wrong-ans');
+    });
+    const exp = card.querySelector('.explanation');
+    if (exp) exp.classList.remove('show');
+  });
+  answered = 0;
+  correct = 0;
+  updateProgress();
+  document.getElementById('scoreText').textContent = '';
+}
+</script>
+</body>
+</html>

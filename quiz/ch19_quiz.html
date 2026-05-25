@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch19 問題集 腹部：構造と病態 | POCUS—LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --surface2: #f0ece4;
+    --border: #e2dbd0;
+    --text: #1c1814;
+    --text-soft: #5a5248;
+    --text-muted: #9a9088;
+    --accent: #c45a1a;
+    --accent2: #2a6e52;
+    --accent3: #1a4a8a;
+    --accent4: #7a3a8a;
+    --correct: #1a7a40;
+    --correct-bg: #edfbf3;
+    --wrong: #b02020;
+    --wrong-bg: #fdf0f0;
+    --shadow: 0 2px 12px rgba(28,24,20,0.08);
+    --shadow-lg: 0 8px 32px rgba(28,24,20,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--text);
+    color: #f7f4ef;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: #f7f4ef;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .back-link {
+    font-size: 0.78rem;
+    color: #c8bfb0;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: #f7f4ef; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--text);
+    color: #f7f4ef;
+    padding: 2.5rem 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(42,110,82,0.2) 0%, transparent 70%);
+  }
+  .hero-inner { max-width: 800px; margin: 0 auto; position: relative; }
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(42,110,82,0.2);
+    border: 1px solid rgba(42,110,82,0.4);
+    border-radius: 4px;
+    padding: 0.25rem 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: #70c095;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+  .hero-sub { font-size: 0.85rem; color: #9a9088; margin-bottom: 1rem; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 1.5rem;
+    position: sticky;
+    top: 56px;
+    z-index: 99;
+    box-shadow: 0 2px 8px rgba(28,24,20,0.06);
+  }
+  .stats-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+  }
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .stat-val.correct { color: var(--correct); }
+  .stat-val.wrong { color: var(--wrong); }
+  .stat-val.total { color: var(--accent3); }
+
+  /* ── MAIN ── */
+  main { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── LEVEL HEADING ── */
+  .level-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2.5rem 0 1.25rem;
+  }
+  .level-heading:first-child { margin-top: 0; }
+  .level-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+  }
+  .badge-basic    { background: #e8f5ee; color: var(--accent2); border: 1px solid #b8dfc8; }
+  .badge-mid      { background: #e8f0f8; color: var(--accent3); border: 1px solid #b8cce8; }
+  .badge-advanced { background: #f4e8f8; color: var(--accent4); border: 1px solid #d8b8e8; }
+  .level-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .question-card:hover { box-shadow: var(--shadow-lg); }
+
+  .q-header {
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--surface2);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface2);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+  }
+  .q-tag {
+    font-size: 0.68rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .tag-organ { background: #fdf0e8; color: var(--accent); }
+  .tag-concept { background: #e8f0f8; color: var(--accent3); }
+  .tag-clinical { background: #e8f5ee; color: var(--accent2); }
+  .tag-artifact { background: #f4e8f8; color: var(--accent4); }
+
+  .q-text {
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  /* ── CHOICES ── */
+  .choices {
+    padding: 1rem 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .choice-btn {
+    width: 100%;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .choice-btn:hover:not(:disabled) {
+    background: #f0ece4;
+    border-color: var(--accent3);
+    transform: translateX(2px);
+  }
+  .choice-btn:disabled { cursor: default; }
+  .choice-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+  .choice-btn.correct-answer {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+  }
+  .choice-btn.correct-answer .choice-letter {
+    background: var(--correct);
+    color: #fff;
+    border-color: var(--correct);
+  }
+  .choice-btn.wrong-answer {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+  }
+  .choice-btn.wrong-answer .choice-letter {
+    background: var(--wrong);
+    color: #fff;
+    border-color: var(--wrong);
+  }
+  .choice-btn.dimmed { opacity: 0.5; }
+
+  /* ── EXPLANATION ── */
+  .explanation {
+    display: none;
+    padding: 1rem 1.5rem 1.25rem;
+    border-top: 1px solid var(--border);
+    background: linear-gradient(135deg, #fafaf8, #f5f2ed);
+  }
+  .explanation.show { display: block; }
+  .exp-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .exp-result {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  .exp-result.correct { background: var(--correct-bg); color: var(--correct); border: 1px solid #90d0a8; }
+  .exp-result.info { background: #e8f0f8; color: var(--accent3); border: 1px solid #b8cce8; }
+  .exp-title { font-size: 0.8rem; font-weight: 700; color: var(--text-soft); }
+  .exp-body { font-size: 0.83rem; color: var(--text); line-height: 1.8; }
+  .exp-body strong { color: var(--accent3); }
+  .exp-body ul { padding-left: 1.2rem; margin-top: 0.4rem; }
+  .exp-body li { margin-bottom: 0.25rem; }
+
+  .reveal-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 0.45rem 1rem;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    margin: 0 1.5rem 1rem;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .reveal-btn:hover { background: var(--surface2); border-color: var(--accent3); color: var(--accent3); }
+  .reveal-btn.hidden-btn { display: none; }
+
+  /* ── SCORE PANEL ── */
+  .score-panel {
+    background: var(--text);
+    color: #f7f4ef;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+  .score-panel h2 { font-family: 'Fraunces', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .score-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 3rem;
+    font-weight: 600;
+    color: #70c095;
+    line-height: 1;
+    margin: 1rem 0 0.5rem;
+  }
+  .score-sub { font-size: 0.82rem; color: #9a9088; margin-bottom: 1.5rem; }
+  .score-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .score-btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .score-btn:hover { opacity: 0.85; }
+  .score-btn-primary { background: var(--accent); color: #fff; border: none; }
+  .score-btn-secondary { background: rgba(255,255,255,0.1); color: #f7f4ef; border: 1px solid rgba(255,255,255,0.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: #6a6058;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    line-height: 2;
+  }
+
+  .value-chip {
+    display: inline-block;
+    background: #e8f0f8;
+    border: 1px solid #b8cce8;
+    border-radius: 3px;
+    padding: 0.05rem 0.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent3);
+    font-weight: 600;
+    margin: 0 0.1rem;
+  }
+
+  @media (max-width: 600px) {
+    main { padding: 1.5rem 1rem 3rem; }
+    .q-header { padding: 1rem; }
+    .choices { padding: 0.75rem 1rem; }
+    .explanation { padding: 0.75rem 1rem 1rem; }
+    .reveal-btn { margin: 0 1rem 0.75rem; }
+    .stats-inner { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+  <a class="back-link" href="../index.html">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="chapter-badge">CH.19 QUIZ &nbsp;|&nbsp; D4.166–D4.190</div>
+    <h1>腹部：構造と病態 — 問題集</h1>
+    <p class="hero-sub">Abdominal Structures and Pathology | 全30問・3難易度</p>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">📝 全問数 <span class="stat-val total" id="totalCount">30</span></div>
+    <div class="stat">✅ 正解 <span class="stat-val correct" id="correctCount">0</span></div>
+    <div class="stat">❌ 不正解 <span class="stat-val wrong" id="wrongCount">0</span></div>
+    <div class="stat">📊 正答率 <span class="stat-val" id="pctCount" style="color:var(--accent3)">—</span></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════
+     初級 SECTION
+══════════════════════════════════ -->
+<div class="level-heading">
+  <span class="level-badge badge-basic">初級 BASIC</span>
+  <div class="level-line"></div>
+</div>
+
+<!-- Q1 -->
+<div class="question-card" data-answer="B">
+  <div class="q-header">
+    <div class="q-meta">
+      <span class="q-num">Q01</span>
+      <span class="q-tag tag-organ">胆嚢・解剖</span>
+    </div>
+    <div class="q-text">正常な胆嚢の壁厚として正しい値はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 1 mm 以下</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 3 mm 以下</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 5 mm 以下</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 7 mm 以下</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 B</span><span class="exp-title">胆嚢壁厚の正常値</span></div>
+    <div class="exp-body">正常な胆嚢壁の厚さは <strong>3 mm 以下</strong>（小児では 1〜3 mm）。壁厚が <strong>4 mm を超える</strong> 場合は急性胆嚢炎の診断基準の一つとなる。食後・低アルブミン血症・心不全・肝炎でも続発性壁肥厚が生じるため、Murphy sign や結石の有無と組み合わせて評価することが重要。</div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="question-card" data-answer="C">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q02</span><span class="q-tag tag-organ">胆嚢・解剖</span></div>
+    <div class="q-text">胆嚢の解剖学的区分として誤っているものはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 底部（fundus）</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 体部（body）</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 峡部（isthmus）</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 頸部（neck）</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 C</span><span class="exp-title">胆嚢の区分</span></div>
+    <div class="exp-body">胆嚢は <strong>底部・体部・頸部</strong> の3部位に区分される。「峡部」は胆嚢の区分には含まれない（甲状腺や他の臓器の用語）。頸部は肝門部で結合組織に固定されており、胆石が嵌頓しやすい部位でもある。</div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="question-card" data-answer="A">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q03</span><span class="q-tag tag-concept">超音波物理</span></div>
+    <div class="q-text">超音波画像で胆嚢の内腔が「無エコー（黒）」に見える主な理由はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 胆汁は液体であり、音波をほぼ反射せずに通過させるため</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 胆嚢壁が音波を完全に吸収するため</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 胆嚢が空気で満たされているため</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 胆嚢が後腹膜に位置しているため</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 A</span><span class="exp-title">液体の超音波特性</span></div>
+    <div class="exp-body"><strong>液体は音波を内部でほとんど反射せず透過させる</strong>ため、無エコー（黒）に描出される。これは超音波物理の基本原則。逆に空気・ガスは音波を強反射するため「高エコー＋後方音響陰影」となる。胆嚢の位置（後腹膜ではなく腹腔内）は無関係。</div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="question-card" data-answer="D">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q04</span><span class="q-tag tag-organ">腎臓・解剖</span></div>
+    <div class="q-text">腎臓の正常長径として最も適切な範囲はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 5〜7 cm</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 7〜9 cm</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 8〜11 cm</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 9〜12 cm</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 D</span><span class="exp-title">腎臓の正常サイズ</span></div>
+    <div class="exp-body">腎臓の正常長径は <strong>9〜12 cm</strong>、横径は 4〜5 cm。日本人の平均は男性約 11.2 cm、女性約 10.7 cm。長径が 9 cm 未満の場合は「腎萎縮」を疑い、慢性腎臓病の評価につながる。</div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="question-card" data-answer="B">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q05</span><span class="q-tag tag-organ">腎臓・CEC</span></div>
+    <div class="q-text">腎臓の中央複合エコー（CEC）を構成する主要な構造として正しい組み合わせはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 腎皮質・腎髄質・糸球体</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 腎盂・脂肪・血管・リンパ管</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 尿管・副腎・腹部大動脈</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 腎皮質・腎盂・腎周囲筋膜</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 B</span><span class="exp-title">CECの構成</span></div>
+    <div class="exp-body">CEC は <strong>腎盂・腎杯・脂肪・血管・リンパ管・神経</strong> から構成され、エコー上は高輝度（白）に見える。周囲の腎実質（皮質・髄質）は中〜低エコーで、両者のコントラストが腎臓を特徴的に見せる。水腎症ではCEC内に無エコー域（拡張した腎盂・腎杯）が出現する。</div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="question-card" data-answer="A">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q06</span><span class="q-tag tag-organ">モリソン窩</span></div>
+    <div class="q-text">モリソン窩（Morison's pouch）として正しい記述はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 肝臓と右腎の間の解剖学的スペースで、仰臥位で液体が最初に溜まりやすい</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 脾臓と左腎の間のスペースである</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 肝臓と横隔膜の間のスペースである</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 膀胱と直腸の間のスペースである</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 A</span><span class="exp-title">モリソン窩の定義</span></div>
+    <div class="exp-body">モリソン窩は <strong>肝臓と右腎の間（肝腎境界）</strong>。仰臥位において腹腔内で最も低い位置の一つであり、少量（約100mL以上）の液体でも最初に溜まりやすい。FAST検査の最重要評価点。B は脾腎境界（脾周囲）、C は右横隔膜下腔、D は女性のダグラス窩（直腸子宮窩）や男性の直腸膀胱窩。</div>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="question-card" data-answer="C">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q07</span><span class="q-tag tag-concept">腹水</span></div>
+    <div class="q-text">腹水の原因として最も頻度が高いものはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 膵炎</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 心不全</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 肝硬変</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 腎不全</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 C</span><span class="exp-title">腹水の原因</span></div>
+    <div class="exp-body">腹水原因の約 <strong>84%</strong> が肝硬変（自発性細菌性腹膜炎を含む）。残りは心不全・腎不全・膵炎・腹膜播種など。超音波では無エコー域として描出されるが、画像だけでは腹水と腹腔内出血の区別は困難であり、病歴・検査値・穿刺液所見を合わせて判断する。</div>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="question-card" data-answer="B">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q08</span><span class="q-tag tag-organ">胆石症</span></div>
+    <div class="q-text">胆石症の超音波「三徴」として正しい組み合わせはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 高エコー・後方エコー増強・体位変換で固定</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 高エコー・後方音響陰影・体位変換で移動</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 無エコー・後方音響陰影・壁への固着</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 低エコー・コメットテールサイン・体位変換で移動</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 B</span><span class="exp-title">胆石症の超音波三徴</span></div>
+    <div class="exp-body">胆石の超音波三徴：① <strong>高エコー（白い強反射）</strong>、② <strong>後方音響陰影（黒い影）</strong>、③ <strong>体位変換で移動</strong>（重力に従って動く）。これらが揃えば胆石と診断できる。胆嚢ポリープは壁に固着して動かず陰影もない。胆泥は高エコーだが陰影は不明瞭で体位変換でゆっくり流動する。</div>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="question-card" data-answer="D">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q09</span><span class="q-tag tag-organ">脾臓</span></div>
+    <div class="q-text">脾臓の超音波的役割として特に重要なものはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 右腎を映すための音響窓となる</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 胆嚢を映すための音響窓となる</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 心臓を映すための音響窓となる</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 左腎を映すための音響窓となる</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 D</span><span class="exp-title">脾臓の音響窓としての役割</span></div>
+    <div class="exp-body">脾臓は <strong>左腎を観察するための音響窓</strong> として極めて重要。左後腋窩線にプローブを当て、脾臓越しに左腎を描出する。右腎は肝臓を音響窓として使用する。脾臓と左腎の間の液体貯留（脾周囲）評価もFASTの重要な評価点。</div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="question-card" data-answer="A">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q10</span><span class="q-tag tag-concept">水腎症</span></div>
+    <div class="q-text">水腎症の超音波所見として正しいものはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> CEC内に無エコーの拡張領域が出現する</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> CEC全体が高エコーに変化する</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 腎皮質に高エコーの点状像が出現する</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 腎臓の長径が著明に短縮する</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 A</span><span class="exp-title">水腎症の所見</span></div>
+    <div class="exp-body">水腎症では尿路閉塞により腎盂・腎杯が尿で拡張し、<strong>CEC内に無エコー（黒）の拡張領域</strong>が出現する。重症（高度）になると腎実質（皮質）の菲薄化も伴う。腎皮質の高エコー点状像は腎結石の所見（音響陰影を伴う）、CEC高エコーは正常所見。</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     中級 SECTION
+══════════════════════════════════ -->
+<div class="level-heading">
+  <span class="level-badge badge-mid">中級 INTERMEDIATE</span>
+  <div class="level-line"></div>
+</div>
+
+<!-- Q11 -->
+<div class="question-card" data-answer="C">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q11</span><span class="q-tag tag-artifact">アーチファクト</span></div>
+    <div class="q-text">胆嚢内腔に「十二指腸ガスのエコーが映り込む」アーチファクトとして正しいものはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 多重反射（reverberation）</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> スライス幅アーチファクト</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> サイドローブ（side lobe）</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> ミラーアーチファクト</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 C</span><span class="exp-title">サイドローブアーチファクト</span></div>
+    <div class="exp-body"><strong>サイドローブ</strong>は主ビーム外の副ビームが十二指腸や腸管ガスのエコーを拾い、本来は無エコーであるはずの胆嚢内腔に「汚れ」として描出するアーチファクト。多重反射は体表近傍の縦縞模様（前壁付近）。スライス幅アーチファクトは胆嚢外の構造物が内腔に映る現象。角度を変えて再確認することで真のエコーか鑑別できる。</div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="question-card" data-answer="D">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q12</span><span class="q-tag tag-concept">FAST</span></div>
+    <div class="q-text">FAST（迅速簡易超音波検査）の標準的な4評価点として正しい組み合わせはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 心窩部・右腸骨窩・左腸骨窩・恥骨上部</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 右上腹部・左上腹部・骨盤・肺野</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 心窩部・右上腹部・左上腹部・肺野</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 心窩部・右上腹部（モリソン窩）・左上腹部（脾周囲）・下腹部（骨盤腔）</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 D</span><span class="exp-title">FASTの4評価点</span></div>
+    <div class="exp-body">FASTは① <strong>心窩部（心嚢液評価）</strong>、② <strong>右上腹部・モリソン窩（肝腎境界）</strong>、③ <strong>左上腹部・脾周囲（脾腎境界・横隔膜下）</strong>、④ <strong>下腹部・骨盤腔（膀胱後方のダグラス窩）</strong> の4点を評価する。肺野はE-FAST（拡大版FAST）で追加評価される項目であり、標準FASTには含まれない。</div>
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="question-card" data-answer="B">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q13</span><span class="q-tag tag-concept">腹腔内出血</span></div>
+    <div class="q-text">腹腔内出血のFAST検出感度について正しい記述はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 常に100%の感度があるため、陰性なら出血を除外できる</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 受傷直後や少量出血（200mL以下）では検出困難なことがある</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 凝固した血腫は無エコーになるため検出が容易である</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> FAST陰性なら必ずCT検査は不要である</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 B</span><span class="exp-title">FASTの限界</span></div>
+    <div class="exp-body">FASTの感度は60〜100%と幅があり、<strong>受傷直後（6時間以内）や少量（200mL以下）では検出困難</strong>。Repeated FASTで検出率は1回目31.1%→2回目72.1%に向上する。凝固血腫は等〜高エコーとなり偽陰性の原因になる（C は誤り）。FAST陰性でも出血を除外できず、疑わしい場合はCTへ移行する。</div>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="question-card" data-answer="A">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q14</span><span class="q-tag tag-organ">Murphy sign</span></div>
+    <div class="q-text">Sonographic Murphy signについて正しい記述はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 超音波プローブで胆嚢を直視しながら圧迫するため、通常の触診より正確に評価できる</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 全ての急性胆嚢炎患者で陽性となる</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 鎮痛剤投与後でも感度は変わらない</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 胆石がない場合は絶対に陽性にならない</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 A</span><span class="exp-title">Sonographic Murphy signの特性</span></div>
+    <div class="exp-body">Sonographic Murphy signは<strong>胆嚢を超音波で直視しながら直上を圧迫できる</strong>ため、触診的Murphy signより正確な評価が可能。しかし全例で陽性とはならず（偽陰性あり）、鎮痛剤投与後や高齢者・意識障害では感度が著しく低下する。無石胆嚢炎でもMurphy sign 陽性になりうる（D は誤り）。</div>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="question-card" data-answer="C">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q15</span><span class="q-tag tag-concept">水腎症・分類</span></div>
+    <div class="q-text">水腎症「高度（severe）」の超音波所見として正しいものはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 腎盂のみの軽度拡張</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 腎盂と一部の腎杯の拡張</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 腎盂・腎杯の著明拡張と腎実質の菲薄化</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> CECの消失のみで腎実質は正常</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 C</span><span class="exp-title">水腎症の重症度分類</span></div>
+    <div class="exp-body">水腎症は3段階：<br>・<strong>軽度</strong>：腎盂のみの軽度拡張<br>・<strong>中等度</strong>：腎盂＋全腎杯の拡張<br>・<strong>高度</strong>：腎盂・腎杯の著明拡張 ＋ <strong>腎実質の菲薄化</strong>（腎機能障害リスク）<br>高度水腎症では緊急ドレナージの適応評価が必要。</div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="question-card" data-answer="D">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q16</span><span class="q-tag tag-concept">胆石・鑑別</span></div>
+    <div class="q-text">胆石と胆嚢ポリープの超音波的鑑別として最も重要な所見はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> エコー輝度の高低</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> サイズの大小</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 胆嚢腫大の有無</span></button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 体位変換での移動性と後方音響陰影の有無</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 D</span><span class="exp-title">胆石 vs ポリープの鑑別</span></div>
+    <div class="exp-body">鑑別の鍵は① <strong>体位変換での移動</strong>（結石は重力で動く、ポリープは壁に固着して動かない）、② <strong>後方音響陰影の有無</strong>（結石あり、ポリープなし）。エコー輝度は両者ともに高エコーを呈しうるため鑑別の決め手にはならない。</div>
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="question-card" data-answer="B">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q17</span><span class="q-tag tag-artifact">twinkleサイン</span></div>
+    <div class="q-text">twinkle artifact（twinkleサイン）について正しい記述はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> Bモードで観察される結石固有のアーチファクトである</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> カラードプラで結石後方に色彩アーチファクトが出現し、結石確認の感度を高める</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 水腎症の診断に特異的なサインである</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 装置設定に影響されず常に一定の感度がある</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 B</span><span class="exp-title">twinkle artifactの性質</span></div>
+    <div class="exp-body">twinkleサインは<strong>カラードプラ使用時に結石後方に出現する色彩アーチファクト</strong>。結石表面の微細な凹凸で音波が複雑に反射し、装置が「動き（血流）」と誤認して色を表示する現象。結石確認の感度向上に役立つが、装置のPRF設定やカラーゲインにより出やすさが変わり（D は誤り）、陰性でも結石を除外できない。Bモード（Aは誤り）ではなくカラードプラで見られる。</div>
+  </div>
+</div>
+
+<!-- Q18 -->
+<div class="question-card" data-answer="C">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q18</span><span class="q-tag tag-concept">腎臓・左腎描出</span></div>
+    <div class="q-text">左腎の超音波描出で特に注意すべき事項はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 右腎より低い位置にあるため、低めの肋間からアプローチする</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 肝臓を音響窓として利用する</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 脾臓より背側かつ頭側にあるため、プローブを背側に深く押し込む</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 右腎と全く同じ方法で描出できる</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 C</span><span class="exp-title">左腎描出の注意点</span></div>
+    <div class="exp-body">左腎は脾臓より<strong>背側かつ頭側</strong>に位置するため、プローブをベッド方向（背側）に深く押し込むように当てる必要がある。右腎より約1椎体分（約1cm）頭側のため、より高い肋間からアプローチする（A は誤り）。音響窓は脾臓を使用する（肝臓は右側のため B は誤り）。</div>
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="question-card" data-answer="A">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q19</span><span class="q-tag tag-organ">急性胆嚢炎</span></div>
+    <div class="q-text">急性胆嚢炎の超音波診断基準として正しい胆嚢サイズの閾値はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 長径 &gt;8 cm かつ短径 &gt;4 cm</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 長径 &gt;6 cm かつ短径 &gt;2 cm</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 長径 &gt;10 cm かつ短径 &gt;5 cm</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 長径 &gt;5 cm かつ短径 &gt;3 cm</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 A</span><span class="exp-title">急性胆嚢炎の診断基準値</span></div>
+    <div class="exp-body">急性胆嚢炎の超音波診断基準：<br>・胆嚢腫大：<strong>長径 &gt;8 cm、短径 &gt;4 cm</strong><br>・壁肥厚：&gt;4 mm<br>・胆嚢結石の存在<br>・Sonographic Murphy sign 陽性<br>・胆嚢周囲液体貯留<br>正常胆嚢は長径 6〜8 cm、短径 2〜3 cm のため、これらの閾値が異常の判断基準となる。</div>
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="question-card" data-answer="D">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q20</span><span class="q-tag tag-concept">腎盂傍嚢胞</span></div>
+    <div class="q-text">腎盂傍嚢胞と水腎症の鑑別において最も重要な超音波所見はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> エコー輝度の差異</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 腎臓のサイズ</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 後方音響陰影の有無</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 腎盂との連続性の有無</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 D</span><span class="exp-title">腎盂傍嚢胞 vs 水腎症</span></div>
+    <div class="exp-body"><strong>腎盂との連続性</strong>が鑑別の鍵。水腎症では拡張した腎盂・腎杯は互いに連続する（コミュニケートする）無エコー域として見える。腎盂傍嚢胞はCEC内に位置するが腎盂との連続性がなく独立した球形の無エコー域で、通常は病的意義なし。両者ともにCEC内の無エコーとして映るためエコー輝度やサイズでは鑑別困難。</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     上級 SECTION
+══════════════════════════════════ -->
+<div class="level-heading">
+  <span class="level-badge badge-advanced">上級 ADVANCED</span>
+  <div class="level-line"></div>
+</div>
+
+<!-- Q21 -->
+<div class="question-card" data-answer="C">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q21</span><span class="q-tag tag-clinical">臨床シナリオ</span></div>
+    <div class="q-text">67歳男性、交通事故後に救急搬送。血圧82/50 mmHg、腹部全体に圧痛あり。FAST施行したところモリソン窩に幅1.5 cmの無エコー域を認めた。このデータから推定される腹腔内出血量として最も近いものはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 約100 mL</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 約500 mL</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 約2,000 mL</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 約5,000 mL</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 C</span><span class="exp-title">液体厚からの出血量推定</span></div>
+    <div class="exp-body">液体貯留厚と出血量の目安：右横隔膜下 <strong>0.5 cm → 約1,000 mL、2.0 cm → 約3,000 mL</strong>。本例のモリソン窩1.5 cmは約2,000 mLに対応する（C が最も近い）。ショックバイタル（BP 82/50）と合わせて大量出血・緊急手術適応と判断する。FASTは量の正確な測定ではなく迅速な存在診断に使う点を押さえておく。</div>
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="question-card" data-answer="B">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q22</span><span class="q-tag tag-clinical">臨床シナリオ</span></div>
+    <div class="q-text">32歳女性、突然の右下腹部痛で来院。最終月経から6週。超音波でダグラス窩に無エコー域を認め、子宮腔内に胎嚢を認めない。最も疑うべき診断はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 急性虫垂炎</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 子宮外妊娠（異所性妊娠）破裂</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 急性胆嚢炎</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 腎結石による疝痛</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 B</span><span class="exp-title">子宮外妊娠（非外傷性腹腔内出血）</span></div>
+    <div class="exp-body">妊娠可能年齢の女性、最終月経から6週（妊娠週数が一致）、子宮腔内に胎嚢を認めない、ダグラス窩の無エコー域（腹腔内液体）→ <strong>子宮外妊娠破裂</strong> を強く疑う。生命を脅かす非外傷性腹腔内出血の代表的原因。βhCGの緊急測定と婦人科コンサルトが必須。FASTは非外傷性の腹腔内出血評価にも有用。</div>
+  </div>
+</div>
+
+<!-- Q23 -->
+<div class="question-card" data-answer="A">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q23</span><span class="q-tag tag-clinical">臨床シナリオ</span></div>
+    <div class="q-text">54歳男性、右背部痛・肉眼的血尿で来院。超音波で右腎のCEC内に直径0.8 cmの高エコー点状像と後方音響陰影を認め、右腎の軽度水腎症を認めた。最も適切な対応はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 尿管結石による水腎症と診断し、疼痛管理・水分補給と専門科紹介を行う</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 水腎症がないため尿管結石を除外する</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 腎盂傍嚢胞と診断して経過観察のみ行う</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 超音波で結石が見えないため他の疾患を疑う</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 A</span><span class="exp-title">尿管結石の臨床対応</span></div>
+    <div class="exp-body">高エコー点状像＋後方音響陰影 = <strong>腎結石の超音波三徴</strong>、軽度水腎症 = 尿管閉塞の間接証拠、右背部痛＋血尿 = 典型的な尿管結石の症状。これらが揃えば尿管結石と診断し疼痛管理・輸液・専門科（泌尿器科）紹介が適切。B：水腎症は発症早期・脱水時は出現しないが本例では認めている。C：腎盂傍嚢胞には音響陰影がない。D：本例では結石所見が超音波で確認されている。</div>
+  </div>
+</div>
+
+<!-- Q24 -->
+<div class="question-card" data-answer="D">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q24</span><span class="q-tag tag-clinical">臨床シナリオ</span></div>
+    <div class="q-text">72歳男性、ICU管理中の重症肺炎患者。発熱が持続し右上腹部不快感あり。超音波で胆嚢長径9 cm・壁厚5 mm・胆嚢周囲に液体を認める。胆石は描出されない。最も疑うべき診断はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 胆石症（無症候性）</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 胆嚢ポリープ</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 低アルブミン血症による続発性壁肥厚</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 無石胆嚢炎（acalculous cholecystitis）</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 D</span><span class="exp-title">無石胆嚢炎</span></div>
+    <div class="exp-body"><strong>無石胆嚢炎</strong>はICU管理中の重症患者・長期絶食・外傷・術後などに発症する胆石なしの急性胆嚢炎。胆嚢腫大（&gt;8cm）、壁肥厚（&gt;4mm）、胆嚢周囲液体、壁の輝度不均一などが所見。石がないからといって急性胆嚢炎を除外できない点が重要。低アルブミン血症による壁肥厚（C）は胆嚢腫大・周囲液体を伴わない単純な壁肥厚であり、発熱・腹部症状との総合で鑑別する。</div>
+  </div>
+</div>
+
+<!-- Q25 -->
+<div class="question-card" data-answer="B">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q25</span><span class="q-tag tag-clinical">臨床シナリオ</span></div>
+    <div class="q-text">28歳妊娠23週の女性、右腰背部痛で来院。超音波で右腎に中等度水腎症を認める。左腎は正常。最も適切な対応はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 両側に水腎症がないため尿管結石を除外する</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 生理的水腎症と病的水腎症（尿管結石など）の鑑別を行い、症状・尿検査・専門科との連携で判断する</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 妊婦の水腎症は必ず生理的なものであり治療不要</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 水腎症の程度にかかわらず即座に緊急ドレナージを行う</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 B</span><span class="exp-title">妊婦の水腎症</span></div>
+    <div class="exp-body">妊婦では<strong>プロゲステロンによる平滑筋弛緩</strong>と<strong>子宮による尿管圧迫</strong>により生理的水腎症が多発する（特に右側）。しかし尿管結石などの病的原因も否定できないため、症状の性質・尿検査（血尿・感染所見）・疼痛の増悪パターン・健側との比較などで総合的に判断する。全例で緊急ドレナージは不要（D は誤り）。</div>
+  </div>
+</div>
+
+<!-- Q26 -->
+<div class="question-card" data-answer="C">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q26</span><span class="q-tag tag-artifact">アーチファクト・鑑別</span></div>
+    <div class="q-text">胆嚢内腔に高エコー域を認めたが、コメットテールサインを伴う「壁から突出する固定した高エコー」であった。最も考えられる病態はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 胆石症</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 胆嚢ポリープ（コレステロールポリープ）</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 胆嚢腺筋腫症（RASの微細石灰化）</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 胆嚢癌</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 C</span><span class="exp-title">コメットテールサインと胆嚢腺筋腫症</span></div>
+    <div class="exp-body"><strong>コメットテールサイン</strong>（V字形に尾を引く反響アーチファクト）は<strong>胆嚢腺筋腫症</strong>のロキタンスキー・アショフ憩室（RAS）内の微細結石が引き起こす特徴的な所見。壁内に固定された高エコーで体位変換で動かない点はポリープに似るが、コメットテールサインが胆嚢腺筋腫症を示唆する。胆石は体位変換で動き後方陰影あり。ポリープはコメットテールなし。</div>
+  </div>
+</div>
+
+<!-- Q27 -->
+<div class="question-card" data-answer="A">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q27</span><span class="q-tag tag-clinical">FAST・応用</span></div>
+    <div class="q-text">脾周囲液体貯留の描出で特に重要な技術的ポイントはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 脾臓は左腎より背側かつ頭側にあるため、プローブをベッド方向に深く押し込む</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 脾臓は左腎より前方にあるため、プローブを腹側に向ける</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 低い肋間（第10〜12肋間）からアプローチする</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 肝臓を音響窓として利用する</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 A</span><span class="exp-title">脾周囲液体貯留の描出技術</span></div>
+    <div class="exp-body">脾臓は左後腋窩線の第6〜9肋間からアプローチするが、左腎は脾臓より<strong>背側かつ頭側</strong>に位置するため、プローブを<strong>ベッド方向（背側）に深く押し込む</strong>ことが必須。これをしないと肺底部のガスに隠れて脾周囲の液体を見落とす。音響窓は脾臓（肝臓ではない）。脾臓観察は第6〜9肋間（低い第10〜12肋間ではない）。</div>
+  </div>
+</div>
+
+<!-- Q28 -->
+<div class="question-card" data-answer="D">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q28</span><span class="q-tag tag-concept">腹腔内出血・鑑別</span></div>
+    <div class="q-text">凝固した腹腔内血腫の超音波エコー輝度として正しいものはどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 常に無エコー（黒）として描出される</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 常に低エコーとして描出される</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 常に高エコーとして描出される</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 等エコー〜高エコーを呈し、隣接臓器と見紛う偽陰性の原因となる</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 D</span><span class="exp-title">血腫のエコー特性</span></div>
+    <div class="exp-body">新鮮な血液は液体のため<strong>無エコー（黒）</strong>に見えるが、凝固が進むと<strong>等エコー〜高エコー</strong>に変化し、隣接する臓器実質と区別がつきにくくなる。これがFAST <strong>偽陰性</strong> の主な原因。受傷から時間が経過した例や、繰り返し評価をしない場合に見落としのリスクが高まる。Repeated FASTや積極的なCT移行が重要。</div>
+  </div>
+</div>
+
+<!-- Q29 -->
+<div class="question-card" data-answer="B">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q29</span><span class="q-tag tag-clinical">臨床シナリオ</span></div>
+    <div class="q-text">45歳男性、急性膵炎で入院中。腹部超音波でモリソン窩・脾周囲・骨盤腔に大量の無エコー域を認め、腸管が液体内に浮遊して見える。最も適切な解釈はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 外傷性腹腔内出血として外科的処置を急ぐ</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 大量腹水（膵炎に伴う腹腔内浲出）として内科的管理を行い、穿刺部位の特定にも超音波を活用する</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 膀胱破裂として泌尿器科コンサルトを行う</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 超音波アーチファクトであり無視してよい</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 B</span><span class="exp-title">大量腹水と腹腔穿刺ガイド</span></div>
+    <div class="exp-body">急性膵炎患者の大量腹水（非血性の滲出液）。腸管が液体内に浮遊する「浮遊腸管所見」は大量腹水の典型的なサイン。外傷歴がなく膵炎という背景から腹腔内出血よりも腹水が優先される（ただし穿刺液で確認）。超音波は<strong>腹腔穿刺の安全な部位特定</strong>（液体が最深部かつ臓器が少ない部分）に活用できる。外科的緊急処置は不要。</div>
+  </div>
+</div>
+
+<!-- Q30 -->
+<div class="question-card" data-answer="C">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Q30</span><span class="q-tag tag-clinical">総合判断</span></div>
+    <div class="q-text">58歳女性、右上腹部痛・38.5℃の発熱・悪心で来院。超音波所見：胆嚢長径9.5 cm・壁厚5 mm・壁内輝度不均一・胆嚢内に後方陰影を伴う高エコー・プローブ圧迫で強い痛みあり。最も確からしい診断と対応はどれか。</div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn"><span class="choice-letter">A</span> 胆嚢腺筋腫症として外来フォローアップ</button>
+    <button class="choice-btn"><span class="choice-letter">B</span> 単純性腸炎として補液のみ施行</button>
+    <button class="choice-btn"><span class="choice-letter">C</span> 急性胆嚢炎（胆石性）として外科コンサルト・絶食・抗菌薬投与を開始</button>
+    <button class="choice-btn"><span class="choice-letter">D</span> 低アルブミン血症による壁肥厚として内科的管理のみ</button>
+  </div>
+  <button class="reveal-btn">解答を見る</button>
+  <div class="explanation">
+    <div class="exp-header"><span class="exp-result correct">正解 C</span><span class="exp-title">急性胆嚢炎の総合診断</span></div>
+    <div class="exp-body">本症例では急性胆嚢炎の診断基準がすべて揃っている：<br>① 胆嚢腫大（長径 9.5 cm &gt; 8 cm、短径も評価）<br>② 壁肥厚（5 mm &gt; 4 mm）<br>③ 壁内輝度不均一（炎症所見）<br>④ 後方陰影を伴う高エコー = <strong>胆石</strong><br>⑤ プローブ圧迫で強い痛み = <strong>Sonographic Murphy sign 陽性</strong><br>→ <strong>胆石性急性胆嚢炎</strong>の強力な証拠。外科コンサルト・絶食・抗菌薬開始が標準対応。</div>
+  </div>
+</div>
+
+<!-- ── SCORE PANEL ── -->
+<div class="score-panel" id="scorePanel" style="display:none;">
+  <h2>お疲れさまでした！</h2>
+  <div class="score-big" id="scoreBig">0/30</div>
+  <div class="score-sub" id="scoreSub">正答率を確認しましょう</div>
+  <div class="score-actions">
+    <button class="score-btn score-btn-primary" onclick="resetAll()">もう一度挑戦</button>
+    <a class="score-btn score-btn-secondary" href="../input/ch19_input.html">解説に戻る</a>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div>POCUS—LOOP &nbsp;|&nbsp; Ch19 問題集 腹部：構造と病態 &nbsp;|&nbsp; D4.166–D4.190</div>
+  <div style="margin-top:0.3rem;">参考文献：Hoppmann et al. (2022). Point-of-Care Ultrasound Curriculum. <em>Academic Medicine.</em></div>
+  <div style="margin-top:0.2rem; color:#4a4038;">D4.xx = POCUS コアカリキュラム項目番号</div>
+</footer>
+
+<script>
+  let answered = 0;
+  let correctTotal = 0;
+  let wrongTotal = 0;
+  const TOTAL = document.querySelectorAll('.question-card').length;
+
+  document.getElementById('totalCount').textContent = TOTAL;
+
+  // Choice interaction
+  document.querySelectorAll('.question-card').forEach(card => {
+    const correctLetter = card.dataset.answer;
+    const choices = card.querySelectorAll('.choice-btn');
+    const revealBtn = card.querySelector('.reveal-btn');
+    const explanation = card.querySelector('.explanation');
+
+    // Map A→0, B→1, C→2, D→3
+    const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+    const correctIdx = letterMap[correctLetter];
+
+    choices.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+
+        // Disable all choices
+        choices.forEach(b => b.disabled = true);
+
+        const isCorrect = idx === correctIdx;
+
+        // Mark correct / wrong
+        choices[correctIdx].classList.add('correct-answer');
+        if (!isCorrect) {
+          btn.classList.add('wrong-answer');
+          choices.forEach((b, i) => { if (i !== idx && i !== correctIdx) b.classList.add('dimmed'); });
+        } else {
+          choices.forEach((b, i) => { if (i !== correctIdx) b.classList.add('dimmed'); });
+        }
+
+        // Show explanation
+        explanation.classList.add('show');
+        // Set result label
+        const expResult = explanation.querySelector('.exp-result');
+        if (isCorrect) {
+          expResult.textContent = '✓ 正解 ' + correctLetter;
+          expResult.className = 'exp-result correct';
+        } else {
+          expResult.textContent = '✗ 不正解（正解: ' + correctLetter + '）';
+          expResult.className = 'exp-result info';
+        }
+
+        // Hide reveal button
+        if (revealBtn) revealBtn.classList.add('hidden-btn');
+
+        // Update stats
+        answered++;
+        if (isCorrect) { correctTotal++; } else { wrongTotal++; }
+        updateStats();
+
+        // Scroll to explanation
+        explanation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        // Show score panel if all answered
+        if (answered === TOTAL) showScore();
+      });
+    });
+
+    // Reveal button (show answer without marking)
+    if (revealBtn) {
+      revealBtn.addEventListener('click', () => {
+        if (choices[0].disabled) return;
+        choices.forEach(b => b.disabled = true);
+        choices[correctIdx].classList.add('correct-answer');
+        choices.forEach((b, i) => { if (i !== correctIdx) b.classList.add('dimmed'); });
+        explanation.classList.add('show');
+        revealBtn.classList.add('hidden-btn');
+        answered++;
+        wrongTotal++;
+        updateStats();
+        explanation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (answered === TOTAL) showScore();
+      });
+    }
+  });
+
+  function updateStats() {
+    document.getElementById('correctCount').textContent = correctTotal;
+    document.getElementById('wrongCount').textContent = wrongTotal;
+    const pct = Math.round((correctTotal / answered) * 100);
+    document.getElementById('pctCount').textContent = answered > 0 ? pct + '%' : '—';
+  }
+
+  function showScore() {
+    const panel = document.getElementById('scorePanel');
+    panel.style.display = 'block';
+    const pct = Math.round((correctTotal / TOTAL) * 100);
+    document.getElementById('scoreBig').textContent = correctTotal + '/' + TOTAL;
+    let msg = pct >= 80 ? '🎉 すばらしい成績です！' : pct >= 60 ? '📚 もう少し復習してみましょう' : '💪 解説を読んで再挑戦しましょう';
+    document.getElementById('scoreSub').textContent = '正答率 ' + pct + '%　' + msg;
+    panel.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function resetAll() {
+    location.reload();
+  }
+</script>
+</body>
+</html>
