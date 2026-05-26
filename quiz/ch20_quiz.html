@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch20 骨盤 クイズ | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f3ef;
+  --surface: #ffffff;
+  --surface-alt: #faf8f5;
+  --border: #e8e3db;
+  --text-primary: #1a1714;
+  --text-secondary: #5c5650;
+  --text-muted: #9c9590;
+  --accent: #2d6a4f;
+  --accent-light: #52b788;
+  --accent-pale: #d8f3dc;
+  --warn: #e07a3b;
+  --warn-pale: #fff1e6;
+  --info: #1a6fa8;
+  --info-pale: #e8f4fd;
+  --gold: #b5860c;
+  --gold-pale: #fef9e7;
+  --red: #c0392b;
+  --red-pale: #fdf0ee;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--text-primary);
+  color: #fff;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+}
+.logo { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.15rem; color: #fff; text-decoration: none; }
+.logo span { color: #52b788; }
+.back-link { font-size: 0.8rem; color: rgba(255,255,255,0.7); text-decoration: none; display: flex; align-items: center; gap: 4px; }
+.back-link:hover { color: #fff; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #1a3a2a 0%, #2d6a4f 60%, #40916c 100%);
+  color: #fff;
+  padding: 48px 24px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 30%, rgba(82,183,136,0.25) 0%, transparent 60%);
+}
+.chapter-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.9);
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.hero h1 { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(1.8rem,5vw,2.8rem); line-height: 1.15; margin-bottom: 8px; position: relative; }
+.hero p { font-size: 0.9rem; color: rgba(255,255,255,0.75); position: relative; }
+.d4-range { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; background: rgba(255,255,255,0.1); padding: 6px 14px; border-radius: 20px; position: relative; }
+
+/* STATS BAR */
+.stats-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.stat-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.chip-shokyu { background: var(--accent-pale); color: var(--accent); }
+.chip-chukyu { background: var(--gold-pale); color: var(--gold); }
+.chip-jokyu  { background: var(--red-pale);  color: var(--red);  }
+.chip-total  { background: #f0f0f0; color: #555; }
+
+/* PROGRESS */
+.progress-section {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+}
+.progress-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.progress-bar { height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 4px; transition: width 0.4s ease; width: 0%; }
+
+/* MAIN */
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+
+/* SECTION DIVIDERS */
+.level-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 16px;
+}
+.level-divider::before, .level-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.level-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.label-shokyu { background: var(--accent-pale); color: var(--accent); }
+.label-chukyu { background: var(--gold-pale); color: var(--gold); }
+.label-jokyu  { background: var(--red-pale);  color: var(--red);  }
+
+/* QUIZ CARD */
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.quiz-card:hover { box-shadow: var(--shadow-lg); }
+
+.quiz-header {
+  padding: 16px 18px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: var(--text-primary);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.q-text { font-size: 0.9rem; font-weight: 500; line-height: 1.6; }
+
+.choices { padding: 0 18px 4px; display: grid; gap: 6px; }
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  width: 100%;
+}
+.choice:hover { background: var(--accent-pale); border-color: var(--accent-light); color: var(--text-primary); }
+.choice-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.75rem;
+  background: var(--border);
+  color: var(--text-secondary);
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* ANSWER REVEAL */
+.answer-toggle {
+  margin: 10px 18px 14px;
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  width: calc(100% - 36px);
+  padding: 10px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.answer-toggle:hover { background: var(--accent-pale); border-color: var(--accent); color: var(--accent); }
+.answer-toggle.open { background: #f0faf4; border-color: var(--accent); color: var(--accent); }
+
+.answer-body {
+  display: none;
+  margin: 0 18px 16px;
+  background: linear-gradient(135deg, #f0faf4, #e8f7ef);
+  border: 1px solid var(--accent-pale);
+  border-radius: 10px;
+  padding: 14px 16px;
+  animation: fadeIn 0.2s ease;
+}
+.answer-body.visible { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+
+.correct-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.answer-explanation { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.7; }
+.answer-explanation strong { color: var(--text-primary); }
+.answer-explanation .wrong-note {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: rgba(224,122,59,0.08);
+  border-left: 3px solid var(--warn);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* FOOTER */
+footer {
+  background: var(--text-primary);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 24px;
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+
+strong { color: var(--text-primary); }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+  <a class="back-link" href="../index.html">← 目次に戻る</a>
+</header>
+
+<div class="hero">
+  <div class="chapter-badge">CHAPTER 20 — QUIZ</div>
+  <h1>骨盤 問題集</h1>
+  <p>膀胱描出・容量測定・自由液体・膀胱拡張</p>
+  <div class="d4-range">D4.194 — D4.211</div>
+</div>
+
+<div class="stats-bar">
+  <span class="stat-chip chip-shokyu">🟢 初級 10問</span>
+  <span class="stat-chip chip-chukyu">🟡 中級 10問</span>
+  <span class="stat-chip chip-jokyu">🔴 上級 8問</span>
+  <span class="stat-chip chip-total">合計 28問</span>
+</div>
+
+<div class="progress-section">
+  <div class="progress-label"><span>解答済み</span><span id="prog-text">0 / 28</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+</div>
+
+<main>
+
+<!-- ═══════════ 初級 ═══════════ -->
+<div class="level-divider"><span class="level-label label-shokyu">🟢 初級</span></div>
+
+<!-- Q1 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q1</span>
+    <span class="q-text">膀胱の横断像（Transverse view）を描出するとき、プローブはどの位置に当てるか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>剣状突起の直下</button>
+    <button class="choice"><span class="choice-key">B</span>臍の直上</button>
+    <button class="choice"><span class="choice-key">C</span>恥骨結合の直上</button>
+    <button class="choice"><span class="choice-key">D</span>右季肋部</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：C</span>
+    <div class="answer-explanation">
+      <strong>恥骨結合の直上</strong>にプローブを水平方向に置くことで膀胱の横断像が得られます。膀胱は骨盤腔内・恥骨後方に位置するため、恥骨結合直上からアプローチします。<br>
+      <div class="wrong-note">A（剣状突起下）は心臓、B（臍上）は腹部大動脈・腸管、D（右季肋部）は肝臓・胆嚢のビューです。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q2</span>
+    <span class="q-text">超音波で正常な膀胱はどのように描出されるか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>高輝度（白く明るい）の均一な領域</button>
+    <button class="choice"><span class="choice-key">B</span>境界不明瞭な低エコー領域</button>
+    <button class="choice"><span class="choice-key">C</span>境界明瞭な無エコー（黒い）領域</button>
+    <button class="choice"><span class="choice-key">D</span>内部に多数の点状高エコーを伴う領域</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：C</span>
+    <div class="answer-explanation">
+      尿は均一な液体であるため内部での超音波反射がほとんどなく、<strong>境界明瞭な無エコー（真っ黒）領域</strong>として描出されます。<br>
+      <div class="wrong-note">A（高輝度）は石灰化・気体。Bは固形腫瘤。D（点状高エコー）は結石・砂粒様石灰化を示します。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q3</span>
+    <span class="q-text">膀胱容量の簡易計算式として正しいのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>幅 × 高さ × 深さ × 0.25</button>
+    <button class="choice"><span class="choice-key">B</span>幅 × 高さ × 深さ × 0.5</button>
+    <button class="choice"><span class="choice-key">C</span>幅 × 高さ × 深さ × 0.75</button>
+    <button class="choice"><span class="choice-key">D</span>（幅 + 高さ + 深さ） × 0.5</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      <strong>V（mL）＝ 幅 × 高さ × 深さ × 0.5</strong>（各径の単位はcm）が広く使用される標準式です。楕円体の体積公式（4/3πabc）を実用的に近似したものです。<br>
+      <div class="wrong-note">0.25は過小評価、0.75は過大評価になります。加算式（D）は誤りです。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q4</span>
+    <span class="q-text">膀胱拡張（尿閉）を疑うPOCUSでの膀胱容量の目安はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>100 mL 以上</button>
+    <button class="choice"><span class="choice-key">B</span>200 mL 以上</button>
+    <button class="choice"><span class="choice-key">C</span>300 mL 以上</button>
+    <button class="choice"><span class="choice-key">D</span>500 mL 以上</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：C</span>
+    <div class="answer-explanation">
+      <strong>300 mL 以上</strong>が尿閉（膀胱拡張）を疑う目安とされています。ただしこれはあくまで目安で、臨床症状（下腹部膨満・疼痛・排尿欲求）との組み合わせで判断します。<br>
+      <div class="wrong-note">100〜200mLは残尿として要経過観察の範囲。500mLは目安として高すぎ、治療が遅れる危険があります。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q5</span>
+    <span class="q-text">女性において骨盤内で最も重力の低い部位（仰臥位）はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>膀胱子宮窩</button>
+    <button class="choice"><span class="choice-key">B</span>ダグラス窩（直腸子宮窩）</button>
+    <button class="choice"><span class="choice-key">C</span>膀胱前方</button>
+    <button class="choice"><span class="choice-key">D</span>モリソン窩</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      <strong>ダグラス窩（直腸子宮窩）</strong>は子宮後壁と直腸前壁の間のくぼみで、仰臥位では腹腔内で最も重力的に低い部位の一つです。腹腔内液体が最初に貯留する場所です。<br>
+      <div class="wrong-note">膀胱子宮窩もくぼみですが、ダグラス窩より重力的に高い位置にあります。モリソン窩は右季肋部（肝腎間）です。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q6</span>
+    <span class="q-text">男性において膀胱後方の腹腔内液体貯留部位の名称はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>ダグラス窩</button>
+    <button class="choice"><span class="choice-key">B</span>モリソン窩</button>
+    <button class="choice"><span class="choice-key">C</span>膀胱直腸窩</button>
+    <button class="choice"><span class="choice-key">D</span>脾腎窩</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：C</span>
+    <div class="answer-explanation">
+      男性では<strong>膀胱直腸窩</strong>が膀胱と直腸の間の腹膜のくぼみで、女性のダグラス窩に相当します。<br>
+      <div class="wrong-note">ダグラス窩（直腸子宮窩）は女性特有。モリソン窩は右季肋部（肝腎間）、脾腎窩は左季肋部（脾腎間）です。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q7</span>
+    <span class="q-text">膀胱が尿で満たされることで得られる超音波上の利点はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>膀胱壁の石灰化が見えやすくなる</button>
+    <button class="choice"><span class="choice-key">B</span>膀胱が音響窓となり深部臓器が観察しやすくなる</button>
+    <button class="choice"><span class="choice-key">C</span>プローブの周波数を下げる必要がなくなる</button>
+    <button class="choice"><span class="choice-key">D</span>腸管ガスのアーティファクトが増加する</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      充満した膀胱は超音波を減衰させずに透過させる（後方エコー増強）ため、<strong>音響窓</strong>として機能します。これにより深部の子宮・前立腺・ダグラス窩が明瞭に描出されます。<br>
+      <div class="wrong-note">CとDは誤り。Aは膀胱充満とは無関係です。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q8</span>
+    <span class="q-text">FAST検査の4つの評価ポイントとして正しい組み合わせはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>右季肋部・左季肋部・剣状突起下・骨盤</button>
+    <button class="choice"><span class="choice-key">B</span>右季肋部・左季肋部・臍部・骨盤</button>
+    <button class="choice"><span class="choice-key">C</span>右季肋部・左季肋部・剣状突起下・右下腹部</button>
+    <button class="choice"><span class="choice-key">D</span>心窩部・右季肋部・左季肋部・骨盤</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：A</span>
+    <div class="answer-explanation">
+      FASTの4ポイントは<strong>①右季肋部（モリソン窩）②左季肋部（脾腎窩）③剣状突起下（心嚢）④骨盤（膀胱直腸窩/ダグラス窩）</strong>です。<br>
+      <div class="wrong-note">eFASTではさらに両側胸腔（気胸・血胸評価）が加わります。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q9</span>
+    <span class="q-text">正確な残尿量（PVR）測定のために最も重要な条件はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>排尿前に測定する</button>
+    <button class="choice"><span class="choice-key">B</span>排尿直後（5〜10分以内）に測定する</button>
+    <button class="choice"><span class="choice-key">C</span>排尿1時間後に測定する</button>
+    <button class="choice"><span class="choice-key">D</span>飲水後30分に測定する</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      PVR測定は<strong>排尿直後（5〜10分以内）</strong>に行う必要があります。時間が経つと腎臓からの尿産生により膀胱に尿が溜まり始め、残尿量が過大評価されます。<br>
+      <div class="wrong-note">A（排尿前）は残尿ではなく総尿量。C（1時間後）では腎産生尿が加わり不正確。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q10</span>
+    <span class="q-text">尿管ジェットをカラードプラで確認する目的として最も適切なのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>膀胱の収縮機能を評価する</button>
+    <button class="choice"><span class="choice-key">B</span>尿管の開通性（閉塞の有無）を評価する</button>
+    <button class="choice"><span class="choice-key">C</span>膀胱容量を算出する</button>
+    <button class="choice"><span class="choice-key">D</span>前立腺の大きさを評価する</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      尿管ジェットの存在は<strong>尿管が開通している証拠</strong>です。一側性のジェット消失は同側の尿管閉塞（結石・腫瘍）を示唆します。<br>
+      <div class="wrong-note">A（収縮機能）は尿流量測定。C（容量算出）は径計測×0.5。D（前立腺）は別途評価します。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 中級 ═══════════ -->
+<div class="level-divider"><span class="level-label label-chukyu">🟡 中級</span></div>
+
+<!-- Q11 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q11</span>
+    <span class="q-text">超音波で「膀胱壁の厚さ」を正確に評価するための条件として正しいのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>膀胱がほぼ空（残尿なし）の状態</button>
+    <button class="choice"><span class="choice-key">B</span>膀胱が150mL以上充満した状態</button>
+    <button class="choice"><span class="choice-key">C</span>排尿後直ちに（1分以内）に評価</button>
+    <button class="choice"><span class="choice-key">D</span>膀胱容量に関係なく評価できる</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      膀胱が空の状態では壁が畳まれて<strong>偽性肥厚</strong>して見えます。<strong>150mL以上充満した状態</strong>で計測することで、正確な壁厚評価が可能です（正常壁厚：充満時3mm以下）。<br>
+      <div class="wrong-note">空の膀胱（A）では壁が厚く見え、過剰診断の原因になります。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q12</span>
+    <span class="q-text">60歳男性、急性尿閉の最多原因はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>尿道結石</button>
+    <button class="choice"><span class="choice-key">B</span>前立腺肥大症</button>
+    <button class="choice"><span class="choice-key">C</span>神経因性膀胱</button>
+    <button class="choice"><span class="choice-key">D</span>抗コリン薬副作用</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      60歳以上の男性急性尿閉では<strong>前立腺肥大症（BPH）</strong>が最多原因です。前立腺が肥大することで前立腺部尿道が圧迫・閉塞されます。<br>
+      <div class="wrong-note">尿道結石（A）は若年男性に多い。神経因性（C）や薬物性（D）も原因になりうるが、頻度は低い。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q13</span>
+    <span class="q-text">尿閉と無尿の鑑別において、超音波で最も重要な評価ポイントはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>膀胱壁の厚さ</button>
+    <button class="choice"><span class="choice-key">B</span>膀胱内の充満状態（容量）</button>
+    <button class="choice"><span class="choice-key">C</span>尿管ジェットの左右差</button>
+    <button class="choice"><span class="choice-key">D</span>前立腺の大きさ</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      「おしっこが出ない」場合、<strong>膀胱が満杯（尿閉）か空（無尿）か</strong>を見るだけで鑑別できます。満杯→カテーテル治療、空→腎機能評価・透析検討と治療方針が180度変わります。<br>
+      <div class="wrong-note">壁厚・尿管ジェット・前立腺サイズはその後の評価として重要ですが、第一ステップは容量評価です。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q14</span>
+    <span class="q-text">腎後性急性腎障害（AKI）の発症メカニズムとして正しいのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>脱水による腎血流低下</button>
+    <button class="choice"><span class="choice-key">B</span>膀胱内圧上昇→逆流圧増大→GFR低下</button>
+    <button class="choice"><span class="choice-key">C</span>糸球体腎炎による糸球体基底膜障害</button>
+    <button class="choice"><span class="choice-key">D</span>腎動脈狭窄による腎虚血</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      腎後性AKIでは<strong>膀胱内圧上昇→尿管・腎盂への逆流圧増大→糸球体内圧低下→GFR低下</strong>が機序です。カテーテルで閉塞を解除すれば可逆的に回復します。<br>
+      <div class="wrong-note">A（脱水）は腎前性、C（糸球体腎炎）は腎性AKIの機序です。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q15</span>
+    <span class="q-text">膀胱縦断像（Longitudinal view）で計測できるパラメータの組み合わせはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>幅（左右径）のみ</button>
+    <button class="choice"><span class="choice-key">B</span>幅と高さ</button>
+    <button class="choice"><span class="choice-key">C</span>高さ（上下径）と深さ（前後径）</button>
+    <button class="choice"><span class="choice-key">D</span>幅・高さ・深さすべて</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：C</span>
+    <div class="answer-explanation">
+      縦断像（矢状断）では<strong>高さ（上下径）と深さ（前後径）</strong>を計測します。幅（左右径）は横断像で計測します。この3径を組み合わせて容量計算を行います。<br>
+      <div class="wrong-note">幅は横断像での計測です。縦断像一枚ではすべての径は計測できません。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q16</span>
+    <span class="q-text">骨盤内自由液体と卵巣嚢胞を超音波で鑑別する際のポイントはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>自由液体は高エコー、嚢胞は無エコーである</button>
+    <button class="choice"><span class="choice-key">B</span>自由液体は重力方向に広がり形が変わる、嚢胞は固定した形と壁を持つ</button>
+    <button class="choice"><span class="choice-key">C</span>自由液体は必ず両側性、嚢胞は片側性である</button>
+    <button class="choice"><span class="choice-key">D</span>両者の鑑別は超音波では不可能</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      <strong>自由液体は重力方向に流れて広がり、形が固定されない</strong>のが特徴です。一方、嚢胞は固有の壁を持ち形が固定されています。体位変換で液体の移動を確認するのも有用です。<br>
+      <div class="wrong-note">両者ともに基本的に無エコーです（A は誤り）。自由液体が必ず両側性とは限りません（C は誤り）。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q17</span>
+    <span class="q-text">膀胱三角（Trigone）の解剖として正しいのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>左右の尿管口と外尿道口を頂点とする三角形</button>
+    <button class="choice"><span class="choice-key">B</span>左右の尿管口と内尿道口（膀胱頸部）を頂点とする三角形</button>
+    <button class="choice"><span class="choice-key">C</span>膀胱前壁に位置する三角形構造</button>
+    <button class="choice"><span class="choice-key">D</span>膀胱頂部に位置する三角形構造</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      膀胱三角は<strong>左右の尿管口（5時・7時方向）と内尿道口（膀胱頸部）の3点を頂点</strong>とする膀胱後下壁の三角形領域です。炎症・腫瘍の好発部位です。<br>
+      <div class="wrong-note">外尿道口（A）ではなく内尿道口（膀胱頸部）が正しい。膀胱三角は後下壁に位置します（C・Dは誤り）。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q18 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q18</span>
+    <span class="q-text">一側性の尿管ジェット消失が観察された場合、最初に疑うべき病態はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>両腎性急性腎不全</button>
+    <button class="choice"><span class="choice-key">B</span>同側の尿管閉塞（結石・腫瘍）</button>
+    <button class="choice"><span class="choice-key">C</span>膀胱炎</button>
+    <button class="choice"><span class="choice-key">D</span>前立腺肥大症</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      <strong>一側性のジェット消失</strong>は同側の尿管閉塞（尿管結石・腫瘍による圧迫・外傷後の狭窄）を強く示唆します。<br>
+      <div class="wrong-note">両側消失なら腎機能低下（両腎性）を考えます。膀胱炎・前立腺肥大ではジェット消失は通常起こりません。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q19</span>
+    <span class="q-text">尿道カテーテル留置後の超音波確認で、正確な膀胱内留置を示す所見はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>膀胱外（骨盤周囲）に丸い無エコー領域が見られる</button>
+    <button class="choice"><span class="choice-key">B</span>膀胱内に丸い無エコー領域（バルーン）が描出される</button>
+    <button class="choice"><span class="choice-key">C</span>膀胱内に高エコーの点状影が多数見られる</button>
+    <button class="choice"><span class="choice-key">D</span>尿管ジェットが両側で消失する</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      バルーン内の生理食塩水は無エコーとして描出されます。<strong>膀胱内に丸い無エコー領域（バルーン）</strong>が確認されれば正確な膀胱内留置を意味します。<br>
+      <div class="wrong-note">A（膀胱外）はバルーンが尿道内で誤膨張している危険なサインです。C（高エコー点状影）は結石・砂粒状沈着。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q20</span>
+    <span class="q-text">看護師がPOCUSを用いた膀胱評価を特に行うべき状況として最も適切なのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>意思疎通が可能な患者の定期的な残尿チェック</button>
+    <button class="choice"><span class="choice-key">B</span>認知症患者の夜間不穏・体動増加時</button>
+    <button class="choice"><span class="choice-key">C</span>腹部手術後の創部疼痛評価</button>
+    <button class="choice"><span class="choice-key">D</span>発熱患者の感染源検索</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      <strong>認知症・重症・意識障害患者の不穏・体動</strong>は尿閉が原因のことがあります。言葉で訴えられない患者に対して、看護師がPOCUSで膀胱充満を迅速にスクリーニングすることは非常に有益です。<br>
+      <div class="wrong-note">意思疎通が可能な患者（A）は自覚症状を訴えられます。創部疼痛（C）や発熱（D）の評価は別の評価法が適しています。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 上級 ═══════════ -->
+<div class="level-divider"><span class="level-label label-jokyu">🔴 上級</span></div>
+
+<!-- Q21 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q21</span>
+    <span class="q-text">【臨床シナリオ】78歳男性。下腹部痛と尿閉の訴えで救急搬送。超音波で膀胱容量480mLを確認。尿道カテーテル挿入を試みるが抵抗があり、バルーン膨張時に強い疼痛を訴えた。次にとるべき行動はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>強い抵抗でもそのままバルーンを膨らませる</button>
+    <button class="choice"><span class="choice-key">B</span>超音波でバルーン位置を確認してから膨張させる</button>
+    <button class="choice"><span class="choice-key">C</span>カテーテルを抜去し様子を見る</button>
+    <button class="choice"><span class="choice-key">D</span>大きなサイズのカテーテルに変更してそのまま挿入</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      バルーン膨張時の疼痛・抵抗は<strong>尿道（前立腺部尿道）でのバルーン誤膨張の危険</strong>を示します。<strong>超音波でバルーン位置を確認</strong>し、膀胱内に位置していることを確かめてから膨張させることが必須です。<br>
+      <div class="wrong-note">A（そのまま膨張）は尿道損傷・出血の危険。C（様子見）は尿閉放置で腎後性AKIが進行。D（大サイズ変更）は解決になりません。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q22</span>
+    <span class="q-text">【臨床シナリオ】35歳女性、急性腹痛と骨盤痛で来院。最終月経は6週前。超音波でダグラス窩に無エコーの自由液体を認めた。最も緊急度の高い鑑別診断はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>肝硬変による腹水</button>
+    <button class="choice"><span class="choice-key">B</span>子宮外妊娠（異所性妊娠）破裂</button>
+    <button class="choice"><span class="choice-key">C</span>排卵後の生理的液体貯留</button>
+    <button class="choice"><span class="choice-key">D</span>単純性卵巣嚢胞</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      妊娠可能年齢の女性で<strong>6週の無月経＋腹痛＋ダグラス窩自由液体</strong>は<strong>子宮外妊娠破裂</strong>を第一に除外しなければなりません。出血性ショックに進展する生命の危機です。直ちに血中hCG測定と産婦人科コンサルトを行います。<br>
+      <div class="wrong-note">肝硬変（A）は慢性経過で腹水は広範に貯留。排卵後液体（C）は微量で無症状。嚢胞（D）は形が固定されます。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q23 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q23</span>
+    <span class="q-text">【臨床シナリオ】65歳男性、3日前から尿量低下。血液検査でCr 4.2 mg/dL（ベースライン1.0）。超音波で膀胱容量850mL、両側水腎症を認めた。この患者の腎障害の分類と推奨される初期対応の組み合わせとして正しいのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>腎前性AKI → 輸液負荷</button>
+    <button class="choice"><span class="choice-key">B</span>腎性AKI → 腎生検</button>
+    <button class="choice"><span class="choice-key">C</span>腎後性AKI → 尿道カテーテル留置</button>
+    <button class="choice"><span class="choice-key">D</span>慢性腎不全 → 透析導入</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：C</span>
+    <div class="answer-explanation">
+      <strong>膀胱容量850mL（尿閉）＋両側水腎症＋急性経過（ベースライン比4倍のCr上昇）</strong>は<strong>腎後性AKI</strong>の典型像です。<strong>尿道カテーテル留置</strong>で閉塞を解除すれば、閉塞後利尿が起こり腎機能の回復が期待できます。<br>
+      <div class="wrong-note">腎前性（輸液）・腎性（腎生検）は膀胱満杯・水腎症がある本例には不適。慢性腎不全は急性経過からは否定的です。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q24 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q24</span>
+    <span class="q-text">FASTで骨盤ビューの感度が最も高くなる患者体位の理由として正しいのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>仰臥位では骨盤腔が重力的に最低位となるため液体が集まりやすい</button>
+    <button class="choice"><span class="choice-key">B</span>仰臥位では腸管ガスが骨盤に集まりプローブの当てやすさが増す</button>
+    <button class="choice"><span class="choice-key">C</span>仰臥位では膀胱が自然に充満し音響窓として最大限機能する</button>
+    <button class="choice"><span class="choice-key">D</span>仰臥位では前立腺が下方に移動し骨盤ビューの視野が広がる</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：A</span>
+    <div class="answer-explanation">
+      <strong>仰臥位（背臥位）では骨盤腔が腹腔内で重力的に最低位</strong>となるため、腹腔内出血や腹水が最初に骨盤腔（ダグラス窩・膀胱直腸窩）に貯留します。少量の液体でも骨盤ビューで検出できる理由です。<br>
+      <div class="wrong-note">B（腸管ガス）は骨盤ビューの障害要因。C（膀胱充満）も重要ですが感度上昇の主理由ではない。D（前立腺移動）は起こりません。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q25 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q25</span>
+    <span class="q-text">膀胱容量計算式の係数「0.5」の数学的根拠として正しいのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>円柱の体積公式（πr²h）の近似</button>
+    <button class="choice"><span class="choice-key">B</span>楕円体の体積公式（4/3 × π × a × b × c）の実用的近似</button>
+    <button class="choice"><span class="choice-key">C</span>球の体積公式（4/3 × πr³）の直接適用</button>
+    <button class="choice"><span class="choice-key">D</span>経験的に決定された係数で数学的根拠はない</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      膀胱はほぼ楕円体とみなせます。<strong>楕円体の体積 ＝ 4/3 × π × a × b × c ≈ 0.52 × 幅 × 高さ × 深さ</strong>を実用的に0.5に丸めたものが計算式の係数です。<br>
+      <div class="wrong-note">円柱（A）・球（C）の公式では形状が異なります。係数には明確な数学的根拠があります（D は誤り）。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q26 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q26</span>
+    <span class="q-text">【臨床シナリオ】82歳女性（認知症）、夜間に不穏・叫び声が増加。バイタルは安定。超音波で膀胱容量420mLを確認。担当看護師として最も適切な初期対応はどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>ハロペリドールなど鎮静薬を投与する</button>
+    <button class="choice"><span class="choice-key">B</span>医師に報告し尿閉の可能性として対処を依頼する</button>
+    <button class="choice"><span class="choice-key">C</span>夜間のため朝まで様子を見る</button>
+    <button class="choice"><span class="choice-key">D</span>飲水制限を開始する</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      看護師によるPOCUSで<strong>420mLの膀胱充満（尿閉の可能性）</strong>を確認したら、<strong>速やかに医師へ報告し対処を依頼</strong>します。看護師POCUSはスクリーニングであり、診断・治療（カテーテル留置判断）は医師が行います。<br>
+      <div class="wrong-note">A（鎮静）は原因未解決のまま症状を隠す危険。C（様子見）は腎後性AKIへの進展リスク。D（飲水制限）は無関係。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q27 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q27</span>
+    <span class="q-text">後腹膜出血（骨盤骨折による）に関する記述として正しいのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>FAST骨盤ビューで確実に検出できる</button>
+    <button class="choice"><span class="choice-key">B</span>FASTでは検出できず、CTが必要である</button>
+    <button class="choice"><span class="choice-key">C</span>ダグラス窩に必ず液体貯留を認める</button>
+    <button class="choice"><span class="choice-key">D</span>膀胱直腸窩に大量の無エコー領域を認める</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：B</span>
+    <div class="answer-explanation">
+      <strong>後腹膜出血はFASTでは検出できません</strong>。FASTが検出できるのは腹腔内出血（腹膜内液体）のみです。骨盤骨折に伴う後腹膜血腫は腹膜の外側に位置するため、FAST陰性でも大量出血が起こっている場合があります。CTが診断に必須です。<br>
+      <div class="wrong-note">これはFASTの重要な限界の一つです。外傷患者でFAST陰性でも臨床的に出血を疑う場合はCTを必ず施行します。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q28 -->
+<div class="quiz-card">
+  <div class="quiz-header">
+    <span class="q-num">Q28</span>
+    <span class="q-text">【臨床シナリオ】50歳男性、交通事故後に搬送。血圧80/50 mmHg、HR 120回/分。FAST施行。右季肋部・左季肋部は陰性。骨盤ビューで膀胱後方に大量の無エコー領域を認めた。この状況で次にとるべき対応として最も優先度が高いのはどれか。</span>
+  </div>
+  <div class="choices">
+    <button class="choice"><span class="choice-key">A</span>膀胱容量を計算して記録する</button>
+    <button class="choice"><span class="choice-key">B</span>尿閉と判断してカテーテルを留置し様子を見る</button>
+    <button class="choice"><span class="choice-key">C</span>腹腔内出血を疑い外科チームに緊急コンサルト・造影CTへ</button>
+    <button class="choice"><span class="choice-key">D</span>ダグラス窩の液体量を測定してから判断する</button>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer(this)">▶ 答えを見る</button>
+  <div class="answer-body">
+    <span class="correct-badge">✓ 正解：C</span>
+    <div class="answer-explanation">
+      外傷患者でショックバイタル（血圧低下・頻脈）＋FAST骨盤ビュー陽性（自由液体）は<strong>腹腔内出血による出血性ショック</strong>です。<strong>外科チームへの緊急コンサルト・造影CT（または直接手術室）</strong>が最優先です。<br>
+      容量計算や液体量の計測に時間をかけることは命取りになりえます。FASTは「あるかないか」の二択判断ツールです。<br>
+      <div class="wrong-note">B（カテーテル留置）はこの文脈では間違いです。膀胱後方の黒い影は尿閉ではなく腹腔内出血です。ショックバイタルを忘れずに。</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p>POCUS-LOOP | Chapter 20 骨盤 — 問題集</p>
+  <p>D4.194–D4.211：膀胱描出・容量測定・自由液体・膀胱拡張</p>
+  <p style="margin-top:8px;">参考文献: Hoppmann et al. (2022) Ultrasound curriculum for medical students</p>
+  <p><a href="../index.html">← 目次に戻る</a> ｜ <a href="./ch20_input.html">← 解説ページへ</a></p>
+</footer>
+
+<script>
+function toggleAnswer(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('visible');
+  body.classList.toggle('visible', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? '▶ 答えを見る' : '▲ 閉じる';
+  if (!isOpen) updateProgress();
+}
+
+function updateProgress() {
+  const total = 28;
+  const opened = document.querySelectorAll('.answer-body.visible').length;
+  document.getElementById('prog-text').textContent = opened + ' / ' + total;
+  document.getElementById('prog-fill').style.width = (opened / total * 100) + '%';
+}
+</script>
+</body>
+</html>
