@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch23 穿刺手技 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0f1923;
+    --bg2:       #162030;
+    --bg3:       #1c2d40;
+    --surface:   #1e3148;
+    --border:    #2a4260;
+    --accent:    #00c8a0;
+    --accent2:   #38b6e8;
+    --accent3:   #f59e0b;
+    --danger:    #ef4444;
+    --text:      #e2eaf4;
+    --text-muted:#7fa0be;
+    --font-body: 'Noto Sans JP', sans-serif;
+    --font-disp: 'Playfair Display', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius:    12px;
+    --shadow:    0 4px 24px rgba(0,0,0,.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0a1520 0%, #162030 60%, #1a2e48 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--text-muted); }
+  .back-btn {
+    font-size: .82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: all .2s;
+  }
+  .back-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #0e1e2e 0%, #162840 50%, #0f2236 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,200,160,.08) 0%, transparent 70%);
+    top: -200px; left: 50%; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .chapter-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(0,200,160,.1);
+    border: 1px solid rgba(0,200,160,.3);
+    border-radius: 4px;
+    padding: 4px 12px;
+    letter-spacing: .12em;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--font-disp);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: .9rem;
+    margin-bottom: 28px;
+  }
+  .d4-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .d4-tag {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 10px;
+    color: var(--accent2);
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-title {
+    font-family: var(--font-disp);
+    font-size: 1.5rem;
+    color: var(--accent2);
+    margin-bottom: 28px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── ACCORDION ITEM ── */
+  .accordion-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .accordion-item:hover { border-color: var(--accent2); }
+
+  .accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    transition: background .2s;
+  }
+  .accordion-trigger:hover { background: rgba(56,182,232,.05); }
+
+  .item-num {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(0,200,160,.12);
+    border: 1px solid rgba(0,200,160,.25);
+    border-radius: 4px;
+    padding: 3px 9px;
+    flex-shrink: 0;
+    letter-spacing: .06em;
+  }
+  .item-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+  }
+  .chevron {
+    color: var(--text-muted);
+    transition: transform .3s;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+  .accordion-item.open .chevron { transform: rotate(180deg); }
+
+  .accordion-body {
+    display: none;
+    padding: 0 24px 28px;
+    border-top: 1px solid var(--border);
+  }
+  .accordion-item.open .accordion-body { display: block; }
+
+  /* ── CONTENT BLOCKS ── */
+  .content-block {
+    margin-top: 22px;
+  }
+  .block-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .block-label .emoji { font-size: 1rem; }
+
+  .beginner-box {
+    background: linear-gradient(135deg, rgba(0,200,160,.08), rgba(56,182,232,.06));
+    border: 1px solid rgba(0,200,160,.2);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: .93rem;
+    color: #c8ddf0;
+  }
+
+  .def-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: .93rem;
+  }
+
+  .mech-box {
+    background: rgba(245,158,11,.05);
+    border: 1px solid rgba(245,158,11,.2);
+    border-left: 3px solid var(--accent3);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: .93rem;
+  }
+
+  .clinical-box {
+    background: rgba(56,182,232,.06);
+    border: 1px solid rgba(56,182,232,.2);
+    border-left: 3px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: .93rem;
+  }
+
+  .related-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: .93rem;
+  }
+
+  .caution-box {
+    background: rgba(239,68,68,.06);
+    border: 1px solid rgba(239,68,68,.2);
+    border-left: 3px solid var(--danger);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: .93rem;
+  }
+
+  .content-block p { line-height: 1.85; }
+  .content-block ul { padding-left: 1.4em; }
+  .content-block li { margin-bottom: 6px; }
+  strong { color: var(--accent); font-weight: 600; }
+
+  /* compare table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+    margin-top: 10px;
+  }
+  .compare-table th {
+    background: var(--bg3);
+    color: var(--accent2);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(42,66,96,.5);
+    vertical-align: top;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  /* ── SUPPLEMENT BLOCK ── */
+  .supplement {
+    margin-top: 56px;
+    background: linear-gradient(135deg, rgba(245,158,11,.07), rgba(239,68,68,.05));
+    border: 1px solid rgba(245,158,11,.3);
+    border-radius: var(--radius);
+    padding: 28px 28px;
+  }
+  .supplement h2 {
+    font-family: var(--font-disp);
+    font-size: 1.3rem;
+    color: var(--accent3);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .supplement p, .supplement li { font-size: .92rem; line-height: 1.85; color: #c8d8e8; }
+  .supplement ul { padding-left: 1.4em; margin-top: 10px; }
+  .supplement li { margin-bottom: 8px; }
+
+  /* ── QUIZ LINK BANNER ── */
+  .quiz-banner {
+    margin-top: 48px;
+    background: linear-gradient(135deg, rgba(0,200,160,.12), rgba(56,182,232,.1));
+    border: 1px solid rgba(0,200,160,.3);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .quiz-banner p { font-size: .95rem; color: var(--text-muted); }
+  .quiz-banner strong { color: var(--text); display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .quiz-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #0a1520;
+    font-weight: 700;
+    font-size: .88rem;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    letter-spacing: .04em;
+    transition: opacity .2s, transform .15s;
+    white-space: nowrap;
+  }
+  .quiz-link:hover { opacity: .85; transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080f18;
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+    font-size: .78rem;
+    color: var(--text-muted);
+    line-height: 2;
+  }
+  footer a { color: var(--accent2); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 16px 36px; }
+    main { padding: 32px 14px 60px; }
+    .accordion-trigger { padding: 16px 16px; }
+    .accordion-body { padding: 0 16px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+    <a class="back-btn" href="../index.html">← 目次に戻る</a>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="chapter-badge">CHAPTER 23</div>
+  <h1>穿刺手技</h1>
+  <p class="hero-sub">超音波ガイド下穿刺の基礎から実践まで</p>
+  <div class="d4-tags">
+    <span class="d4-tag">D4.294</span>
+    <span class="d4-tag">D4.295</span>
+    <span class="d4-tag">D4.296</span>
+    <span class="d4-tag">D4.297</span>
+    <span class="d4-tag">D4.298</span>
+    <span class="d4-tag">D4.299</span>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<main>
+  <p class="section-title">学習項目</p>
+
+  <!-- ── D4.294 ── -->
+  <div class="accordion-item" id="d4-294">
+    <button class="accordion-trigger" onclick="toggle(this)">
+      <span class="item-num">D4.294</span>
+      <span class="item-title">超音波ガイド下穿刺の概念と有用性</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔰</span>初学者向け説明</div>
+        <div class="beginner-box">
+          <p>目をつぶって暗い部屋の中でピンポイントに虫を捕まえようとするのと、懐中電灯を照らしながら捕まえるのとでは、成功率が全然違いますよね。超音波ガイド下穿刺は、まさに「懐中電灯を使って針を刺す」技術です。見えないところに勘で針を刺すのではなく、画面でターゲットを確認しながら、安全なルートで、確実に到達できます。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">📖</span>定義</div>
+        <div class="def-box">
+          <p>超音波ガイド下穿刺とは、<strong>超音波画像をリアルタイムで参照しながら</strong>、体内の標的（液体貯留、血管、関節腔など）に向けて針を安全に誘導する手技である。従来の解剖学的ランドマークのみに依存した「盲目的穿刺（ランドマーク法）」に対する概念であり、視覚的なガイダンスのもとで手技を行う点が本質的な差異である。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚙️</span>メカニズム</div>
+        <div class="mech-box">
+          <p>超音波は体内組織との音響インピーダンス差を反射波として可視化する。液体（腹水・胸水・関節液など）は均一な媒体であるため超音波を透過し、<strong>無エコー（黒色）領域</strong>として描出される。金属針は音波を強く反射するため、軟部組織中で<strong>高エコー（白色）の点または線</strong>として識別できる。これらの原理により、標的と針を同時にリアルタイム観察することが可能となる。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🏥</span>臨床的意義</div>
+        <div class="clinical-box">
+          <ul>
+            <li><strong>成功率の向上：</strong>関節穿刺においてランドマーク法（成功率約78%）と比較し、超音波ガイド法では90%超の成功率が報告されている</li>
+            <li><strong>合併症の減少：</strong>重要血管・神経・臓器への誤刺リスクを低減する</li>
+            <li><strong>Dry tap（空刺）の回避：</strong>穿刺前に液体の存在を確認することで不必要な侵襲を防ぐ</li>
+            <li><strong>患者負担の軽減：</strong>施行時間の短縮と試行回数の減少により、疼痛・苦痛が軽減される</li>
+            <li><strong>診断と治療の統合：</strong>診断と同時に治療（ドレナージ・薬液注入）への移行が可能</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔍</span>関連概念・鑑別</div>
+        <div class="related-box">
+          <table class="compare-table">
+            <tr><th>手法</th><th>特徴</th><th>限界</th></tr>
+            <tr><td><strong>超音波ガイド法</strong></td><td>視覚的誘導、高成功率</td><td>装置・スキル必要</td></tr>
+            <tr><td>ランドマーク法</td><td>装置不要、迅速</td><td>盲目的・合併症リスク↑</td></tr>
+            <tr><td>静的マーキング</td><td>穿刺部位を超音波でマーク後に刺す</td><td>位置ずれリスク</td></tr>
+            <tr><td>動的ガイド</td><td>刺入中もリアルタイム観察</td><td>高度な操作スキル必要</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚠️</span>注意点</div>
+        <div class="caution-box">
+          <ul>
+            <li>超音波ガイド法は万能ではない。適切なプローブ選択・操作スキルがなければ、誤った安心感を与えるだけになる</li>
+            <li>画像の質が低い（描出不良）状態での穿刺は、ガイドなしより危険になる場合がある</li>
+            <li>清潔操作の維持（滅菌プローブカバー・滅菌ゲル）はランドマーク法と同様に必須である</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── D4.295 ── -->
+  <div class="accordion-item" id="d4-295">
+    <button class="accordion-trigger" onclick="toggle(this)">
+      <span class="item-num">D4.295</span>
+      <span class="item-title">穿刺前の描出（プレスキャン）</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔰</span>初学者向け説明</div>
+        <div class="beginner-box">
+          <p>初めて行く土地でカーナビを使うとき、出発前にルートを確認してから走り出しますよね。穿刺前のプレスキャンもまったく同じ発想です。「どこに何があるか」「安全なルートはどこか」を針を刺す前にしっかり確認することで、思わぬ落とし穴（血管・腸管・神経）を避けられます。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">📖</span>定義</div>
+        <div class="def-box">
+          <p>プレスキャン（穿刺前描出）とは、<strong>実際に針を刺す前に超音波で対象部位を系統的に観察し</strong>、標的の位置・深さ・形状の確認、安全な穿刺ルートの選定、および危険構造物（血管・神経・臓器）の同定を行う工程である。穿刺を計画するための「術前診察」に相当する。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚙️</span>メカニズム</div>
+        <div class="mech-box">
+          <ul>
+            <li><strong>体腔・液体の確認：</strong>胸水・腹水・心嚢液・関節液を無エコー領域として同定する</li>
+            <li><strong>深さの測定：</strong>画面上のキャリパー機能で皮膚〜標的までの距離を計測し、針の刺入深度の目安を得る</li>
+            <li><strong>ルート評価：</strong>プローブをスライドさせて穿刺予定ルート上の障害物（腸管・血管・臓器）を除外する</li>
+            <li><strong>穿刺部位の選定：</strong>周囲組織から最も離れ、かつ体壁が最も薄い部位を選択する</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🏥</span>臨床的意義</div>
+        <div class="clinical-box">
+          <ul>
+            <li><strong>腹腔穿刺：</strong>液体貯留の確認に加え、腸管・主要血管が穿刺ルートに存在しないかを確認する</li>
+            <li><strong>胸腔穿刺：</strong>胸水の存在確認と皮膚〜胸膜間距離の測定で医原性気胸リスクを低減する</li>
+            <li><strong>心嚢穿刺：</strong>心嚢液の貯留量・分布の評価により、最適アプローチ部位（剣状突起下・傍胸骨左縁など）を選定する</li>
+            <li><strong>血管穿刺：</strong>走行・変異・周囲構造を把握してからカニュレーションを行う</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔍</span>関連概念・鑑別</div>
+        <div class="related-box">
+          <p>プレスキャンは「静的ガイド」の一形態である。穿刺前に部位を決定するが、刺入中は必ずしもリアルタイム観察しない場合もある。一方、<strong>動的（リアルタイム）ガイド</strong>は針を進めながら常に観察を続ける手法であり、両者を組み合わせることが推奨される。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚠️</span>注意点</div>
+        <div class="caution-box">
+          <ul>
+            <li>プレスキャン後に患者が体位変換すると液体貯留の位置・量が変わる場合があり、再評価が必要となることがある</li>
+            <li>呼吸性移動（特に胸水）により標的の深さが変動する。穿刺は呼気終末で行うなど呼吸との同期を考慮する</li>
+            <li>プレスキャン時に確認した「安全なルート」も、患者の体位が少し変わるだけでリスクが変化する</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── D4.296 ── -->
+  <div class="accordion-item" id="d4-296">
+    <button class="accordion-trigger" onclick="toggle(this)">
+      <span class="item-num">D4.296</span>
+      <span class="item-title">液体貯留部の同定</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔰</span>初学者向け説明</div>
+        <div class="beginner-box">
+          <p>エコー画面の中で「真っ黒な部分」を探してください。水（液体）は超音波を通過させてしまうので、超音波が戻ってこない＝黒く見えます。これが液体貯留の「目印」です。関節の中、胸の中、お腹の中に水がたまっていると、それぞれ「黒い塊」として現れます。この黒い部分を狙って針を刺すのが穿刺の基本です。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">📖</span>定義</div>
+        <div class="def-box">
+          <p>液体貯留部の同定とは、<strong>超音波画像上で無エコー（anechoic）または低エコー（hypoechoic）領域を識別し</strong>、その部位・範囲・量を評価することである。穿刺の最適部位の選定と安全性評価のために不可欠な工程であり、臨床的な液体（腹水・胸水・心嚢液・関節液・血腫など）を標的として同定する。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚙️</span>メカニズム</div>
+        <div class="mech-box">
+          <ul>
+            <li><strong>無エコー性：</strong>均一な液体（水・血液・膿）は音響インピーダンスが均一なため内部で散乱・反射が生じず、超音波は透過してしまい真っ黒に描出される</li>
+            <li><strong>後方エコー増強（Acoustic Enhancement）：</strong>液体の背側の組織は、液体を透過した超音波が強く当たるため相対的に明るく（高エコー）見える。液体貯留のサインである</li>
+            <li><strong>関節液：</strong>正常では密着している関節腔が液体で押し広げられた（distension）状態として描出される</li>
+            <li><strong>最適穿刺部位：</strong>周囲の重要組織から最も離れており、かつ壁（体壁・関節包など）が最も薄い部位を選定する</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🏥</span>臨床的意義</div>
+        <div class="clinical-box">
+          <ul>
+            <li>腹水・胸水・心嚢液・関節液のいずれも、種類に関わらず「無エコー領域」として同定できる統一的な判断基準である</li>
+            <li>複数の液体ポケットが存在する場合、最も大きく・体壁に近い部位を選択することで安全で確実な穿刺が可能となる</li>
+            <li>血腫・膿瘍は内容物により低エコーや混合エコーを呈することがあり、単純液体と鑑別しながら評価する必要がある</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔍</span>関連概念・鑑別</div>
+        <div class="related-box">
+          <table class="compare-table">
+            <tr><th>所見</th><th>エコー輝度</th><th>意味</th></tr>
+            <tr><td>単純液体（腹水・胸水・関節液）</td><td>無エコー（黒）</td><td>穿刺の最良ターゲット</td></tr>
+            <tr><td>血腫（凝固あり）</td><td>低〜混合エコー</td><td>穿刺困難な場合あり</td></tr>
+            <tr><td>膿瘍</td><td>低〜混合エコー</td><td>内部デブリで複雑</td></tr>
+            <tr><td>後方エコー増強</td><td>液体背側が明るい</td><td>液体貯留のサイン</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚠️</span>注意点</div>
+        <div class="caution-box">
+          <ul>
+            <li>脂肪組織も低エコーを呈するため、「黒い＝液体」と単純に判断してはならない。後方エコー増強や形状変化（圧迫による変形）で液体であることを確認する</li>
+            <li>少量の液体は描出困難なことがある。体位変換（患側を下にする）や重力の影響を利用して液体を集積させる工夫が有効である</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── D4.297 ── -->
+  <div class="accordion-item" id="d4-297">
+    <button class="accordion-trigger" onclick="toggle(this)">
+      <span class="item-num">D4.297</span>
+      <span class="item-title">リアルタイム超音波ガイド下での針の誘導</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔰</span>初学者向け説明</div>
+        <div class="beginner-box">
+          <p>ゲームのカーレースで「画面を見ながらコントローラーを操作する」のと同じイメージです。針（車）の動きを常に画面上で確認しながら、ターゲット（ゴール）へ向けて誘導します。「今針の先がどこにあるか」を画面から目を離さずに把握し続けることが核心です。一瞬目を離して針先を見失うと、大事な血管や神経を傷つける可能性があります。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">📖</span>定義</div>
+        <div class="def-box">
+          <p>リアルタイム超音波ガイド下針誘導とは、<strong>針を刺入しながら同時に超音波画面を観察し続け</strong>、針先の位置を常に把握しながら標的へ誘導する動的ガイド手技である。プレスキャンで決定した穿刺計画を実行する段階であり、針と標的の双方をリアルタイムに描出することが要件となる。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚙️</span>メカニズム</div>
+        <div class="mech-box">
+          <ul>
+            <li><strong>針の可視化：</strong>金属針は超音波を強く反射するため、高エコーの点（out-of-plane）または線（in-plane）として描出される</li>
+            <li><strong>Rocking（ロッキング）操作：</strong>プローブを前後に傾けて音響ビームを針に垂直に近づけることで、針先の反射を最大化して視認性を高める</li>
+            <li><strong>Sliding（スライディング）：</strong>プローブを平行移動させて針先を追跡する</li>
+            <li><strong>針の特定：</strong>針先近傍の組織の動きや「振動アーティファクト」でも針先位置を同定できる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🏥</span>臨床的意義</div>
+        <div class="clinical-box">
+          <ul>
+            <li>静的マーキングのみで行う穿刺と比較し、リアルタイムガイドは「意図した部位への正確な到達」を保証できる</li>
+            <li>複数回の穿刺試行を減らし、合併症発生率を有意に低減する</li>
+            <li>深部にある小さな標的（小さな膿瘍・血管など）では特にリアルタイムガイドの価値が高い</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔍</span>関連概念・鑑別</div>
+        <div class="related-box">
+          <table class="compare-table">
+            <tr><th></th><th>静的ガイド（マーキング）</th><th>動的ガイド（リアルタイム）</th></tr>
+            <tr><td>観察タイミング</td><td>刺入前のみ</td><td>刺入中も継続</td></tr>
+            <tr><td>針先の確認</td><td>できない</td><td>常時可能</td></tr>
+            <tr><td>難易度</td><td>低い</td><td>高い（訓練必要）</td></tr>
+            <tr><td>安全性</td><td>中程度</td><td>より高い</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚠️</span>注意点</div>
+        <div class="caution-box">
+          <ul>
+            <li><strong>針先と針体の区別：</strong>画面上に見えている高エコー像が「針先」なのか「針体」なのかを常に意識する。針体だけが見えており針先が見えていない状態で深く進めると過剰刺入となる</li>
+            <li>プローブを強く圧迫すると液体が押しのけられ、穿刺できる液体量が減少することがある</li>
+            <li>清潔域・不潔域の管理：術者の手（穿刺手）は清潔に保ちながらプローブを操作する手（非利き手）との役割を明確に分担する</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── D4.298 ── -->
+  <div class="accordion-item" id="d4-298">
+    <button class="accordion-trigger" onclick="toggle(this)">
+      <span class="item-num">D4.298</span>
+      <span class="item-title">平行法（in-plane法）と交差法（out-of-plane法）</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔰</span>初学者向け説明</div>
+        <div class="beginner-box">
+          <p>プローブが出す超音波ビームを「薄い光の板」だとイメージしてください。<br>
+          <strong>平行法（in-plane）：</strong>この光の板に沿って針を真横から刺す方法。針が「光の板の中」を通るので、針全体が線として見えます。まるで「矢が弓の軌道に沿って飛ぶ」イメージ。<br>
+          <strong>交差法（out-of-plane）：</strong>光の板に対して直角から針を刺す方法。針先が板を通過する瞬間だけ「点」として見えます。まるで「空中に浮かぶシャボン玉を棒でつく」イメージ。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">📖</span>定義</div>
+        <div class="def-box">
+          <ul>
+            <li><strong>平行法（in-plane / 長軸法）：</strong>プローブの長軸方向に沿って針を刺入し、超音波ビーム平面内に針全体を収める手法。針は画面上で「高エコーの線状像」として描出される</li>
+            <li><strong>交差法（out-of-plane / 短軸法）：</strong>プローブの長軸に対して垂直方向から針を刺入する手法。針先は画面上で「高エコーの点状像」として描出される</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚙️</span>メカニズム</div>
+        <div class="mech-box">
+          <ul>
+            <li><strong>in-plane：</strong>超音波ビーム平面と針が同一平面内にあるため、針シャフト全体が音波に照射され線状の高エコー像となる。角度が少しずれるとビームから外れ消えてしまう（操作精度が要求される）</li>
+            <li><strong>out-of-plane：</strong>超音波ビーム平面が針を断面方向に切るため、その断面（点）だけが描出される。針先と針体の区別が困難なため、「点状像が針先かどうか」の判断が重要となる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🏥</span>臨床的意義</div>
+        <div class="clinical-box">
+          <table class="compare-table">
+            <tr><th></th><th>平行法（in-plane）</th><th>交差法（out-of-plane）</th></tr>
+            <tr><td>針全体の可視化</td><td>◎ 可能</td><td>△ 針先のみ</td></tr>
+            <tr><td>刺入角度の自由度</td><td>△ 制限あり</td><td>◎ 柔軟</td></tr>
+            <tr><td>操作難易度</td><td>高い（ビーム合わせ）</td><td>低い（刺入しやすい）</td></tr>
+            <tr><td>主な適応</td><td>血管穿刺・深部ドレナージ</td><td>関節穿刺・浅部穿刺</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔍</span>関連概念・鑑別</div>
+        <div class="related-box">
+          <p>「長軸法＝in-plane」「短軸法＝out-of-plane」は同義である。どちらの手法でも<strong>針先の位置を常に把握する</strong>ことが最重要の共通原則である。in-planeは「見えているものが全て」だが、out-of-planeは「点が先端か体か」の確認が必要であることを常に意識する。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚠️</span>注意点</div>
+        <div class="caution-box">
+          <ul>
+            <li>out-of-plane法では画面に見える「点」が針先ではなく針体の断面である場合、実際の針先は画面より深い位置にある可能性がある。「点が動くか・消えるか」を確認しながら進める</li>
+            <li>in-plane法はビーム平面の幅が非常に薄いため（1〜2mm）、わずかな操作でビームから針が外れて見えなくなる。ビームを針に合わせ続けるスキルが必要</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── D4.299 ── -->
+  <div class="accordion-item" id="d4-299">
+    <button class="accordion-trigger" onclick="toggle(this)">
+      <span class="item-num">D4.299</span>
+      <span class="item-title">手と目の協調運動・ファントムトレーニング</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔰</span>初学者向け説明</div>
+        <div class="beginner-box">
+          <p>ピアノを弾くとき、最初は楽譜を見ながら鍵盤を叩くのがバラバラになりますよね。でも練習を重ねると、手が自然に動くようになります。超音波ガイド下穿刺も同じです。「画面（エコー）を見る眼」と「針を動かす手」を連動させる「眼と手の協調運動（hand-eye coordination）」は、知識だけでは身につかない身体的スキルです。だから練習用模型（ファントム）を使ってしっかり訓練することが欠かせません。</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">📖</span>定義</div>
+        <div class="def-box">
+          <ul>
+            <li><strong>手と目の協調運動（Hand-Eye Coordination）：</strong>超音波画面を見ながら同時に針を操作するために必要な、視覚情報と手の動作を連動させる認知・運動スキル</li>
+            <li><strong>ファントムトレーニング：</strong>人体を模した訓練用模型（ファントム）または代替素材（豆腐・ゼラチン・市販の穿刺練習キットなど）を用いて、患者に対して実施する前に超音波ガイド下穿刺スキルを習得・維持する訓練法</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚙️</span>メカニズム</div>
+        <div class="mech-box">
+          <ul>
+            <li>超音波画面は、術者の手元（針）を直接視覚するのではなく、<strong>空間的に変換された二次元画像</strong>を介して針の位置を把握するという、通常の視覚-運動連携とは異なる認知処理が求められる</li>
+            <li>ファントムはゼラチン・ポリビニルアルコール（PVA）・豆腐などの素材で作られ、超音波上で実組織に近い音響特性（エコー輝度・テクスチャ）を再現する</li>
+            <li>繰り返しの練習により、「画面上の針の動き」と「手の動き」が神経学的に統合（motor learning）されていく</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🏥</span>臨床的意義</div>
+        <div class="clinical-box">
+          <ul>
+            <li>患者への初回施行前にスキルの基礎を習得できるため、医療安全の観点から非常に重要である</li>
+            <li>経験を積んだ後も、手技の維持・スキルの確認・新手法の習得のためにファントム練習は有効である</li>
+            <li>救急・集中治療の現場では、緊急時に冷静かつ正確に手技を行うための「筋肉記憶（muscle memory）」を形成するうえで日常的な訓練が不可欠である</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">🔍</span>関連概念・鑑別</div>
+        <div class="related-box">
+          <ul>
+            <li><strong>シミュレーション教育 vs 実臨床：</strong>ファントムは実組織と完全に同一ではないが、基礎的な針の誘導スキル習得に有効。実臨床ではファントムとは異なる組織抵抗・患者の動き・緊張感が加わる</li>
+            <li><strong>スキルの維持（skill maintenance）：</strong>外科的手技と同様、超音波ガイド下穿刺も使わなければ衰える。定期的な練習が推奨される</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <div class="block-label"><span class="emoji">⚠️</span>注意点</div>
+        <div class="caution-box">
+          <ul>
+            <li>ファントムで「できる」ようになっても、実患者では組織の硬さ・呼吸性変動・協力度の違いなどにより別の困難が生じる。ファントムはスタートラインであり、実臨床での経験とフィードバックが不可欠</li>
+            <li>オリエンテーション（プローブの向きと画面の左右対応）はファントム練習の最初に徹底して確認する。逆向きのまま刷り込まれると実臨床で誤刺につながる</li>
+            <li>モニター・プローブ・術者の視線・穿刺する手が一直線に並ぶセッティングを、ファントム練習の段階から習慣づける</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SUPPLEMENT ── -->
+  <div class="supplement">
+    <h2>💡 Claude補足</h2>
+    <p>NotebookLMの出力は全体として正確であり、重大な誤りは見当たりませんでした。以下、試験対策・臨床実践上の重要補足を追記します。</p>
+    <ul>
+      <li><strong>成功率の数値について：</strong>資料中の「ランドマーク法78% vs 超音波ガイド法90%超」の数値は関節穿刺に関するものであり、部位・手技・研究によって大きく異なります。数値はあくまで参考として理解し、「ガイド法が有意に優れる」という方向性を押さえてください。</li>
+      <li><strong>in-plane / out-of-planeの使い分け：</strong>資料では両手法の特徴が記載されていますが、実際の使い分けとして、血管（中心静脈・動脈）穿刺では<strong>in-plane</strong>が推奨されることが多く、関節穿刺・浅部組織では<strong>out-of-plane</strong>が使いやすい場合が多いです。「どちらが絶対に正しい」ではなく状況に応じた選択が重要です。</li>
+      <li><strong>後方エコー増強（Posterior Acoustic Enhancement）：</strong>D4.296の液体同定において重要なアーティファクトですが、資料内では明示されていません。液体の背側が明るく見えるこの所見は、液体確認の補助所見として試験でも頻出です。</li>
+      <li><strong>清潔操作について：</strong>資料では触れられていますが、具体的なプロトコルとして「滅菌プローブカバー＋滅菌エコーゲル」が穿刺ガイド時の標準的清潔操作であることを認識してください。外側に滅菌ゲルを塗布し、プローブカバー外面にも同様のゲルを用います。</li>
+      <li><strong>Dry tapについて：</strong>「空刺」として和訳されますが、試験では英語（Dry tap）でも問われます。「液体があるはずの部位に刺したが液体が引けない」という状態を指し、超音波ガイド法はこれを予防するための重要な手段です。</li>
+    </ul>
+  </div>
+
+  <!-- ── QUIZ LINK ── -->
+  <div class="quiz-banner">
+    <div>
+      <strong>理解度チェック</strong>
+      <p>Ch23の問題集で学習内容を確認しましょう</p>
+    </div>
+    <a class="quiz-link" href="../quiz/ch23_quiz.html">問題集を解く →</a>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>参考文献：Hoppmann et al. (2022) — POCUS curriculum framework</p>
+  <p style="margin-top:6px;">D4.294〜D4.299：穿刺手技に関する超音波ガイドの基礎概念</p>
+  <p style="margin-top:12px;"><a href="../index.html">← POCUS-LOOP 目次に戻る</a></p>
+</footer>
+
+<script>
+function toggle(btn) {
+  const item = btn.closest('.accordion-item');
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>

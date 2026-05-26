@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch21 頭頚部 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface-alt: #f7f8fa;
+  --border: #dde1e8;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --navy: #1e3a5f;
+  --navy-mid: #2a4f82;
+  --navy-light: #3b6fa5;
+  --silver: #c8d3e0;
+  --silver-pale: #e8eef5;
+  --teal: #0f7c7c;
+  --teal-pale: #e0f5f5;
+  --amber: #b45309;
+  --amber-pale: #fef3c7;
+  --rose: #be123c;
+  --rose-pale: #ffe4e6;
+  --violet: #6d28d9;
+  --violet-pale: #ede9fe;
+  --emerald: #065f46;
+  --emerald-pale: #d1fae5;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 10px rgba(30,58,95,0.08);
+  --shadow-lg: 0 8px 32px rgba(30,58,95,0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  color: #fff;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.logo {
+  font-family: 'Crimson Pro', serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.logo-dash { color: var(--silver); margin: 0 1px; }
+.back-link {
+  font-size: 0.82rem;
+  color: var(--silver);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(200,211,224,0.3);
+  border-radius: 20px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.back-link:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+  color: #fff;
+  padding: 52px 24px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+.hero-inner { max-width: 860px; margin: 0 auto; position: relative; }
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--silver);
+  margin-bottom: 10px;
+}
+.hero h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.hero-sub {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.75);
+  max-width: 580px;
+  line-height: 1.7;
+}
+.hero-meta {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--silver);
+}
+
+/* ── TOC ── */
+.toc-wrap {
+  max-width: 860px;
+  margin: 28px auto 0;
+  padding: 0 24px;
+}
+.toc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+.toc-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--navy-mid);
+  margin-bottom: 14px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 6px;
+}
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+.toc-item:hover {
+  background: var(--silver-pale);
+  border-color: var(--border);
+  color: var(--navy);
+}
+.toc-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--navy-light);
+  background: var(--silver-pale);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 860px;
+  margin: 32px auto 60px;
+  padding: 0 24px;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--navy-mid);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-left: 4px;
+}
+
+/* ── ITEM CARD ── */
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.item-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.item-header:hover { background: var(--surface-alt); }
+.item-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--navy-mid);
+  padding: 3px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.item-title-text {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--navy);
+  flex: 1;
+}
+.item-toggle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.item-card.open .item-toggle { transform: rotate(180deg); }
+.item-body {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 24px 22px;
+}
+.item-card.open .item-body { display: block; }
+
+/* ── SECTIONS ── */
+.sec {
+  margin-bottom: 22px;
+}
+.sec:last-child { margin-bottom: 0; }
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--silver-pale);
+}
+.sec-icon { font-size: 1rem; }
+.sec-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.85; }
+.sec-text p { margin-bottom: 8px; }
+.sec-text p:last-child { margin-bottom: 0; }
+
+/* ── CALLOUTS ── */
+.callout {
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin: 12px 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  border-left: 4px solid;
+}
+.callout.beginner { background: var(--teal-pale); border-color: var(--teal); }
+.callout.definition { background: var(--silver-pale); border-color: var(--navy-mid); }
+.callout.mechanism { background: var(--amber-pale); border-color: var(--amber); }
+.callout.clinical { background: var(--emerald-pale); border-color: var(--emerald); }
+.callout.related { background: var(--violet-pale); border-color: var(--violet); }
+.callout.caution { background: var(--rose-pale); border-color: var(--rose); }
+
+/* ── SUPPLEMENT ── */
+.supplement {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2a4f82 100%);
+  border-radius: var(--radius);
+  padding: 28px 28px 24px;
+  margin-top: 40px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.supplement::before {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.supplement-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--silver);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.supplement-body {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.85);
+  position: relative;
+}
+.supplement-body p { margin-bottom: 10px; }
+.supplement-body p:last-child { margin-bottom: 0; }
+.supplement-body strong { color: #fff; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.55);
+  padding: 28px 24px;
+  font-size: 0.78rem;
+  text-align: center;
+  line-height: 1.7;
+}
+footer a { color: var(--silver); text-decoration: none; }
+.footer-inner { max-width: 860px; margin: 0 auto; }
+.d4-note {
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .hero { padding: 36px 16px 32px; }
+  .toc-wrap, main { padding: 0 16px; }
+  .item-header { padding: 14px 16px; gap: 10px; }
+  .item-body { padding: 18px 16px; }
+  .toc-grid { grid-template-columns: 1fr; }
+  .supplement { padding: 20px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <span class="logo">POCUS<span class="logo-dash">—</span>LOOP</span>
+  <a href="../index.html" class="back-link">← 目次に戻る</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">CHAPTER 21</div>
+    <h1>頭頚部</h1>
+    <p class="hero-sub">甲状腺・頸部の超音波走査。解剖学的ランドマークを軸に、縦断像・横断像の読影から甲状腺葉・峡部・腫瘤・嚢胞の系統的評価まで学びます。</p>
+    <div class="hero-meta">
+      <span class="hero-badge">D4.216〜D4.229</span>
+      <span class="hero-badge">14項目</span>
+      <span class="hero-badge">甲状腺 · 頸部走査</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc-wrap">
+  <div class="toc-card">
+    <div class="toc-title">▸ この章の項目</div>
+    <div class="toc-grid">
+      <a href="#d4216" class="toc-item"><span class="toc-num">D4.216</span>縦断像・横断像の走査</a>
+      <a href="#d4217" class="toc-item"><span class="toc-num">D4.217</span>甲状腺葉</a>
+      <a href="#d4218" class="toc-item"><span class="toc-num">D4.218</span>甲状腺峡部</a>
+      <a href="#d4219" class="toc-item"><span class="toc-num">D4.219</span>気管・気道構造</a>
+      <a href="#d4220" class="toc-item"><span class="toc-num">D4.220</span>総頸動脈・内頸静脈</a>
+      <a href="#d4221" class="toc-item"><span class="toc-num">D4.221</span>甲状腺腫大</a>
+      <a href="#d4222" class="toc-item"><span class="toc-num">D4.222</span>甲状腺炎症所見</a>
+      <a href="#d4223" class="toc-item"><span class="toc-num">D4.223</span>甲状腺腫瘤</a>
+      <a href="#d4224" class="toc-item"><span class="toc-num">D4.224</span>甲状腺嚢胞</a>
+      <a href="#d4225" class="toc-item"><span class="toc-num">D4.225</span>気管偏位</a>
+      <a href="#d4226" class="toc-item"><span class="toc-num">D4.226</span>輪状甲状靱帯</a>
+      <a href="#d4227" class="toc-item"><span class="toc-num">D4.227</span>頸部リンパ節</a>
+      <a href="#d4228" class="toc-item"><span class="toc-num">D4.228</span>頸部腫脹の評価</a>
+      <a href="#d4229" class="toc-item"><span class="toc-num">D4.229</span>画像の方向・オリエンテーション</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+  <div class="section-label">INSTRUCTIONAL CONTENT</div>
+
+  <!-- D4.216 -->
+  <div class="item-card" id="d4216">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.216</span>
+      <span class="item-title-text">縦断像・横断像の走査</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          頸部の超音波は「輪切り（横断像）」と「縦切り（縦断像）」の2方向で見ます。輪切りにするとリング状に気管や甲状腺が見え、縦切りにすると気道や血管の走行が帯状に追えます。地図で言えば、平面図と立面図を両方確認するようなイメージです。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          <strong>横断像（短軸像）</strong>：プローブマーカーを患者の右側に向け、頸部を輪切りに描出する断面。気管・甲状腺・頸部血管を同時に観察できる。<br>
+          <strong>縦断像（長軸像・矢状断）</strong>：プローブを縦方向に置き、気道や血管の走行に沿って観察する断面。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          横断像では、気管の前面に存在するair-mucosa界面が高輝度弧状に描出され、その両脇に甲状腺の低エコー域が三角形状に現れる。縦断像では気道の高輝度線状反射が連続して追跡でき、気管軟骨の評価や輪状甲状靱帯の同定に有用。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          気道管理（挿管・輪状甲状靱帯穿刺）や甲状腺疾患の評価では、横断像で全体配置を確認したのち縦断像で詳細を確認する二段階アプローチが標準。緊急時には横断像で素早く気道と甲状腺の位置関係を把握することが優先される。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          横断像と縦断像は互いに補完的。血管・気道の走行評価には縦断像が優れ、左右対称性・腫瘤の偏位評価には横断像が優れる。同じ構造物でも断面によって形状が異なるため、必ず両断面で確認する習慣が重要。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          横断像でプローブマーカーの向きを誤ると、画面の左右と患者の左右が逆転する。特に緊急気道管理では誤認が重大事故につながるため、マーカーの向きを必ず確認してから描出を開始する。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.217 -->
+  <div class="item-card" id="d4217">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.217</span>
+      <span class="item-title-text">甲状腺葉</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          首の横断像を見ると、真ん中に丸く白く光る「気管」があり、その両脇に暗い三角形が見えます。これが甲状腺の葉です。ちょうど「気管という太い柱の左右に翼を広げた蝶」のような形をしています。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          甲状腺葉は甲状腺の主要構成部位で、左右一対存在する。超音波横断像では気管の左右に位置し、三角形〜涙滴形の低〜中エコー域として描出される。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          甲状腺実質は周囲の筋肉・結合組織に比べて超音波の散乱・吸収特性が異なるため、相対的に低エコー（暗い灰色）として画像化される。正常甲状腺は均質な実質エコーを呈し、内部に小嚢胞を散在させることもある。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          甲状腺葉の大きさ・エコー輝度・均質性を評価することで、甲状腺炎・腫大・腫瘤の有無を判断する。POCUSでは特に頸部腫脹の緊急評価に利用される。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          甲状腺葉 vs 総頸動脈：甲状腺は拍動せず、プローブで圧迫しても潰れない実質性構造。総頸動脈は拍動あり・円形・圧迫で潰れにくく、内部は無エコー。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          左右差があっても必ずしも病的ではない。エコー輝度の評価は周囲筋との相対的比較で行うが、ゲイン設定によって見え方が変わるため一定の設定で評価すること。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.218 -->
+  <div class="item-card" id="d4218">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.218</span>
+      <span class="item-title-text">甲状腺峡部</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          左右の甲状腺葉を気管の前で橋渡しするのが「峡部（きょうぶ）」です。気管の第2〜3気管軟骨の前にある細い橋のような部分で、ここを目印に輪状甲状靱帯の位置を特定します。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          甲状腺峡部は左右の甲状腺葉を気管前面で結ぶ橋渡し部分。第2〜3気管軟骨の前面に位置し、厚さは通常数mmの薄い実質組織。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          横断像において、気管前面の高輝度弧（air-mucosa界面）の直上に低エコー帯として描出される。縦断像では気管軟骨の番号カウントと組み合わせて位置特定が可能。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          気管切開・輪状甲状靱帯穿刺（CRIC）の際の重要な解剖学的ランドマーク。峡部の直下が気管穿刺の目標部位であり、峡部を同定することで手技の安全性が向上する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          峡部の肥厚は甲状腺疾患（橋本病・バセドウ病など）のサインとなり得る。厚さ3〜5mm以上を肥厚と判断する場合が多い。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          峡部が極めて薄い、または欠如している症例もある。鎖骨上縁からのアプローチ角度次第で峡部が見えにくくなるため、プローブ角度の微調整が必要。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.219 -->
+  <div class="item-card" id="d4219">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.219</span>
+      <span class="item-title-text">気管・気道構造</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          気管は空気の通り道なので、超音波では「空気と粘膜の境界」が非常に強く反射します。横断像では白く輝く弧（アーチ）として見え、その奥はリバーブアーチファクトで白い縞模様になります。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          気管はC字型の軟骨リングが積み重なった管状の気道構造。超音波では内腔の空気によるair-mucosa界面が高輝度線として描出され、その深部には多重反射アーチファクトが生じる。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          気管内の空気と粘膜の音響インピーダンス差が極めて大きいため、ほぼ全反射が起こる。これが高輝度の界面エコーと多重反射（リバーブアーチファクト）を生む。気管軟骨は低エコー〜高エコーで環状に描出される。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          気管の正中性確認・偏位の評価・挿管後の気管内チューブ確認（ダブルトラクトサイン消失確認）に活用。縦断像での気管軟骨カウントにより輪状甲状靱帯の位置同定が可能。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          食道との鑑別：食道は気管の左後方（通常）に存在し、嚥下動作で内容物が通過するのを観察できる。気管は正中にあり、内部に空気エコーがある。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          気管内の空気による強い多重反射のため、深部構造は観察困難。気管後壁の評価には限界があることを念頭に置く。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.220 -->
+  <div class="item-card" id="d4220">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.220</span>
+      <span class="item-title-text">総頸動脈・内頸静脈</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          甲状腺の外側には太い血管が2本あります。ドクドクと拍動する「総頸動脈（CCA）」と、呼吸で大きさが変わりプローブで潰れる「内頸静脈（IJV）」です。血管ならではのこれらの特徴で見分けられます。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          <strong>総頸動脈（CCA）</strong>：甲状腺の外側〜後外側に位置する拍動性の動脈。内部は無エコー、壁は厚く円形断面。<br>
+          <strong>内頸静脈（IJV）</strong>：CCAの外側〜前外側に位置する静脈。内部は無エコーだが呼吸・体位で可変性がある。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          CCAは心拍動に同期した拍動が確認可能。IJVはプローブ圧迫で虚脱しやすく、吸気時に拡大・呼気時に縮小するなど体位・呼吸依存性を示す。カラードップラーで動静脈を確実に識別可能。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          中心静脈カテーテル留置・頸部手術前の血管評価・頸部腫瘤との鑑別に必須。IJVは超音波ガイド下穿刺の標準ランドマークであり、誤って動脈穿刺しないためにも構造の確実な識別が重要。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          CCA vs IJV：拍動・圧迫可変性・カラードップラーで鑑別。甲状腺葉 vs 血管：血管は内部が無エコーで甲状腺の外側に位置する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          IJVは体位・静脈圧によって著しく大きさが変わることがある。低容量血症では虚脱して同定困難になる場合があり、トレンデレンブルグ体位で同定性が向上する。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.221 -->
+  <div class="item-card" id="d4221">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.221</span>
+      <span class="item-title-text">甲状腺腫大</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          甲状腺が全体的に大きくなった状態が「甲状腺腫（甲状腺腫大）」です。超音波では気管両脇の三角形がふっくらと膨らんでいる様子として確認できます。視診でわかるほど大きくなる前に超音波で早期発見できます。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          甲状腺葉の容積・径の増大。成人の甲状腺葉の正常大きさは縦約4〜5cm、横幅約1.5〜2cm、厚さ1.5〜2cmを目安とし、これを超える場合に腫大と判断する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          TSH過剰刺激（ヨード欠乏・バセドウ病）、炎症（橋本病・亜急性甲状腺炎）、腫瘍性変化など様々な機序で甲状腺が腫大する。超音波では葉の全方向的な径増大と、しばしばエコー輝度の変化・不均質性が伴う。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          頸部前面の腫脹を訴える患者で、甲状腺腫大か否かを迅速に判断するのにPOCUSは有効。腫大の確認後、内部構造の不均質性・結節・血流増加の有無で疾患の絞り込みを行う。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          びまん性腫大（橋本病・バセドウ病）vs 結節性腫大（多結節性甲状腺腫）。甲状腺外の頸部腫瘤（リンパ節腫大・嚢胞）との鑑別も重要。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          胸骨後方に甲状腺が伸展する「胸骨後甲状腺腫」は超音波での評価が困難。気管偏位・頸部前面腫脹が著明な場合はCTでの追加評価を要する。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.222 -->
+  <div class="item-card" id="d4222">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.222</span>
+      <span class="item-title-text">甲状腺炎症所見（Cobblestone様変化）</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          甲状腺が炎症を起こすと、皮下組織や甲状腺前面がまるで石畳（cobblestone）のように、ボコボコした不均質な網目模様に見えます。これは組織内にむくみ（浮腫）が生じているサインです。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          甲状腺前面の皮下組織に微小な高輝度の網目状変化（cobblestone pattern / 敷石状変化）が生じる所見。炎症・浮腫・リンパ球浸潤を反映する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          炎症によって皮下組織内の液体成分が増加し、脂肪・結合組織・液体が混在した不均質な音響環境が形成される。これが小葉状の高輝度エコー網目模様として画像化される。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          発熱・頸部疼痛・頸部腫脹の患者においてcobblestone様変化を認めた場合、甲状腺炎（亜急性甲状腺炎・化膿性甲状腺炎・橋本病急性増悪）を疑う根拠となる。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          Cobblestone様変化は甲状腺炎に限らず、他の炎症性頸部疾患（峡部膿瘍・頸部蜂窩織炎）でも見られる。甲状腺実質のエコー変化と合わせて判断する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          Cobblestone様変化は非特異的所見であり、単独では診断確定に至らない。臨床症状・甲状腺機能検査（TSH、FT3、FT4）・CRPとの組み合わせで総合判断する。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.223 -->
+  <div class="item-card" id="d4223">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.223</span>
+      <span class="item-title-text">甲状腺腫瘤</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          甲状腺の中に「しこり（腫瘤・結節）」ができた状態です。超音波では周囲の甲状腺実質と異なる輝度・質感のかたまりとして見えます。良性か悪性かの鑑別に超音波所見が重要な手がかりとなります。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          甲状腺実質内の限局性病変。超音波でのエコー性状（低エコー・等エコー・高エコー・複合性）、辺縁の性状（平滑・不整）、石灰化の有無、血流パターンを評価する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          腫瘤の音響特性は組織構成（濾胞・コロイド・石灰化・壊死・線維化）によって異なる。低エコー・不整辺縁・微小石灰化・縦横比1以上は悪性リスクが高いとされる（TI-RADS分類）。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          POCUS段階では腫瘤の有無・個数・大まかな性状確認が目標。詳細評価はTI-RADSに基づく精査（造影CT・細胞診）に委ねるが、発見トリガーとしてのPOCUSの役割は大きい。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          腫瘤 vs 嚢胞：嚢胞は内部が無エコーで後方エコー増強を伴う。腫瘤は内部にエコーがある実質性〜複合性病変。腺腫 vs 癌：超音波だけで確定診断は困難であり、高リスク所見があれば細胞診が必要。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          POCUSは腫瘤の発見と大まかな評価に有用だが、TI-RADSに基づく正式評価は専門医による精査を要する。偶発的に発見された腫瘤（incidentaloma）への対応フローを理解しておくことが重要。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.224 -->
+  <div class="item-card" id="d4224">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.224</span>
+      <span class="item-title-text">甲状腺嚢胞</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          嚢胞は液体が入った「袋（ふくろ）」です。超音波では真っ黒（無エコー）に見え、その向こう側の組織が白く明るく見えます（後方エコー増強）。この「真っ黒で向こうが明るい」が嚢胞の典型的なサインです。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          甲状腺実質内の液体貯留腔。超音波所見として：内部が無エコー（ないしは液体成分）・辺縁が平滑・後方エコー増強を呈するのが特徴。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          液体は超音波をほとんど吸収・散乱せずに通過させるため、後壁からの反射が強く後方エコー増強として描出される。内部に出血や感染が起きると内部エコーが出現し、複合嚢胞（complex cyst）の像になる。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          単純嚢胞は通常良性であり、経過観察が原則。内部複雑性・隔壁・壁在結節がある複合嚢胞は悪性リスクが上昇し、精査を要する。大きな嚢胞が気管を圧迫する場合は手術適応になり得る。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          単純嚢胞（無エコー・後方増強）vs 複合嚢胞（内部エコーあり・隔壁）vs 固形腫瘤（内部エコーあり・後方増強なし）。エコー特性の読み取りが分類の鍵。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          内部出血を起こした嚢胞は内部エコーが生じて複合嚢胞に見える。自然経過での変化追跡が重要であり、急激に大きくなる嚢胞や疼痛を伴う嚢胞は出血嚢胞や悪性変化を疑う。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.225 -->
+  <div class="item-card" id="d4225">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.225</span>
+      <span class="item-title-text">気管偏位</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          気管は通常、首の真ん中にあります。しかし腫瘤や炎症があると、その圧力によって気管が左または右に押しやられます。これが「気管偏位」であり、横断像で左右対称性がなくなることで気づきます。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          気管が正中から左右いずれかに偏位している状態。超音波横断像で気管が画面中央からずれて描出される所見。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          一側の甲状腺腫大・腫瘤・膿瘍・血腫、胸腔内病変（気胸・胸水・縦隔腫瘤）、気管腕頭動脈圧迫などが気管を偏位させる。偏位方向と原因部位の関係（圧排 vs 牽引）により病変の特定が可能。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          気管偏位は気道管理の難易度を上げる重要な所見。挿管前の超音波評価で気管偏位の有無と方向を確認することで、困難気道への事前準備が可能。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          圧排（mass effect）による偏位：腫瘤側と反対方向への偏位。牽引による偏位：線維化・癒着による同側への偏位。胸腔内圧差による偏位（テンション気胸での偏位）。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          プローブの当て方が斜めになると気管が偏位しているように見えることがある（擬似偏位）。正確な評価にはプローブを真正面から垂直に当てることが必須。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.226 -->
+  <div class="item-card" id="d4226">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.226</span>
+      <span class="item-title-text">輪状甲状靱帯</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          輪状甲状靱帯（CTM: cricothyroid membrane）は、甲状軟骨と輪状軟骨の間にある薄い靱帯です。緊急気道確保（クリコサイロイドトミー）の刺入部位であり、超音波での正確な同定が命を救います。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          甲状軟骨下縁と輪状軟骨上縁の間に位置する膜様靱帯構造。正中縦断像で甲状腺峡部の直下、気管軟骨の上部に描出される。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          縦断像で気管を尾側から追いながらプローブを移動すると、輪状軟骨（低エコー半円形）→輪状甲状靱帯（高輝度の薄い帯）→甲状軟骨（高エコー）の順に描出される。甲状腺峡部が重なる場合は横断像で峡部の下端を同定してから縦断像に切り替える。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          Cannot intubate, cannot oxygenate（CICO）状況における輪状甲状靱帯切開（緊急気道確保）の刺入部位同定に直結。体表ランドマーク触診困難症例（肥満・頸部腫脹・外傷変形）で超音波ガイドの有用性が高い。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          輪状軟骨 vs 気管軟骨リング：輪状軟骨は1つで完全な輪を形成し、気管軟骨はC字型で後壁に軟骨がない。輪状甲状靱帯は輪状軟骨の直上に位置する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          CTMは非常に薄く（数mm）、肥満患者では描出困難なことがある。緊急時に備えて平常時からのシミュレーション訓練が重要。超音波で事前に皮膚表面をマーキングしておく手法（TRACHEAL RAPID ULTRASOUND IN SITU / TRUSI）が普及しつつある。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.227 -->
+  <div class="item-card" id="d4227">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.227</span>
+      <span class="item-title-text">頸部リンパ節</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          頸部には多数のリンパ節が分布しています。正常リンパ節はレンズ豆形で、中央に高輝度の脂肪門（hilum）があります。これが「脂肪門ありの楕円形」なら良性の可能性が高く、「丸くて無エコーで門がない」なら病的変化を疑います。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          頸部リンパ節は頸部の免疫器官。超音波での正常所見：長径/短径比（L/S比）>2の楕円形、中央に高輝度の門（hilum）、均質な実質エコーを呈する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          リンパ節腫大・球形化・hilum消失・内部の不均質エコー・外側への血流（周辺型血流）は悪性・転移性変化を示唆する。壊死巣は無エコー域として描出される。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          頸部腫脹の原因として①感染性（反応性）リンパ節炎②悪性リンパ腫③転移性リンパ節の鑑別に活用。甲状腺癌の頸部転移の評価にも重要で、気管傍・頸静脈鎖リンパ節の評価が必要。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          反応性リンパ節（楕円形・hilumあり・均質）vs 転移性リンパ節（球形・hilum消失・不均質・周辺血流）vs 悪性リンパ腫（球形・均質・hilum消失）。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          リンパ節短径10mm以上を腫大の基準とすることが多いが、解剖学的部位によって基準値が異なる。POCUSはスクリーニングと定性評価が主目的であり、精密な計測・評価には専門医による精査が必要。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.228 -->
+  <div class="item-card" id="d4228">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.228</span>
+      <span class="item-title-text">頸部腫脹の評価</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          「首が腫れている」という主訴に対し、POCUSで「何が・どこで・どれくらい腫れているか」を素早く確認します。甲状腺そのもの・リンパ節・血管・膿瘍のどれなのかを体系的にスキャンして絞り込みます。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          頸部腫脹の超音波評価とは、前頸部・側頸部を横断像・縦断像で系統的に走査し、腫脹の起源（甲状腺・リンパ節・血管・軟部組織）と性状（嚢胞性・充実性・炎症性）を特定するプロセス。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          甲状腺腫大は気管両脇の三角形の拡大として、リンパ節は小楕円形の集積として、蜂窩織炎はcobblestone様変化として、膿瘍は不整形の無・低エコー域として描出される。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          発熱・頸部痛・呼吸困難を伴う頸部腫脹の緊急評価では、気道圧迫の有無（気管偏位・気道狭窄）の確認が最優先。深頸部膿瘍は超音波で同定し、早期ドレナージへの判断に直結する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          甲状腺腫大 / リンパ節腫大 / 頸部膿瘍 / 甲状舌管嚢胞（正中）/ 側頸嚢胞（胸鎖乳突筋内側）/ 脂肪腫。各疾患の典型的超音波所見を把握することが鑑別の要点。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          深頸部感染（扁桃周囲膿瘍・咽後膿瘍）は超音波だけでは評価が難しく、造影CTが必要なケースが多い。POCUSは表在性・前頸部評価に強みがある。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4.229 -->
+  <div class="item-card" id="d4229">
+    <div class="item-header" onclick="toggleItem(this)">
+      <span class="item-num">D4.229</span>
+      <span class="item-title-text">画像の方向・オリエンテーション</span>
+      <span class="item-toggle">▼</span>
+    </div>
+    <div class="item-body">
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔰</span>初学者向け説明</div>
+        <div class="callout beginner">
+          超音波画像は「プローブマーカーの側が画面の左」に表示されるのが基本ルールです。頸部横断像ではマーカーを患者の右側に向けるため、画面左＝患者右・画面右＝患者左となります。これを間違えると病変の位置を左右逆に誤認します。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">📖</span>定義</div>
+        <div class="callout definition">
+          超音波画像のオリエンテーションとは、画像上の左右・上下が患者のどの方向に対応するかの対応関係。頸部横断像では「画面左＝患者右」が標準的な表示法。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚙️</span>メカニズム</div>
+        <div class="callout mechanism">
+          プローブマーカー側から発せられた超音波が画像の左側に表示される。横断像では患者の右側にマーカーを向けることで、CTやMRIと同じ「患者の足側から見上げた方向」の画像表示（RAD convention）に一致する。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🏥</span>臨床的意義</div>
+        <div class="callout clinical">
+          画像オリエンテーションの誤認は、穿刺部位の左右誤認・病変の存在側の報告誤りにつながる。チームで同一のコンベンションを共有し、常に検査開始前にマーカー方向を確認する習慣が安全性の基盤となる。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">🔍</span>関連概念・鑑別</div>
+        <div class="callout related">
+          RAD convention（放射線科標準：CT同様、画面左＝患者右）vs 解剖学的コンベンション（画面左＝患者左）。施設や専門科によって異なるため、事前の確認と統一が重要。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-label"><span class="sec-icon">⚠️</span>注意点</div>
+        <div class="callout caution">
+          縦断像（矢状断）では通常「プローブ先端側が画面上部・尾側が画面下部」となるが、アプローチ方向によって変わる。画像保存時は常にオリエンテーション情報をアノテーションとして残すことが推奨される。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLAUDE SUPPLEMENT -->
+  <div class="supplement">
+    <div class="supplement-title">💡 Claude補足</div>
+    <div class="supplement-body">
+      <p><strong>TI-RADSについて（D4.223補足）：</strong>甲状腺腫瘤の超音波分類にはACR TI-RADS（Thyroid Imaging Reporting and Data System）が国際標準として普及しています。エコー性、内部構造、辺縁性状、石灰化、縦横比の5カテゴリーをポイント化し、総合スコアで細胞診適応を判断します。POCUSではスクリーニング同定が主目的ですが、高リスク所見（低エコー・微小石灰化・縦横比≧1・不整辺縁）を一つでも認識できることが重要です。</p>
+      <p><strong>輪状甲状靱帯の超音波同定法（D4.226補足）：</strong>"TRACHEAL RAPID ULTRASOUND IN SITU（TRUSI）"または"STeLLAR法（Sternal notch to Larynx Landmark Assessment with Real-time ultrasound）"など、ガイドライン化された手技が普及しています。縦断像でプローブを正中に当て、胸骨切痕から頭側へスライドしながら気管軟骨→輪状軟骨→CTM→甲状軟骨の順にランドマークを確認します。</p>
+      <p><strong>音速の設定値について：</strong>本教材の他章でも言及がありますが、超音波装置は軟部組織内の音速を1,540 m/s（一部機器では1,530 m/s）として計算します。頸部の甲状腺・筋肉などは均質な軟部組織であり、この仮定からの乖離は最小限です。</p>
+      <p><strong>食道の描出（D4.219補足）：</strong>食道は気管の左後方に位置しますが、右側に位置する場合（右側食道）もまれにあります。気管後壁の左後方に低エコー性の実質様構造が見えた場合、患者に嚥下してもらうと内容物の通過（蠕動）が確認でき食道と同定できます。</p>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p>Reference: Hoppmann et al. (2022). <em>Point-of-Care Ultrasound Curriculum</em>.</p>
+    <p class="d4-note">D4.216–D4.229 | 頭頚部（甲状腺・頸部走査） | Ch21 | POCUS-LOOP Educational Platform</p>
+  </div>
+</footer>
+
+<script>
+function toggleItem(header) {
+  const card = header.closest('.item-card');
+  card.classList.toggle('open');
+}
+// Open first item by default
+document.addEventListener('DOMContentLoaded', () => {
+  const first = document.querySelector('.item-card');
+  if (first) first.classList.add('open');
+});
+</script>
+</body>
+</html>

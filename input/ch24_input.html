@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch24 プロトコル：eFAST・RUSH | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c2e;
+    --surface2: #1a2640;
+    --border: #253354;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --accent3: #f59e0b;
+    --accent-rush: #10b981;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-muted: #64748b;
+    --red: #ef4444;
+    --orange: #f97316;
+    --purple: #a78bfa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── ヘッダー ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,17,32,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .back-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-family: 'JetBrains Mono', monospace;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* ── ヒーロー ── */
+  .hero {
+    background: linear-gradient(135deg, #0b1120 0%, #0f1e3a 50%, #0b1120 100%);
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(59,130,246,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(16,185,129,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--accent2);
+    background: rgba(6,182,212,0.12);
+    border: 1px solid rgba(6,182,212,0.3);
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+
+  .hero-subtitle {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .d4-range {
+    display: inline-flex;
+    gap: 0.5rem;
+  }
+
+  .d4-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.35);
+    color: var(--accent);
+  }
+
+  /* ── プロトコル比較カード ── */
+  .protocol-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 860px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .protocol-compare { grid-template-columns: 1fr; }
+  }
+
+  .proto-card {
+    border-radius: 14px;
+    padding: 1.4rem;
+    border: 1px solid;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .proto-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .proto-card.efast {
+    background: rgba(59,130,246,0.07);
+    border-color: rgba(59,130,246,0.25);
+  }
+  .proto-card.efast::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  .proto-card.rush {
+    background: rgba(16,185,129,0.07);
+    border-color: rgba(16,185,129,0.25);
+  }
+  .proto-card.rush::before { background: linear-gradient(90deg, var(--accent-rush), #06b6d4); }
+
+  .proto-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .efast .proto-name { color: var(--accent); }
+  .rush .proto-name { color: var(--accent-rush); }
+
+  .proto-full {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .proto-target {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .proto-target span:first-child {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 0.1rem;
+  }
+
+  .efast .proto-target span:first-child {
+    background: rgba(59,130,246,0.2);
+    color: var(--accent);
+  }
+  .rush .proto-target span:first-child {
+    background: rgba(16,185,129,0.2);
+    color: var(--accent-rush);
+  }
+
+  /* ── メインコンテンツ ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── アコーディオン ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .efast-num { background: rgba(59,130,246,0.2); color: var(--accent); }
+  .rush-num { background: rgba(16,185,129,0.2); color: var(--accent-rush); }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+  }
+
+  details {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+
+  details[open] { border-color: var(--accent); }
+  details.rush-detail[open] { border-color: var(--accent-rush); }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    background: var(--surface);
+    transition: background .15s;
+  }
+
+  summary:hover { background: var(--surface2); }
+  summary::-webkit-details-marker { display: none; }
+
+  .summary-icon {
+    font-size: 1.1rem;
+    width: 2rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .summary-text {
+    flex: 1;
+    font-weight: 500;
+    font-size: 0.92rem;
+  }
+
+  .summary-d4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(59,130,246,0.15);
+    color: var(--accent);
+  }
+
+  .rush-detail .summary-d4 {
+    background: rgba(16,185,129,0.15);
+    color: var(--accent-rush);
+  }
+
+  .chevron {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    transition: transform .2s;
+    flex-shrink: 0;
+  }
+
+  details[open] .chevron { transform: rotate(180deg); }
+
+  .detail-body {
+    padding: 1.4rem 1.4rem 1.6rem;
+    background: var(--bg);
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  /* ── 各フィールド ── */
+  .field {
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    border-left: 3px solid;
+  }
+
+  .field-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .field-content {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.85;
+  }
+
+  .field.beginner {
+    background: rgba(245,158,11,0.07);
+    border-color: var(--accent3);
+  }
+  .field.beginner .field-label { color: var(--accent3); }
+
+  .field.definition {
+    background: rgba(59,130,246,0.07);
+    border-color: var(--accent);
+  }
+  .field.definition .field-label { color: var(--accent); }
+
+  .field.mechanism {
+    background: rgba(167,139,250,0.07);
+    border-color: var(--purple);
+  }
+  .field.mechanism .field-label { color: var(--purple); }
+
+  .field.clinical {
+    background: rgba(16,185,129,0.07);
+    border-color: var(--accent-rush);
+  }
+  .field.clinical .field-label { color: var(--accent-rush); }
+
+  .field.related {
+    background: rgba(6,182,212,0.07);
+    border-color: var(--accent2);
+  }
+  .field.related .field-label { color: var(--accent2); }
+
+  .field.caution {
+    background: rgba(239,68,68,0.07);
+    border-color: var(--red);
+  }
+  .field.caution .field-label { color: var(--red); }
+
+  /* ── 走査部位グリッド ── */
+  .scan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+  }
+
+  @media (max-width: 480px) { .scan-grid { grid-template-columns: 1fr; } }
+
+  .scan-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .scan-item strong {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--accent2);
+    margin-bottom: 0.2rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── RUSHの3要素 ── */
+  .rush-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+    margin-top: 0.6rem;
+  }
+
+  @media (max-width: 500px) { .rush-pillars { grid-template-columns: 1fr; } }
+
+  .pillar {
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid;
+  }
+
+  .pillar.pump { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.3); }
+  .pillar.tank { background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.3); }
+  .pillar.pipes { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.3); }
+
+  .pillar-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+
+  .pillar-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .pump .pillar-name { color: #ef4444; }
+  .tank .pillar-name { color: var(--accent); }
+  .pipes .pillar-name { color: var(--accent3); }
+
+  .pillar-ja { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+
+  .pillar-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ── ショック分類テーブル ── */
+  .shock-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-top: 0.6rem;
+  }
+
+  .shock-table th {
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-weight: 600;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-size: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .shock-table td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid rgba(37,51,84,0.5);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+
+  .shock-table tr:last-child td { border-bottom: none; }
+  .shock-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .shock-type {
+    font-weight: 600;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  /* ── Claude補足 ── */
+  .claude-supplement {
+    margin-top: 3rem;
+    padding: 1.6rem;
+    background: linear-gradient(135deg, rgba(167,139,250,0.08), rgba(59,130,246,0.08));
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .claude-supplement::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--accent));
+  }
+
+  .supplement-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .supplement-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--purple), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .supplement-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--purple), var(--accent));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .supplement-body {
+    font-size: 0.86rem;
+    color: var(--text-dim);
+    line-height: 1.85;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .supplement-item {
+    padding: 0.8rem 1rem;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    border-left: 2px solid var(--purple);
+  }
+
+  .supplement-item strong {
+    color: var(--purple);
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── フッター ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--text-dim); }
+
+  /* ── インライン強調 ── */
+  .hl { color: var(--text); font-weight: 500; }
+  .hl-blue { color: var(--accent); font-weight: 500; }
+  .hl-green { color: var(--accent-rush); font-weight: 500; }
+  .hl-amber { color: var(--accent3); font-weight: 500; }
+  .hl-red { color: var(--red); font-weight: 500; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+
+  /* ── 時間バッジ ── */
+  .time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    margin: 0 0.15rem;
+  }
+  .time-efast { background: rgba(59,130,246,0.15); color: var(--accent); border: 1px solid rgba(59,130,246,0.3); }
+  .time-rush { background: rgba(16,185,129,0.15); color: var(--accent-rush); border: 1px solid rgba(16,185,129,0.3); }
+
+  /* ul スタイル */
+  .field-content ul {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .field-content li::marker { color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- ── ヘッダー ── -->
+<header>
+  <span class="logo">POCUS—LOOP</span>
+  <a class="back-link" href="../index.html">← 目次に戻る</a>
+</header>
+
+<!-- ── ヒーロー ── -->
+<div class="hero">
+  <div class="chapter-badge">📋 CHAPTER 24</div>
+  <h1>プロトコル：eFAST・RUSH</h1>
+  <p class="hero-subtitle">緊急場面で命を救う「2つの超音波ルーティン」</p>
+  <div class="d4-range">
+    <span class="d4-tag">D4.300</span>
+    <span class="d4-tag">D4.301</span>
+  </div>
+</div>
+
+<!-- プロトコル比較カード -->
+<div class="protocol-compare">
+  <div class="proto-card efast">
+    <div class="proto-name">eFAST</div>
+    <div class="proto-full">extended Focused Assessment<br>with Sonography for Trauma</div>
+    <div class="proto-target">
+      <span>対象</span>
+      <span>重症外傷患者における<br><strong style="color:var(--text)">出血・気胸</strong>の迅速同定</span>
+    </div>
+  </div>
+  <div class="proto-card rush">
+    <div class="proto-name">RUSH</div>
+    <div class="proto-full">Rapid Ultrasound in<br>SHock (and hypotension)</div>
+    <div class="proto-target">
+      <span>対象</span>
+      <span>原因不明のショック・低血圧における<br><strong style="color:var(--text)">病因の系統的同定</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- ── メインコンテンツ ── -->
+<main>
+
+  <!-- ===== D4.300 eFAST ===== -->
+  <div class="section-header">
+    <span class="section-num efast-num">D4.300</span>
+    <h2 class="section-title">eFAST（外傷超音波プロトコル）</h2>
+  </div>
+
+  <details open>
+    <summary>
+      <span class="summary-icon">🔰</span>
+      <span class="summary-text">初学者向け説明</span>
+      <span class="summary-d4">D4.300</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field beginner">
+        <div class="field-label">🔰 たとえ話で理解する</div>
+        <div class="field-content">
+          大きな事故で運ばれてきた患者さんは、体の中で出血が起きていても外からは分かりません。eFASTは、まるで<span class="hl-amber">体の中を素早く「水漏れ・空気漏れ」チェックするルーティン点検</span>のようなものです。<br><br>
+          お腹・心臓・胸の合計<span class="hl">6〜7か所</span>を素早くスキャンして、「黒い水たまり（血液・胸水）」と「肺の動きがない（気胸）」を探します。レントゲンを待つ時間さえない緊急の現場で、<span class="hl-blue">1〜2分以内</span>に「今すぐ手術が必要か」を判断するための最強ツールです。
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-icon">📖</span>
+      <span class="summary-text">定義</span>
+      <span class="summary-d4">D4.300</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field definition">
+        <div class="field-label">📖 定義</div>
+        <div class="field-content">
+          eFAST（extended Focused Assessment with Sonography for Trauma）は、1990年代に確立されたFASTプロトコル（心窩部・右上腹部・左上腹部・下腹部の4点評価）に<span class="hl-blue">両側前胸部の気胸評価を加えて拡張</span>した、重症外傷患者向けのPOCUSプロトコルである。<br><br>
+          主な目的は、外傷性ショックの3大原因である<span class="hl">①心タンポナーデ</span>・<span class="hl">②大量血胸</span>・<span class="hl">③腹腔内出血</span>を迅速に同定し、蘇生処置および緊急手術適応の判断をベッドサイドで行うことにある。
+          <div class="scan-grid" style="margin-top:0.9rem">
+            <div class="scan-item"><strong>心窩部</strong>心嚢液貯留（心タンポナーデ）の確認</div>
+            <div class="scan-item"><strong>右上腹部（RUQ）</strong>モリソン窩の液体貯留・右胸水</div>
+            <div class="scan-item"><strong>左上腹部（LUQ）</strong>脾周囲の液体貯留・左胸水</div>
+            <div class="scan-item"><strong>下腹部（骨盤腔）</strong>ダグラス窩の液体貯留</div>
+            <div class="scan-item" style="grid-column:1/-1"><strong>前胸部（eFAST追加点）</strong>第2〜4肋間、中鎖線上で気胸の有無を評価</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-icon">⚙️</span>
+      <span class="summary-text">メカニズム</span>
+      <span class="summary-d4">D4.300</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field mechanism">
+        <div class="field-label">⚙️ 物理的・生理学的原理</div>
+        <div class="field-content">
+          <ul>
+            <li><span class="hl">液体の無エコー性</span>：出血・胸水・腹水は超音波を透過させるため、画面上で「真っ黒（無エコー）」として描出される。これにより少量の液体でも視覚的に同定可能。</li>
+            <li><span class="hl">空気の全反射</span>：正常な肺は胸膜面で超音波を全反射するが、<span class="hl-blue">lung sliding（肺の滑り）</span>という規則的な動きが観察される。気胸では肺が胸壁から離れ、sliding が消失する。</li>
+            <li><span class="hl-blue">Barcode sign（バーコード徴候）</span>：Mモードで気胸部位をスキャンすると、正常の「砂浜と海岸（seashore sign）」が消え、直線のみのバーコードパターンが出現する。</li>
+            <li><span class="hl-green">Lung point</span>：気胸と正常肺の境界に探触子を当てると、呼吸に同期して滑りの有無が切り替わる特異的所見。気胸の確定診断に有用。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-icon">🏥</span>
+      <span class="summary-text">臨床的意義</span>
+      <span class="summary-d4">D4.300</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field clinical">
+        <div class="field-label">🏥 実際の検査でどう使うか</div>
+        <div class="field-content">
+          <ul>
+            <li>外傷搬入直後に<span class="time-efast">⏱ 1〜2分</span>で完了し、「今すぐ手術が必要か」の意思決定を行う。</li>
+            <li>鈍的外傷・穿通性外傷いずれにも推奨される。特に<span class="hl">血圧不安定な鈍的外傷患者</span>への第一選択。</li>
+            <li>気胸の検出感度はX線を上回り、臨床的に意義のある少量気胸の同定にも有効。</li>
+            <li>CAVEAT（大量傷者発生時トリアージ）の第1ステップとして組み込まれており、<span class="hl-blue">災害医療</span>でも活用される。</li>
+            <li>非侵襲的で放射線被曝なし。繰り返しの評価（<span class="hl-amber">Repeated FAST</span>）が可能で、状態変化をリアルタイムに追跡できる。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-icon">🔍</span>
+      <span class="summary-text">関連概念・鑑別</span>
+      <span class="summary-d4">D4.300</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field related">
+        <div class="field-label">🔍 混同しやすい概念との違い</div>
+        <div class="field-content">
+          <ul>
+            <li><span class="hl-blue">FAST（旧来）vs eFAST</span>：FASTは腹腔内・心嚢内出血のみ評価する4点スキャン。eFASTはこれに両側前胸部を加え<strong>気胸評価を統合</strong>した拡張版。</li>
+            <li><span class="hl-green">eFAST vs RUSH</span>：eFASTは「外傷」の定型スキャン（出血・気胸の探索）。RUSHは「ショック病因の鑑別」を目的とした包括的評価（→ D4.301）。両者は補完的だが適応場面が異なる。</li>
+            <li><span class="hl-amber">Lung sliding消失の鑑別</span>：気胸以外にも、主気管支挿管（右肺のみ換気）・高度肺炎・胸膜癒着でも sliding が消失することがある。Lung pointの確認が気胸に特異的。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-icon">⚠️</span>
+      <span class="summary-text">注意点</span>
+      <span class="summary-d4">D4.300</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field caution">
+        <div class="field-label">⚠️ よくある誤解・落とし穴</div>
+        <div class="field-content">
+          <ul>
+            <li><span class="hl-red">陰性≠除外</span>：受傷直後は少量出血でFASTが陰性になりうる。時間経過とともに出血が増量し陽性化するため、<span class="hl">Repeated FASTが必須</span>。</li>
+            <li><span class="hl-red">死角の存在</span>：後腹膜出血はeFASTで描出できない。肥満・皮下気腫・腸管ガスにより描出が困難な場合もある。超音波単独で全損傷を除外することは不可能。</li>
+            <li><span class="hl-red">検査に時間をかけすぎない</span>：蘇生処置・緊急手術の決断を遅らせてはならない。eFASTはあくまで<span class="hl">意思決定補助ツール</span>であり、臨床判断の代替ではない。</li>
+            <li><span class="hl-amber">腹水・胸水の鑑別</span>：既存の腹水（肝硬変など）がある患者では、外傷による新鮮出血との鑑別が困難な場合がある。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== D4.301 RUSH ===== -->
+  <div class="section-header" style="margin-top:3rem">
+    <span class="section-num rush-num">D4.301</span>
+    <h2 class="section-title">RUSH（ショック評価プロトコル）</h2>
+  </div>
+
+  <details class="rush-detail">
+    <summary>
+      <span class="summary-icon">🔰</span>
+      <span class="summary-text">初学者向け説明</span>
+      <span class="summary-d4" style="background:rgba(16,185,129,0.15);color:var(--accent-rush)">D4.301</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field beginner">
+        <div class="field-label">🔰 たとえ話で理解する</div>
+        <div class="field-content">
+          血圧が急に下がった患者を「水道システム」に例えてみましょう。<br><br>
+          血圧が下がる原因は大きく3つです：①ポンプ（心臓）が弱い、②タンク（血液量）が足りない・漏れている、③パイプ（血管）が詰まっているか広がりすぎている。<br><br>
+          RUSHは<span class="hl-green">「Pump・Tank・Pipes」</span>という3つのカテゴリーで体全体を<span class="time-rush">⏱ 約5分</span>でスキャンし、ショックの犯人を特定する探偵プロトコルです。「なぜ血圧が下がっているか」が分からなければ適切な治療ができません。RUSHはその答えをベッドサイドで素早く示してくれます。
+          <div class="rush-pillars">
+            <div class="pillar pump">
+              <div class="pillar-icon">❤️</div>
+              <div class="pillar-name">Pump</div>
+              <div class="pillar-ja">ポンプ＝心臓</div>
+              <div class="pillar-desc">収縮能・心嚢液・右室負荷を評価</div>
+            </div>
+            <div class="pillar tank">
+              <div class="pillar-icon">🪣</div>
+              <div class="pillar-name">Tank</div>
+              <div class="pillar-ja">タンク＝循環血液量</div>
+              <div class="pillar-desc">IVC径・腹水・胸水・気胸を評価</div>
+            </div>
+            <div class="pillar pipes">
+              <div class="pillar-icon">🔧</div>
+              <div class="pillar-name">Pipes</div>
+              <div class="pillar-ja">パイプ＝大血管</div>
+              <div class="pillar-desc">大動脈瘤・解離・DVTを評価</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="rush-detail">
+    <summary>
+      <span class="summary-icon">📖</span>
+      <span class="summary-text">定義</span>
+      <span class="summary-d4" style="background:rgba(16,185,129,0.15);color:var(--accent-rush)">D4.301</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field definition">
+        <div class="field-label">📖 定義</div>
+        <div class="field-content">
+          RUSH（Rapid Ultrasound in SHock and hypotension）は、2010年にPereraらによって発表された、<span class="hl-blue">原因不明のショックまたは低血圧を系統的に評価するためのPOCUSプロトコル</span>。<br><br>
+          ショックを<span class="hl">①低容量性（Hypovolemic）</span>・<span class="hl">②心原性（Cardiogenic）</span>・<span class="hl">③閉塞性（Obstructive）</span>・<span class="hl">④血液分布異常性（Distributive）</span>の4種に分類し、対応する治療へ繋げることを目的とする。<br><br>
+          評価は<span class="hl-green">「Pump（心臓）」「Tank（循環血液量）」「Pipes（大血管）」</span>の3カテゴリーで構成される。
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="rush-detail">
+    <summary>
+      <span class="summary-icon">⚙️</span>
+      <span class="summary-text">メカニズム（3カテゴリーの評価内容）</span>
+      <span class="summary-d4" style="background:rgba(16,185,129,0.15);color:var(--accent-rush)">D4.301</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field mechanism">
+        <div class="field-label">⚙️ 各カテゴリーの評価原理</div>
+        <div class="field-content">
+          <ul>
+            <li>
+              <span class="hl" style="color:#ef4444">Pump（心臓）</span>：心窩部または傍胸骨断面で心臓を評価。
+              <ul style="margin-top:0.4rem;margin-left:0.5rem">
+                <li>左室収縮能（EF）：壁運動の目視評価（心原性ショックの診断）</li>
+                <li>右室拡大・D-shape：右室/左室比 &gt;0.9 は急性肺塞栓を示唆</li>
+                <li>心嚢液貯留＋右室拡張期虚脱：心タンポナーデを示唆</li>
+              </ul>
+            </li>
+            <li style="margin-top:0.7rem">
+              <span class="hl" style="color:var(--accent)">Tank（循環血液量）</span>：IVC・体腔液・肺を評価。
+              <ul style="margin-top:0.4rem;margin-left:0.5rem">
+                <li>IVC径（&lt;2cm）と呼吸性虚脱（&gt;50%変動）→ 前負荷低下（低容量性）</li>
+                <li>IVC拡大＋変動なし → 右心系への流入障害（心原性・閉塞性）</li>
+                <li>腹水・胸水の有無（"タンクからの漏れ"の評価）</li>
+                <li>Bライン（彗星尾状エコー）の存在 → 肺水腫（心原性ショック）</li>
+              </ul>
+            </li>
+            <li style="margin-top:0.7rem">
+              <span class="hl" style="color:var(--accent3)">Pipes（大血管）</span>：大動脈・下肢静脈を評価。
+              <ul style="margin-top:0.4rem;margin-left:0.5rem">
+                <li>腹部大動脈径（&gt;3cm）→ AAA（腹部大動脈瘤）の診断</li>
+                <li>内膜フラップの描出 → 大動脈解離の疑い</li>
+                <li>大腿・膝窩静脈の圧迫法 → DVT診断（肺塞栓源の検索）</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="rush-detail">
+    <summary>
+      <span class="summary-icon">🏥</span>
+      <span class="summary-text">臨床的意義</span>
+      <span class="summary-d4" style="background:rgba(16,185,129,0.15);color:var(--accent-rush)">D4.301</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field clinical">
+        <div class="field-label">🏥 実際の検査でどう使うか</div>
+        <div class="field-content">
+          <ul>
+            <li><span class="time-rush">⏱ 約5分</span>で完了。救急外来だけでなく院内急変時のRRS（迅速対応システム）や病院前救護（ドクターカー等）にも活用される。</li>
+            <li>ショック4分類に基づく<span class="hl-green">パターン認識</span>が治療方針を直結させる（輸液 vs 昇圧薬 vs 心臓マッサージ vs 緊急手術）。</li>
+            <li>身体診察や血液検査だけでは困難な、右室負荷・IVC変動・Bライン・DVTの同定を早期に実現。</li>
+            <li>繰り返し施行可能で、治療介入後の反応評価（輸液反応性の確認など）にも使用できる。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="rush-detail">
+    <summary>
+      <span class="summary-icon">🔍</span>
+      <span class="summary-text">関連概念・鑑別（ショック4分類とRUSHパターン）</span>
+      <span class="summary-d4" style="background:rgba(16,185,129,0.15);color:var(--accent-rush)">D4.301</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field related">
+        <div class="field-label">🔍 ショック4分類とRUSH所見パターン</div>
+        <div class="field-content">
+          <table class="shock-table">
+            <thead>
+              <tr>
+                <th>ショック分類</th>
+                <th>Pump</th>
+                <th>Tank（IVC）</th>
+                <th>代表疾患</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="shock-type" style="color:#ef4444">低容量性</span></td>
+                <td>過収縮</td>
+                <td>細小・虚脱</td>
+                <td>出血・脱水</td>
+              </tr>
+              <tr>
+                <td><span class="shock-type" style="color:var(--accent)">心原性</span></td>
+                <td>収縮低下</td>
+                <td>拡大・変動なし</td>
+                <td>心筋梗塞・心不全</td>
+              </tr>
+              <tr>
+                <td><span class="shock-type" style="color:var(--accent3)">閉塞性</span></td>
+                <td>心嚢液・RV拡大</td>
+                <td>拡大・変動なし</td>
+                <td>タンポナーデ・肺塞栓・気胸</td>
+              </tr>
+              <tr>
+                <td><span class="shock-type" style="color:var(--purple)">分布異常性</span></td>
+                <td>正常〜過収縮</td>
+                <td>正常〜細小</td>
+                <td>敗血症・アナフィラキシー</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="rush-detail">
+    <summary>
+      <span class="summary-icon">⚠️</span>
+      <span class="summary-text">注意点</span>
+      <span class="summary-d4" style="background:rgba(16,185,129,0.15);color:var(--accent-rush)">D4.301</span>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="detail-body">
+      <div class="field caution">
+        <div class="field-label">⚠️ よくある誤解・落とし穴</div>
+        <div class="field-content">
+          <ul>
+            <li><span class="hl-red">複数ショックの合併</span>：敗血症＋心機能低下など、複数の機序が重なる場合はパターンが非典型となりうる。単純なパターンマッチングに頼りすぎない。</li>
+            <li><span class="hl-red">IVC評価の限界</span>：人工呼吸器管理下・高PEEP・三尖弁逆流では IVC 変動の解釈が困難。機械換気中は変動の基準値が異なる（自発呼吸とは逆の位相）。</li>
+            <li><span class="hl-amber">RUSHは除外ツールではない</span>：各評価が正常でもショックの原因が残存する可能性があり、臨床情報と統合して解釈することが必須。</li>
+            <li><span class="hl-amber">DVT評価の信頼性</span>：下肢浮腫・静脈瘤・既往DVTがある場合は圧迫法の解釈が難しくなる。陽性所見は造影CT等で確認する。</li>
+            <li><span class="hl-amber">時間管理</span>：eFAST同様、検査に没頭して蘇生処置を遅らせないこと。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ── Claude補足 ── -->
+  <div class="claude-supplement">
+    <div class="supplement-header">
+      <div class="supplement-icon">💡</div>
+      <h3>Claude 補足</h3>
+    </div>
+    <div class="supplement-body">
+      <div class="supplement-item">
+        <strong>▶ eFAST の感度・特異度について</strong>
+        腹腔内出血に対するeFASTの感度は施術者の熟練度に依存し、文献によって42〜98%と幅がある。特に少量出血（250mL未満）では感度が低下する。NotebookLMの出力では「レントゲンより感度が高い」と記載されているが、これは主に気胸評価に該当する（気胸の感度：超音波 78〜86% vs X線 46〜58%）。腹腔内出血についてはCTに比べ劣ることを認識しておく必要がある。
+      </div>
+      <div class="supplement-item">
+        <strong>▶ RUSHのHI-MAPプロトコルとの関係</strong>
+        RUSHの評価内容は施設や文献によって「HI-MAP（Heart, IVC, Morrison's, Aorta, PTX）」という順序での記憶法も使用される。Pump/Tank/Pipesは概念的フレームワーク、HI-MAPは走査順序を示す実践的ニーモニックであり、どちらも同一プロトコルを指す。
+      </div>
+      <div class="supplement-item">
+        <strong>▶ 自発呼吸 vs 機械換気でのIVC変動解釈</strong>
+        自発呼吸下では吸気時にIVCが虚脱する（collapsibility index &gt;50% → 前負荷不足）。機械換気下では吸気時にIVCが拡大する（distensibility index を使用）。この違いを混同すると解釈が逆になるため、換気状態の把握が必須。
+      </div>
+      <div class="supplement-item">
+        <strong>▶ Lung point の臨床的重要性</strong>
+        Lung pointはほぼ100%の特異度を持つ気胸の確定所見とされるが、大量気胸（全肺虚脱）では肺自体が遠ざかるためlung pointが見つからないことがある。「Lung pointが見えない＝気胸なし」ではない点に注意。
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── フッター ── -->
+<footer>
+  <strong>POCUS-LOOP</strong> — Point-of-Care Ultrasound Learning &amp; Optimization Platform<br>
+  参考：Hoppmann et al. (2022) およびPOCUS教育カリキュラム標準<br>
+  <span style="color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:0.68rem">
+    D4.300: eFAST プロトコル　|　D4.301: RUSH プロトコル
+  </span>
+</footer>
+
+<script>
+  // アコーディオンを最初の1つだけ開いた状態に（すでにopen属性で制御）
+  // スムーズスクロール
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>

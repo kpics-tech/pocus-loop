@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch23 問題集 — 穿刺手技 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0f1923;
+    --bg2:       #162030;
+    --bg3:       #1c2d40;
+    --surface:   #1e3148;
+    --border:    #2a4260;
+    --accent:    #00c8a0;
+    --accent2:   #38b6e8;
+    --accent3:   #f59e0b;
+    --danger:    #ef4444;
+    --text:      #e2eaf4;
+    --text-muted:#7fa0be;
+    --font-body: 'Noto Sans JP', sans-serif;
+    --font-disp: 'Playfair Display', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius:    12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0a1520 0%, #162030 60%, #1a2e48 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--text-muted); }
+  .back-btn {
+    font-size: .82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: all .2s;
+  }
+  .back-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #0e1e2e 0%, #162840 50%, #0f2236 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(56,182,232,.08) 0%, transparent 70%);
+    top: -180px; left: 50%; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .chapter-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--accent2);
+    background: rgba(56,182,232,.1);
+    border: 1px solid rgba(56,182,232,.3);
+    border-radius: 4px;
+    padding: 4px 12px;
+    letter-spacing: .12em;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: var(--font-disp);
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .hero-sub { color: var(--text-muted); font-size: .9rem; margin-bottom: 24px; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .85rem;
+    color: var(--text-muted);
+  }
+  .stat-val {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+
+  /* ── FILTER TABS ── */
+  .filter-section {
+    max-width: 900px;
+    margin: 28px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all .2s;
+    letter-spacing: .06em;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: rgba(0,200,160,.12);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filter-btn.f-mid.active, .filter-btn.f-mid:hover {
+    background: rgba(245,158,11,.1);
+    border-color: var(--accent3);
+    color: var(--accent3);
+  }
+  .filter-btn.f-adv.active, .filter-btn.f-adv:hover {
+    background: rgba(239,68,68,.1);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .progress-label { font-size: .82rem; color: var(--text-muted); flex-shrink: 0; }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--bg3);
+    border-radius: 3px;
+    min-width: 100px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width .4s ease;
+    width: 0%;
+  }
+  .progress-count {
+    font-family: var(--font-mono);
+    font-size: .82rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── QUIZ CARD ── */
+  .quiz-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .quiz-card:hover { border-color: rgba(56,182,232,.4); }
+  .quiz-card[data-level="初級"] { --level-color: var(--accent); }
+  .quiz-card[data-level="中級"] { --level-color: var(--accent3); }
+  .quiz-card[data-level="上級"] { --level-color: var(--danger); }
+
+  .quiz-header {
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .q-num {
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .q-body { flex: 1; }
+  .level-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    font-weight: 600;
+    color: var(--level-color);
+    background: color-mix(in srgb, var(--level-color) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--level-color) 30%, transparent);
+    border-radius: 3px;
+    padding: 2px 8px;
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+    display: block;
+    width: fit-content;
+  }
+  .q-text {
+    font-size: .97rem;
+    font-weight: 500;
+    line-height: 1.65;
+  }
+
+  /* ── CHOICES ── */
+  .choices {
+    padding: 16px 22px;
+    display: grid;
+    gap: 8px;
+  }
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 16px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: .9rem;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    transition: all .18s;
+    line-height: 1.6;
+  }
+  .choice-btn:hover:not(:disabled) {
+    background: rgba(56,182,232,.08);
+    border-color: var(--accent2);
+  }
+  .choice-btn .choice-key {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--accent2);
+    flex-shrink: 0;
+    min-width: 1.2em;
+  }
+  .choice-btn.correct {
+    background: rgba(0,200,160,.12);
+    border-color: var(--accent);
+    color: #c8f0e8;
+  }
+  .choice-btn.incorrect {
+    background: rgba(239,68,68,.1);
+    border-color: var(--danger);
+    color: #f8c0c0;
+  }
+  .choice-btn.reveal-correct {
+    background: rgba(0,200,160,.07);
+    border-color: rgba(0,200,160,.4);
+  }
+  .choice-btn:disabled { cursor: default; }
+
+  /* ── EXPLANATION ── */
+  .explanation {
+    display: none;
+    margin: 0 22px 18px;
+    background: linear-gradient(135deg, rgba(0,200,160,.06), rgba(56,182,232,.05));
+    border: 1px solid rgba(0,200,160,.2);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: .9rem;
+    line-height: 1.8;
+    color: #c8ddf0;
+  }
+  .explanation.visible { display: block; }
+  .explanation strong { color: var(--accent); }
+  .ans-label {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .1em;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* ── SHOW BTN ── */
+  .show-btn {
+    display: block;
+    width: calc(100% - 44px);
+    margin: 0 22px 18px;
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: .85rem;
+    padding: 10px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .show-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .show-btn.hidden { display: none; }
+
+  /* ── INPUT PAGE LINK ── */
+  .input-banner {
+    margin-top: 48px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .input-banner p { font-size: .88rem; color: var(--text-muted); }
+  .input-banner strong { display: block; color: var(--text); margin-bottom: 2px; }
+  .input-link {
+    display: inline-block;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--accent2);
+    font-weight: 600;
+    font-size: .85rem;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .input-link:hover { border-color: var(--accent2); background: rgba(56,182,232,.08); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080f18;
+    border-top: 1px solid var(--border);
+    padding: 28px 24px;
+    text-align: center;
+    font-size: .78rem;
+    color: var(--text-muted);
+    line-height: 2;
+  }
+  footer a { color: var(--accent2); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 36px 16px 32px; }
+    main { padding: 24px 14px 60px; }
+    .quiz-header { padding: 14px 16px 12px; }
+    .choices { padding: 12px 16px; }
+    .explanation { margin: 0 16px 16px; }
+    .show-btn { width: calc(100% - 32px); margin: 0 16px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a>
+    <a class="back-btn" href="../index.html">← 目次に戻る</a>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="chapter-badge">CHAPTER 23 — QUIZ</div>
+  <h1>穿刺手技</h1>
+  <p class="hero-sub">D4.294〜D4.299 | 全22問</p>
+  <div class="stats-bar">
+    <div class="stat"><span>初級</span><span class="stat-val" id="cnt-easy">8</span></div>
+    <div class="stat"><span>中級</span><span class="stat-val" id="cnt-mid">8</span></div>
+    <div class="stat"><span>上級</span><span class="stat-val" id="cnt-adv">6</span></div>
+  </div>
+</div>
+
+<!-- ── FILTER ── -->
+<div class="filter-section">
+  <button class="filter-btn active" onclick="filter('all', this)">すべて</button>
+  <button class="filter-btn" onclick="filter('初級', this)">初級のみ</button>
+  <button class="filter-btn f-mid" onclick="filter('中級', this)">中級のみ</button>
+  <button class="filter-btn f-adv" onclick="filter('上級', this)">上級のみ</button>
+</div>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar-wrap">
+    <span class="progress-label">回答済み</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-count"><span id="answered">0</span> / <span id="total">22</span></span>
+  </div>
+
+<!-- ═══════════════════════════════════════════
+     Q1 【初級】
+════════════════════════════════════════════ -->
+<div class="quiz-card" data-level="初級">
+  <div class="quiz-header">
+    <span class="q-num">Q1</span>
+    <div class="q-body">
+      <span class="level-badge">初級</span>
+      <p class="q-text">超音波ガイド下穿刺の最も根本的な利点として正しいものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>穿刺に必要な時間が大幅に短縮される</button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>針を細くすることができるため患者の痛みが軽減される</button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>標的と周囲構造物を視覚的に確認しながら針を誘導できる</button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>超音波により麻酔効果が得られる</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    超音波ガイド下穿刺の本質は「視覚的なガイダンスのもとで手技を行う」点にある。ランドマーク法が解剖学的な推定に基づく盲目的穿刺であるのに対し、超音波ガイド法は標的・針・周囲構造を<strong>リアルタイムに確認しながら</strong>針を誘導できることが最大の差異である。時間短縮（A）や痛みの軽減（B）は副次的な利点として得られることがあるが、根本的な利点ではない。超音波に麻酔効果はない（D）。
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="quiz-card" data-level="初級">
+  <div class="quiz-header">
+    <span class="q-num">Q2</span>
+    <div class="q-body">
+      <span class="level-badge">初級</span>
+      <p class="q-text">超音波画像で液体貯留は通常どのように描出されるか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','A')"><span class="choice-key">A</span>無エコー（黒色）領域</button>
+    <button class="choice-btn" onclick="answer(this,'B','A')"><span class="choice-key">B</span>高エコー（白色）領域</button>
+    <button class="choice-btn" onclick="answer(this,'C','A')"><span class="choice-key">C</span>混合エコー領域</button>
+    <button class="choice-btn" onclick="answer(this,'D','A')"><span class="choice-key">D</span>音響陰影を伴う高エコー領域</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：A</span>
+    均一な液体（腹水・胸水・関節液など）は音響インピーダンスが均一であるため、内部で超音波が散乱・反射されずに透過する。その結果、超音波が返ってこず<strong>無エコー（黒色）</strong>として描出される。高エコー（B）は石灰化・金属など強反射体の所見。音響陰影（D）は石灰化・骨の背側に生じる所見で液体とは逆。
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="quiz-card" data-level="初級">
+  <div class="quiz-header">
+    <span class="q-num">Q3</span>
+    <div class="q-body">
+      <span class="level-badge">初級</span>
+      <p class="q-text">プレスキャン（穿刺前描出）の主な目的として最も適切なものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-key">A</span>穿刺後に液体が引けたかどうかを確認するため</button>
+    <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-key">B</span>標的の位置・深さの確認と、安全な穿刺ルートの選定のため</button>
+    <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-key">C</span>患者に麻酔を適切に投与するタイミングを決定するため</button>
+    <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-key">D</span>針の長さと太さを決定するための計算を行うため</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：B</span>
+    プレスキャンは「針を刺す前の術前診察」に相当する工程であり、①標的（液体）の位置・深さの確認、②穿刺ルート上の危険構造物（血管・神経・臓器・腸管）の除外、③最適穿刺部位の選定を目的とする。深さの計測は針選択に参考になるが（D）、単独ではプレスキャンの主目的として不十分。
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="quiz-card" data-level="初級">
+  <div class="quiz-header">
+    <span class="q-num">Q4</span>
+    <div class="q-body">
+      <span class="level-badge">初級</span>
+      <p class="q-text">超音波画面上で金属製の針はどのように描出されるか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-key">A</span>無エコー（黒色）の線または点</button>
+    <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-key">B</span>高エコー（白色）の線または点</button>
+    <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-key">C</span>周囲組織と同じエコー輝度で見えない</button>
+    <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-key">D</span>音響陰影のみで確認できる</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：B</span>
+    金属は超音波を強く反射するため、軟部組織の中で<strong>高エコー（白色）</strong>として視認される。in-plane法では線状に、out-of-plane法では点状に描出される。この特性が超音波ガイド下穿刺における針追跡の物理的基盤となっている。
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="quiz-card" data-level="初級">
+  <div class="quiz-header">
+    <span class="q-num">Q5</span>
+    <div class="q-body">
+      <span class="level-badge">初級</span>
+      <p class="q-text">in-plane法（平行法）の特徴として正しいものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>針先のみが点状に描出される</button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>プローブの長軸に対して垂直に針を刺入する</button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>針全体が線状に描出され、全長を確認できる</button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>操作が容易で初心者に最も推奨される</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    in-plane法はプローブの<strong>長軸方向に沿って</strong>針を刺入し、超音波ビーム平面内に針全体を収める手法。針全体が高エコーの<strong>線状像</strong>として描出される。Aはout-of-plane法の特徴、Bはout-of-plane法の刺入方向の説明。in-plane法は針をビーム平面に合わせ続ける難しさがあり（D）、操作は決して容易ではない。
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="quiz-card" data-level="初級">
+  <div class="quiz-header">
+    <span class="q-num">Q6</span>
+    <div class="q-body">
+      <span class="level-badge">初級</span>
+      <p class="q-text">「Dry tap（ドライタップ）」とはどのような状態を指すか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>穿刺前に液体が蒸発してしまった状態</button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>超音波ゲルが乾燥して描出できなくなった状態</button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>液体があるはずの部位に刺したが液体が引けない状態</button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>穿刺後に針が乾燥して再使用できなくなった状態</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    Dry tap（空刺）とは、液体が存在するはずの部位に針を刺したにもかかわらず<strong>液体が引けない状態</strong>のことである。超音波ガイド下穿刺は、穿刺前に液体の存在を確認してから刺すことでDry tapを防ぐ重要な手段となる。
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="quiz-card" data-level="初級">
+  <div class="quiz-header">
+    <span class="q-num">Q7</span>
+    <div class="q-body">
+      <span class="level-badge">初級</span>
+      <p class="q-text">ファントムトレーニングが必要な理由として最も適切なものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>法律で患者への直接施行前にファントム訓練が義務付けられているため</button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>超音波の物理的原理を理解するには模型での観察が最適なため</button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>画面（眼）と針操作（手）を連動させるhand-eye coordinationという身体的スキルが必要なため</button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>ファントムで使用する針は患者用の針より安価なため</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    超音波ガイド下穿刺では、モニターを見ながら手を動かすという<strong>hand-eye coordination（眼と手の協調運動）</strong>という特殊な認知・運動スキルが必要である。このスキルは知識の習得だけでは身につかず、繰り返しの実践的訓練が必要であるため、患者への施行前にファントムで練習することが推奨される。
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="quiz-card" data-level="初級">
+  <div class="quiz-header">
+    <span class="q-num">Q8</span>
+    <div class="q-body">
+      <span class="level-badge">初級</span>
+      <p class="q-text">超音波ガイド下穿刺における清潔操作として標準的なものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-key">A</span>プローブを70%アルコールで拭けば清潔とみなせる</button>
+    <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-key">B</span>清潔操作は不要でランドマーク法と同程度のリスクである</button>
+    <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-key">C</span>プローブカバーなしで生食ゲルを用いれば十分である</button>
+    <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-key">D</span>滅菌プローブカバーと滅菌ゲルを使用する</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：D</span>
+    体腔への穿刺を行う際は、<strong>滅菌プローブカバー</strong>と<strong>滅菌エコーゲル</strong>の使用が標準的な清潔操作である。プローブ自体を滅菌することは困難であるため、カバーで被覆し、カバー外側に滅菌ゲルを用いてトランスデューサーの滑走性を保つ。アルコール清拭（A）は消毒レベルであり、体腔穿刺時の清潔操作としては不十分。
+  </div>
+</div>
+
+<!-- Q9 【中級】 -->
+<div class="quiz-card" data-level="中級">
+  <div class="quiz-header">
+    <span class="q-num">Q9</span>
+    <div class="q-body">
+      <span class="level-badge">中級</span>
+      <p class="q-text">関節穿刺においてランドマーク法と超音波ガイド法を比較した際、成功率として文献上報告されている組み合わせとして最も近いものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>ランドマーク法50%・超音波ガイド法70%</button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>ランドマーク法65%・超音波ガイド法80%</button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>ランドマーク法約78%・超音波ガイド法90%超</button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>ランドマーク法90%・超音波ガイド法95%</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    関節穿刺においてランドマーク法の成功率は<strong>約78%</strong>、超音波ガイド法では<strong>90%超</strong>と報告されている（文献により数値は異なる）。この差は「合併症の減少」「Dry tapの回避」「患者負担軽減」という形で臨床的メリットとして現れる。数値そのものより「ガイド法が有意に優れる」という方向性を覚えることが重要。
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="quiz-card" data-level="中級">
+  <div class="quiz-header">
+    <span class="q-num">Q10</span>
+    <div class="q-body">
+      <span class="level-badge">中級</span>
+      <p class="q-text">out-of-plane法（交差法）における最大の注意点として正しいものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-key">A</span>針全体が見えてしまうため深さの調節が困難になる</button>
+    <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-key">B</span>画面上の点状像が針先なのか針体の断面なのかが判別しにくい</button>
+    <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-key">C</span>プローブの長軸方向に刺入するため操作空間が限られる</button>
+    <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-key">D</span>液体の無エコー領域が見えなくなる</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：B</span>
+    out-of-plane法では、超音波ビーム平面が針を横断する断面で針を切るため、針先が画面内にあれば「点」として見える。しかし、<strong>針体の断面も同様に点として見える</strong>ため、「画面上の点＝針先」ではない可能性がある。実際の針先がビーム平面より深くにある場合、見えている点は針体であり、意図せずさらに深い部位を刺傷するリスクがある。点を動かしながら（少し引いたり押したり）して追跡することが必要。
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="quiz-card" data-level="中級">
+  <div class="quiz-header">
+    <span class="q-num">Q11</span>
+    <div class="q-body">
+      <span class="level-badge">中級</span>
+      <p class="q-text">後方エコー増強（Posterior Acoustic Enhancement）が液体同定に有用な理由として正しいものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>液体の前方（体表側）が白く輝くため液体との境界がわかりやすくなる</button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>液体内部に強い反射が生じ、内容物の組成を識別できるようになる</button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>液体を透過した超音波が背側組織に強く当たり、背側が相対的に明るく見える</button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>液体が超音波を完全に吸収するため液体部分が暗くなる</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    後方エコー増強とは、液体が超音波をほとんど減衰させずに透過するため、液体の<strong>背側（深部側）の組織</strong>に相対的に強い超音波が到達し、背側が周囲より明るく（高エコー）描出されるアーティファクトである。これは「液体を通過したから明るくなる」という現象であり、液体貯留の確認に役立つ補助所見である。
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="quiz-card" data-level="中級">
+  <div class="quiz-header">
+    <span class="q-num">Q12</span>
+    <div class="q-body">
+      <span class="level-badge">中級</span>
+      <p class="q-text">リアルタイム超音波ガイド下穿刺において、針先の視認性を高めるためのプローブ操作として正しいものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>プローブを素早く横方向に移動させる（sweeping）</button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>プローブを患者皮膚に対して強く押し付ける（compressing）</button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>プローブを前後に傾けて音響ビームを針に当てる（rocking）</button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>プローブを90°回転させて長軸短軸を切り替える（rotating）</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    <strong>ロッキング（rocking）操作</strong>とは、プローブを前後に傾けて超音波ビームの照射角度を変化させ、針に対してビームがより垂直に近い角度で当たるよう調整する操作である。針への超音波の入射角が垂直に近いほど反射が強くなり針の視認性が向上する。sweepingやrotatingは針を画面に収めるための操作として有用だが、視認性の向上にはrockingが特に効果的である。
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="quiz-card" data-level="中級">
+  <div class="quiz-header">
+    <span class="q-num">Q13</span>
+    <div class="q-body">
+      <span class="level-badge">中級</span>
+      <p class="q-text">胸腔穿刺のプレスキャンにおいて特に確認が重要な情報として誤っているものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-key">A</span>胸水の存在確認</button>
+    <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-key">B</span>皮膚から胸膜までの距離</button>
+    <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-key">C</span>穿刺ルート上に横隔膜や脾臓・肝臓が存在しないかの確認</button>
+    <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-key">D</span>胸水の細胞数と蛋白濃度の事前測定</span></button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：D（誤っているもの）</span>
+    胸腔穿刺のプレスキャンで確認すべき事項は、①胸水の存在（A）、②皮膚〜胸膜間距離（B：医原性気胸リスク評価）、③穿刺ルート上の横隔膜・肝臓・脾臓の位置（C：臓器損傷予防）などである。胸水の細胞数・蛋白濃度（D）は穿刺後に検体を検査室で分析して得られる情報であり、超音波プレスキャンでは評価できない。
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="quiz-card" data-level="中級">
+  <div class="quiz-header">
+    <span class="q-num">Q14</span>
+    <div class="q-body">
+      <span class="level-badge">中級</span>
+      <p class="q-text">少量の液体貯留を描出しやすくする体位変換として適切なものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-key">A</span>患側を上にして液体を分散させる</button>
+    <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-key">B</span>患側を下にして重力で液体を集積させる</button>
+    <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-key">C</span>直立位にして液体を底部に沈降させる</button>
+    <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-key">D</span>Trendelenburg体位（頭低位）にして液体を上方に移動させる</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：B</span>
+    液体は重力に従って移動するため、<strong>患側を下にする（dependent position）</strong>ことで液体が集積し、少量でも描出しやすくなる。例えば胸水であれば患側を下にした側臥位で背部から走査することで、重力の影響で液体が後下方に集まり描出・穿刺が容易になる。Cの直立位も腹水では有効だが、胸水には適さない場合がある。
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="quiz-card" data-level="中級">
+  <div class="quiz-header">
+    <span class="q-num">Q15</span>
+    <div class="q-body">
+      <span class="level-badge">中級</span>
+      <p class="q-text">超音波ガイド下穿刺において、プローブのオリエンテーション（向き）を誤った場合に生じる最大の危険はどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>画面上の解像度が低下する</span></button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>超音波ゲルが不均一に塗布される</span></button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>画面上の針の動きが実際と左右逆になり、意図しない方向へ針が誘導される</span></button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>画面上の深さ表示が不正確になる</span></button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    プローブのマーカー方向と画面上の表示が一致していない場合、<strong>術者が針を右に動かしているのに画面では左に動いているように見える</strong>という状況が生じる。この左右逆転した認識のまま操作を続けると、意図した標的とは逆方向に針が進み、重要構造物を傷つける致命的な誤刺につながる。穿刺前のオリエンテーション確認は安全の基本である。
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="quiz-card" data-level="中級">
+  <div class="quiz-header">
+    <span class="q-num">Q16</span>
+    <div class="q-body">
+      <span class="level-badge">中級</span>
+      <p class="q-text">超音波画像で「脂肪組織」と「液体貯留」を鑑別するために用いる所見はどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-key">A</span>脂肪は高エコー、液体は低エコーのため輝度だけで判断できる</button>
+    <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-key">B</span>カラードプラで血流があれば液体である</button>
+    <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-key">C</span>M-modeで動きがあれば液体である</button>
+    <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-key">D</span>後方エコー増強の有無と圧迫による変形（可動性）で鑑別する</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：D</span>
+    脂肪組織も低エコーを呈するため輝度のみでの鑑別は困難（A は誤り）。<strong>後方エコー増強</strong>（液体の背側が明るくなる）は脂肪では生じないため鑑別に有用である。また、プローブで軽く圧迫したとき液体は形状が変形し流動する（可動性あり）が、脂肪は変形が少ない。両所見を組み合わせることで確実な鑑別が可能となる。
+  </div>
+</div>
+
+<!-- Q17 【上級】 -->
+<div class="quiz-card" data-level="上級">
+  <div class="quiz-header">
+    <span class="q-num">Q17</span>
+    <div class="q-body">
+      <span class="level-badge">上級</span>
+      <p class="q-text">【臨床シナリオ】60歳男性、肝硬変による腹水で入院中。腹腔穿刺を行うことになった。超音波で最大液体ポケットを確認したが、穿刺ルート上に拡張した腸管が見えた。最も適切な対応はどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>腸管は超音波で見えているので針でかわしながら刺入する</button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>腸管穿刺のリスクを患者に説明した上で穿刺を強行する</button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>プローブをスライドして腸管が描出されない別の穿刺部位を探索する</button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>腸管は小さいので最短距離で刺入しても問題ない</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    プレスキャンの本質は「安全なルートを選定すること」である。穿刺ルート上に腸管が存在する場合は、<strong>そのルートでの穿刺を回避し、プローブをスライドして腸管が存在しない別の穿刺部位を探す</strong>。超音波ガイドを用いても腸管の「かわし刺し」は不可能であり（A）、腸管穿刺は細菌性腹膜炎・腸管穿孔など重篤な合併症を招く。腹水腹腔穿刺の最適部位は一般に左下腹部（McBurney点の左側対称）だが、超音波で個別に最安全ルートを確認することが最重要である。
+  </div>
+</div>
+
+<!-- Q18 -->
+<div class="quiz-card" data-level="上級">
+  <div class="quiz-header">
+    <span class="q-num">Q18</span>
+    <div class="q-body">
+      <span class="level-badge">上級</span>
+      <p class="q-text">【臨床シナリオ】35歳女性、外傷後の右膝関節血腫。超音波で膝関節内に大量の血腫を確認し、関節穿刺を行うことにした。in-plane法で刺入を開始したが、途中から針が画面上で見えなくなった。考えられる原因と対処として最も適切なものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-key">A</span>針が血腫に到達したため見えなくなった。そのまま吸引を開始する</button>
+    <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-key">B</span>針がビーム平面から外れた可能性が高い。ロッキング操作でビームを針に合わせ直す</button>
+    <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-key">C</span>針が細すぎて見えなくなった。より太い針に交換する</button>
+    <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-key">D</span>in-plane法では針は途中で見えなくなるのが正常である</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：B</span>
+    in-plane法では超音波ビーム平面（1〜2mm程度の厚み）内に針が収まっていれば線状に描出されるが、<strong>わずかな操作でビームから外れると針が見えなくなる</strong>。針が消えた場合は、まず針を進めずに<strong>ロッキング操作</strong>でビームの角度を調整して針を再描出することが最優先である。見えない状態で針を進めることは非常に危険（A）。in-plane法は適切に操作すれば針全体が見えるはずであり、消えるのは正常ではない（D）。
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="quiz-card" data-level="上級">
+  <div class="quiz-header">
+    <span class="q-num">Q19</span>
+    <div class="q-body">
+      <span class="level-badge">上級</span>
+      <p class="q-text">心嚢穿刺のプレスキャンにおいて、剣状突起下アプローチを選択する際に超音波で確認すべき条件として正しいものの組み合わせはどれか。
+① 心嚢液が剣状突起下に最も多く貯留している
+② 右室の前面（剣状突起下ルート）に液体ポケットが存在する
+③ 胸部X線で縦隔拡大を確認している
+④ 穿刺ルート上に肝臓が存在しないか確認する</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','B')"><span class="choice-key">A</span>①③</button>
+    <button class="choice-btn" onclick="answer(this,'B','B')"><span class="choice-key">B</span>①②④</button>
+    <button class="choice-btn" onclick="answer(this,'C','B')"><span class="choice-key">C</span>②③④</button>
+    <button class="choice-btn" onclick="answer(this,'D','B')"><span class="choice-key">D</span>①②③④</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：B（①②④）</span>
+    心嚢穿刺のプレスキャンで確認すべき超音波所見は：①心嚢液が剣状突起下ルートに十分な量で貯留していること、②右室前面（ルート上）に液体ポケットがあること、④肝臓が穿刺ルート上に突出していないこと（肝損傷回避）——である。③の胸部X線での縦隔拡大は参考情報であるが、<strong>超音波プレスキャンで確認する所見ではない</strong>。超音波で直接確認できる情報を用いてアプローチを決定することがPOCUSの原則である。
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="quiz-card" data-level="上級">
+  <div class="quiz-header">
+    <span class="q-num">Q20</span>
+    <div class="q-body">
+      <span class="level-badge">上級</span>
+      <p class="q-text">超音波ガイド下穿刺において、静的ガイド（マーキング後穿刺）よりリアルタイムガイドが特に優れる場面として最も適切なものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-key">A</span>大量腹水が存在し、標的が広く静止している場合</button>
+    <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-key">B</span>皮下脂肪が少なくランドマークが明瞭な患者</button>
+    <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-key">C</span>超音波装置が1台しかなく術者が一人の場合</button>
+    <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-key">D</span>深部の小さな膿瘍や呼吸性移動の大きな標的の穿刺</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：D</span>
+    リアルタイムガイドが特に有利な場面は：①標的が小さく（ピンポイントな誘導が必要）、②標的が動く（呼吸性移動・心拍動）場合である。<strong>深部の小膿瘍</strong>はわずかな角度のずれで外れる可能性があり、また<strong>呼吸性移動</strong>が大きい標的では静的マーキング後に体位変換なしでも位置がずれるため、リアルタイムガイドの価値が高い。大量腹水（A）のような大きく静止した標的では静的ガイドでも成功率は高い。
+  </div>
+</div>
+
+<!-- Q21 -->
+<div class="quiz-card" data-level="上級">
+  <div class="quiz-header">
+    <span class="q-num">Q21</span>
+    <div class="q-body">
+      <span class="level-badge">上級</span>
+      <p class="q-text">【臨床シナリオ】超音波ガイド下中心静脈カテーテル留置を行う研修医が、ファントムでのin-plane法の練習を十分に行った後、初めて患者に施行した。ファントムでは問題なくできていたが、患者では針先を追いかけることが困難だった。その原因として最も適切なものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','D')"><span class="choice-key">A</span>ファントムの素材が血管カテーテル留置に適していなかった</button>
+    <button class="choice-btn" onclick="answer(this,'B','D')"><span class="choice-key">B</span>ファントムでの練習回数が足りなかった</button>
+    <button class="choice-btn" onclick="answer(this,'C','D')"><span class="choice-key">C</span>研修医にはin-plane法は向いておらず、out-of-plane法で行うべきだった</button>
+    <button class="choice-btn" onclick="answer(this,'D','D')"><span class="choice-key">D</span>実患者では組織の硬さ・呼吸性変動・患者の動きなどファントムにない要素が加わるため</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：D</span>
+    ファントムは実組織を模しているが、①組織の硬さ・粘性・弾性の違い、②呼吸性変動による標的の移動、③患者の不随意運動・緊張による体動、④リアルタイムの生理的変化（心拍・血管の拍動）など、ファントムには存在しない複数の要素が実臨床には加わる。ファントム練習はスキルの「スタートライン」であり、実臨床でのフィードバックと経験の積み重ねが不可欠である。
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="quiz-card" data-level="上級">
+  <div class="quiz-header">
+    <span class="q-num">Q22</span>
+    <div class="q-body">
+      <span class="level-badge">上級</span>
+      <p class="q-text">超音波ガイド下穿刺において「モニター・プローブ・術者の視線・穿刺する手が一直線に並ぶ」セッティングが推奨される理由として最も適切なものはどれか。</p>
+    </div>
+  </div>
+  <div class="choices">
+    <button class="choice-btn" onclick="answer(this,'A','C')"><span class="choice-key">A</span>超音波の音響的な直進性を確保するため</button>
+    <button class="choice-btn" onclick="answer(this,'B','C')"><span class="choice-key">B</span>感染防止のために術者が患者から離れる必要があるため</button>
+    <button class="choice-btn" onclick="answer(this,'C','C')"><span class="choice-key">C</span>視線の移動を最小化してhand-eye coordinationを最大化し、空間認識のずれを防ぐため</button>
+    <button class="choice-btn" onclick="answer(this,'D','C')"><span class="choice-key">D</span>プローブと針が物理的に接触しないようにするため</button>
+  </div>
+  <button class="show-btn" onclick="showAns(this)">▼ 答えを見る</button>
+  <div class="explanation">
+    <span class="ans-label">✓ 正解：C</span>
+    超音波ガイド下穿刺では、「モニター（見る）→プローブ（操作）→針（刺入）」が一直線上にセッティングされることで、<strong>術者の視線の移動が最小限</strong>となり、画面上の情報と手の動きの空間的なずれ（cognitive-motor discordance）が生じにくくなる。視線を大きく移動するたびに「今針がどこにあるか」の認知的更新が必要になるため、一直線のセッティングはhand-eye coordinationの質を高める実践的な工夫である。
+  </div>
+</div>
+
+  <!-- ── INPUT LINK ── -->
+  <div class="input-banner">
+    <div>
+      <strong>解説を確認する</strong>
+      <p>Ch23インプットページで各項目の詳細を復習できます</p>
+    </div>
+    <a class="input-link" href="../input/ch23_input.html">← 解説ページへ</a>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>参考文献：Hoppmann et al. (2022) — POCUS curriculum framework</p>
+  <p style="margin-top:6px;">D4.294〜D4.299：穿刺手技に関する超音波ガイドの基礎概念</p>
+  <p style="margin-top:12px;"><a href="../index.html">← POCUS-LOOP 目次に戻る</a></p>
+</footer>
+
+<script>
+  let answeredSet = new Set();
+
+  function answer(btn, chosen, correct) {
+    const card = btn.closest('.quiz-card');
+    if (card.dataset.answered) return;
+    card.dataset.answered = '1';
+
+    const btns = card.querySelectorAll('.choice-btn');
+    btns.forEach(b => {
+      b.disabled = true;
+      const key = b.querySelector('.choice-key').textContent;
+      if (key === correct) b.classList.add(chosen === correct ? 'correct' : 'reveal-correct');
+    });
+    if (chosen !== correct) btn.classList.add('incorrect');
+
+    card.querySelector('.show-btn').classList.add('hidden');
+    card.querySelector('.explanation').classList.add('visible');
+
+    const cardId = Array.from(document.querySelectorAll('.quiz-card')).indexOf(card);
+    if (!answeredSet.has(cardId)) {
+      answeredSet.add(cardId);
+      updateProgress();
+    }
+  }
+
+  function showAns(btn) {
+    const card = btn.closest('.quiz-card');
+    if (card.dataset.answered) return;
+    card.dataset.answered = '1';
+
+    const btns = card.querySelectorAll('.choice-btn');
+    // detect correct from onclick attr
+    const firstBtn = btns[0];
+    const onclickStr = firstBtn.getAttribute('onclick');
+    const match = onclickStr.match(/'([A-D])'\)$/);
+    const correct = match ? match[1] : 'A';
+
+    btns.forEach(b => {
+      b.disabled = true;
+      const key = b.querySelector('.choice-key').textContent;
+      if (key === correct) b.classList.add('reveal-correct');
+    });
+
+    btn.classList.add('hidden');
+    card.querySelector('.explanation').classList.add('visible');
+
+    const cardId = Array.from(document.querySelectorAll('.quiz-card')).indexOf(card);
+    if (!answeredSet.has(cardId)) {
+      answeredSet.add(cardId);
+      updateProgress();
+    }
+  }
+
+  function updateProgress() {
+    const visible = Array.from(document.querySelectorAll('.quiz-card'))
+      .filter(c => c.style.display !== 'none');
+    const total = visible.length;
+    const answered = visible.filter(c => c.dataset.answered).length;
+    document.getElementById('answered').textContent = answered;
+    document.getElementById('total').textContent = total;
+    document.getElementById('progressFill').style.width = total ? (answered / total * 100) + '%' : '0%';
+  }
+
+  function filter(level, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.quiz-card').forEach(card => {
+      card.style.display = (level === 'all' || card.dataset.level === level) ? 'block' : 'none';
+    });
+    updateProgress();
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>

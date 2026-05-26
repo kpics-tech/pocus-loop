@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch22 筋骨格 クイズ | POCUS—LOOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1923;--surface:#162232;--surface2:#1d2e42;--border:#2a3f58;--accent:#38bdf8;--accent2:#34d399;--accent3:#f59e0b;--accent4:#f87171;--accent5:#a78bfa;--text:#e2eaf4;--text-muted:#7fa3c4;--text-dim:#4a6a8a;--radius:12px;--radius-sm:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh}
+header{background:linear-gradient(135deg,#0a1520,#162232);border-bottom:1px solid var(--border);padding:0 1.5rem;position:sticky;top:0;z-index:100}
+.header-inner{max-width:860px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--accent);text-decoration:none}
+.logo span{color:var(--text-muted)}
+.back-link{font-size:.8rem;color:var(--text-muted);text-decoration:none;display:flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border:1px solid var(--border);border-radius:20px;transition:all .2s}
+.back-link:hover{color:var(--accent);border-color:var(--accent)}
+.hero{background:linear-gradient(135deg,#0d1e30,#162232 60%,#1a2d45);border-bottom:1px solid var(--border);padding:2.5rem 1.5rem 2rem}
+.hero-inner{max-width:860px;margin:0 auto}
+.chapter-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent3);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:20px;padding:.3rem .8rem;margin-bottom:1rem}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:.5rem}
+.hero h1 em{font-style:italic;color:var(--accent3)}
+.hero-desc{color:var(--text-muted);font-size:.9rem;margin-bottom:1.5rem}
+.progress-bar{background:var(--surface2);border-radius:10px;height:8px;overflow:hidden;margin-bottom:.5rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:width .4s ease;width:0%}
+.progress-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-muted)}
+main{max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.diff-header{display:flex;align-items:center;gap:.75rem;margin:2rem 0 1rem;padding:.6rem 1rem;border-radius:var(--radius-sm);font-family:'DM Serif Display',serif;font-size:1.1rem}
+.diff-header.shokyu{background:rgba(52,211,153,.08);border-left:3px solid var(--accent2)}
+.diff-header.chukyu{background:rgba(56,189,248,.08);border-left:3px solid var(--accent)}
+.diff-header.jokyu{background:rgba(248,113,113,.08);border-left:3px solid var(--accent4)}
+.diff-badge{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;border-radius:20px;padding:.2rem .6rem}
+.shokyu .diff-badge{color:var(--accent2);background:rgba(52,211,153,.15)}
+.chukyu .diff-badge{color:var(--accent);background:rgba(56,189,248,.15)}
+.jokyu .diff-badge{color:var(--accent4);background:rgba(248,113,113,.15)}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1rem;overflow:hidden;transition:border-color .2s}
+.q-card.answered-correct{border-color:rgba(52,211,153,.5)}
+.q-card.answered-wrong{border-color:rgba(248,113,113,.5)}
+.q-header{padding:1rem 1.2rem .8rem;border-bottom:1px solid var(--border)}
+.q-num{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-dim);margin-bottom:.4rem}
+.q-text{font-size:.95rem;font-weight:500;line-height:1.7}
+.options{padding:.8rem 1.2rem}
+.option{display:flex;align-items:flex-start;gap:.75rem;padding:.7rem .9rem;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:.5rem;cursor:pointer;transition:all .2s;font-size:.88rem;line-height:1.6}
+.option:hover{border-color:var(--accent);background:rgba(56,189,248,.05)}
+.option.selected-correct{border-color:var(--accent2);background:rgba(52,211,153,.08);color:var(--accent2)}
+.option.selected-wrong{border-color:var(--accent4);background:rgba(248,113,113,.08);color:var(--accent4)}
+.option.reveal-correct{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.05)}
+.option.disabled{pointer-events:none}
+.opt-key{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;color:var(--accent);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);border-radius:4px;padding:.1rem .4rem;flex-shrink:0;margin-top:.05rem}
+.explain{display:none;padding:.8rem 1.2rem 1rem;border-top:1px solid var(--border);font-size:.85rem;line-height:1.75;color:var(--text-muted)}
+.explain.show{display:block}
+.explain strong{color:var(--accent2)}
+.explain-toggle{display:block;text-align:center;padding:.5rem 1.2rem .8rem;font-size:.8rem;color:var(--text-dim);cursor:pointer;transition:color .2s;user-select:none}
+.explain-toggle:hover{color:var(--accent)}
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;font-size:.78rem;color:var(--text-dim);line-height:1.8}
+footer a{color:var(--text-muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
+@media(max-width:600px){.hero{padding:2rem 1rem 1.5rem}main{padding:1.5rem 1rem 3rem}.q-header{padding:.85rem 1rem .7rem}.options{padding:.6rem 1rem}.option{padding:.6rem .75rem}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><a class="logo" href="../index.html">POCUS<span>—</span>LOOP</a><a class="back-link" href="../index.html">← 目次に戻る</a></div></header>
+<div class="hero"><div class="hero-inner">
+<div class="chapter-badge">Ch22 · 問題集</div>
+<h1>筋骨格<em> Quiz</em></h1>
+<p class="hero-desc">全30問 ｜ 初級・中級・上級の3段階 ｜ クリックで答えを確認</p>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-label" id="progressLabel">0 / 30 問回答済み</div>
+</div></div>
+<main>
+<div class="diff-header shokyu"><span class="diff-badge">初級</span>🟢 初級（Basic）</div>
+<div class="q-card" id="qcard1">
+<div class="q-header">
+<div class="q-num">Q1 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">MSKエコーで腱を観察する際、長軸像で正常な腱に見られる典型的な内部エコーパターンはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',1)"><span class="opt-key">A</span>無エコー（真っ黒な領域）</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',1)"><span class="opt-key">B</span>高エコーの線維が平行に並ぶ縞模様（fibrillar pattern）</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',1)"><span class="opt-key">C</span>ハニカム状の低エコー点の集合</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',1)"><span class="opt-key">D</span>均一な中等度エコーの塊</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(1)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain1"><strong>✅ 正解：B</strong><br><br>正常な腱は高密度のコラーゲン線維が規則正しく配列しているため、長軸像では白い細い線維が平行に並ぶ<strong>fibrillar pattern</strong>として描出される。AはWの無エコー（関節液・嚢胞）、Cは神経のfascicular pattern、Dは脂肪腫などの特徴。</div>
+</div>
+<div class="q-card" id="qcard2">
+<div class="q-header">
+<div class="q-num">Q2 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">骨皮質のエコー像の特徴として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'C',2)"><span class="opt-key">A</span>均一な低エコー領域として描出される</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'C',2)"><span class="opt-key">B</span>内部構造が詳細に描出できる</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'C',2)"><span class="opt-key">C</span>線状の強高エコー＋後方音響陰影として描出される</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'C',2)"><span class="opt-key">D</span>周波数に関係なく常に無エコーに見える</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(2)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain2"><strong>✅ 正解：C</strong><br><br>骨と軟部組織の音響インピーダンス差が非常に大きく（約1:7）、超音波のほぼ全エネルギーが骨表面で反射される。このため骨皮質は<strong>線状の強高エコー（hyperechoic line）＋後方音響陰影</strong>として描出される。骨内部への透過がほぼゼロのため、内部構造は評価不能。</div>
+</div>
+<div class="q-card" id="qcard3">
+<div class="q-header">
+<div class="q-num">Q3 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">MSKエコーで使用するプローブとして最も適切なものはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',3)"><span class="opt-key">A</span>低周波コンベックスプローブ（2〜5 MHz）</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',3)"><span class="opt-key">B</span>高周波リニアプローブ（7〜15 MHz）</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',3)"><span class="opt-key">C</span>フェーズドアレイプローブ（1〜5 MHz）</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',3)"><span class="opt-key">D</span>内腔プローブ（経直腸用）</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(3)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain3"><strong>✅ 正解：B</strong><br><br>MSKエコーの主要評価対象（腱・靱帯・皮下組織・浅在性骨格）は皮膚直下の浅部に位置するため、高空間分解能が得られる<strong>高周波リニアプローブ（7〜15 MHz）</strong>が標準選択。低周波プローブは深部評価には優れるが、浅部の精細な描出には不向き。</div>
+</div>
+<div class="q-card" id="qcard4">
+<div class="q-header">
+<div class="q-num">Q4 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">蜂窩織炎のエコー所見として最も特徴的なものはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',4)"><span class="opt-key">A</span>皮下組織内の境界明瞭な無エコー領域</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',4)"><span class="opt-key">B</span>皮下組織の肥厚と不均一な低エコーの網目状構造（cobblestone appearance）</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',4)"><span class="opt-key">C</span>骨皮質の断裂と後方陰影の消失</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',4)"><span class="opt-key">D</span>関節腔内の大量の無エコー液体貯留</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(4)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain4"><strong>✅ 正解：B</strong><br><br>蜂窩織炎では細菌感染による炎症性滲出液が皮下の線維性中隔の間に充填され、白い線維中隔と黒い滲出液のコントラストが「石畳」のパターン（<strong>cobblestone appearance：敷石状変化</strong>）を作る。Aは膿瘍・嚢胞の特徴。</div>
+</div>
+<div class="q-card" id="qcard5">
+<div class="q-header">
+<div class="q-num">Q5 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">膝蓋上嚢（suprapatellar bursa/recess）はどの構造物の間に位置するか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',5)"><span class="opt-key">A</span>膝蓋腱と脛骨の間</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',5)"><span class="opt-key">B</span>大腿四頭筋腱と大腿骨前面（大腿骨前脂肪体）の間</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',5)"><span class="opt-key">C</span>膝蓋骨と皮膚の間</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',5)"><span class="opt-key">D</span>腓腹筋内側頭と半膜様筋腱の間</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(5)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain5"><strong>✅ 正解：B</strong><br><br>膝蓋上嚢は<strong>大腿四頭筋腱と大腿骨前面（大腿骨前脂肪体）の間</strong>に位置する潜在的なスペースであり、膝関節液貯留の評価で最も高感度の部位。Dは Baker嚢胞（膝窩嚢胞）の位置。</div>
+</div>
+<div class="q-card" id="qcard6">
+<div class="q-header">
+<div class="q-num">Q6 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">横断面（短軸像）の定義として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',6)"><span class="opt-key">A</span>体の長軸方向に沿った断面で、構造物の走行を評価する</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',6)"><span class="opt-key">B</span>対象構造物の長軸に垂直な断面で、輪切りのように見える</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',6)"><span class="opt-key">C</span>骨盤を水平に切る断面のみを指す</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',6)"><span class="opt-key">D</span>プローブマーカーを患者の頭側に向けて得る断面</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(6)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain6"><strong>✅ 正解：B</strong><br><br>横断面（短軸像）は<strong>対象構造物の長軸に垂直な断面</strong>で、縦断像からプローブを90度回転させて得られる。ウインナーソーセージの「輪切り」のイメージ。管状構造（腱・神経・血管）は断面が楕円〜円形として映る。Dは縦断像の説明。</div>
+</div>
+<div class="q-card" id="qcard7">
+<div class="q-header">
+<div class="q-num">Q7 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">正常な関節腔のエコー所見として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'C',7)"><span class="opt-key">A</span>常に大量の無エコー領域が観察される</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'C',7)"><span class="opt-key">B</span>滑膜が厚く高エコーの膜として描出される</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'C',7)"><span class="opt-key">C</span>正常では閉じているかごく微量の液体のみで、明瞭に認識できないことが多い</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'C',7)"><span class="opt-key">D</span>脂肪体が存在しないため真っ暗な領域として描出される</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(7)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain7"><strong>✅ 正解：C</strong><br><br>正常な関節腔は「潜在的なスペース」であり、<strong>正常では閉じているかごく微量の液体のみ</strong>が含まれる程度で、エコーでは明瞭に認識できないことが多い。炎症や外傷で液体が貯留すると無エコー〜低エコーの領域として出現する。</div>
+</div>
+<div class="q-card" id="qcard8">
+<div class="q-header">
+<div class="q-num">Q8 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">皮下気腫のエコー所見の特徴はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'C',8)"><span class="opt-key">A</span>境界明瞭な無エコー領域と後方エコー増強</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'C',8)"><span class="opt-key">B</span>骨皮質に類似した均一なclean shadow</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'C',8)"><span class="opt-key">C</span>強い反射を示す高エコー点と後方の不均一なdirty shadow</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'C',8)"><span class="opt-key">D</span>低エコーの網目状構造（cobblestone appearance）</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(8)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain8"><strong>✅ 正解：C</strong><br><br>皮下気腫では空気と組織の音響インピーダンス差が非常に大きく、空気界面でほぼ全反射が起きる。残った信号がランダムに散乱するため、<strong>強い反射を示す高エコー点＋後方に不均一なdirty shadow</strong>として描出される。骨のclean shadowとは性質が異なる。</div>
+</div>
+<div class="q-card" id="qcard9">
+<div class="q-header">
+<div class="q-num">Q9 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">小児股関節液貯留の有意な基準として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',9)"><span class="opt-key">A</span>健側と比較して左右差1 mm以上または厚み3 mm以上</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',9)"><span class="opt-key">B</span>健側と比較して左右差2 mm以上または厚み5 mm以上</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',9)"><span class="opt-key">C</span>健側と比較して左右差5 mm以上または厚み10 mm以上</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',9)"><span class="opt-key">D</span>骨頭と関節包の間に液体が全く見えないこと</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(9)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain9"><strong>✅ 正解：B</strong><br><br>小児股関節液貯留の有意な基準は<strong>左右差2 mm以上、または関節包-骨頭間距離5 mm以上</strong>。この2 mm/5 mm基準は<strong>小児股関節専用</strong>の基準であり、膝関節や成人股関節には直接適用しないことに注意。</div>
+</div>
+<div class="q-card" id="qcard10">
+<div class="q-header">
+<div class="q-num">Q10 /30 &nbsp;·&nbsp; 初級</div>
+<div class="q-text">腱炎（tendinopathy）のエコー所見として最も特徴的なものはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',10)"><span class="opt-key">A</span>腱の菲薄化と後方音響陰影の出現</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',10)"><span class="opt-key">B</span>腱の肥厚・内部低エコー・fibrillar patternの乱れ（連続性は保たれる）</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',10)"><span class="opt-key">C</span>腱の完全な連続性途絶と断端間血腫</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',10)"><span class="opt-key">D</span>腱の周囲に高エコーの石灰化が広範囲に分布</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(10)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain10"><strong>✅ 正解：B</strong><br><br>腱炎（tendinopathy）は腱変性・炎症により、<strong>腱の肥厚・内部低エコー・fibrillar patternの乱れ</strong>が生じるが、連続性は保たれる。Cは腱断裂の所見。カラードプラで血流増加（neovascularization）が確認されることもある。</div>
+</div>
+<div class="diff-header chukyu"><span class="diff-badge">中級</span>🔵 中級（Intermediate）</div>
+<div class="q-card" id="qcard11">
+<div class="q-header">
+<div class="q-num">Q11 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">異方性（anisotropy）アーチファクトの発生機序として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',11)"><span class="opt-key">A</span>プローブの周波数が高すぎると音波が組織に吸収され黒く見える</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',11)"><span class="opt-key">B</span>超音波ビームが線維構造に対して垂直でないとき、反射エコーが受信側に戻らず輝度が低下する</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',11)"><span class="opt-key">C</span>関節液が大量に貯留すると音波が散乱して腱が黒く見える</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',11)"><span class="opt-key">D</span>プローブと皮膚の間にゲルが不足すると気泡が生じて黒く見える</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(11)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain11"><strong>✅ 正解：B</strong><br><br>異方性（anisotropy）は<strong>超音波ビームが組織の線維構造（コラーゲン線維）に対して垂直でないとき、反射エコーが受信側に戻らず急激に輝度が低下する物理的現象</strong>。規則正しいコラーゲン線維配列が「回折格子」のように機能し、入射角が垂直から数度ずれると鏡面反射から散乱反射に変わる。</div>
+</div>
+<div class="q-card" id="qcard12">
+<div class="q-header">
+<div class="q-num">Q12 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">壊死性筋膜炎のエコー所見として最も特徴的なものはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',12)"><span class="opt-key">A</span>皮下組織のみに限局したcobblestone appearance</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',12)"><span class="opt-key">B</span>筋膜に沿った液体貯留（厚み4 mm以上）と場合によりガス産生によるdirty shadow</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',12)"><span class="opt-key">C</span>骨皮質の段差（step off sign）と骨膜下血腫</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',12)"><span class="opt-key">D</span>関節内の大量の無エコー液体貯留と滑膜の著明な肥厚</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(12)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain12"><strong>✅ 正解：B</strong><br><br>壊死性筋膜炎では筋膜が壊死・液化し、<strong>筋膜面に沿った液体貯留（厚み4 mm以上が目安）</strong>が観察される。ガス産生菌による場合はdirty shadowingを伴う高エコー点（皮下気腫）も見られる。ただしエコーの感度は約80〜90%であり、エコー陰性でも除外できない。</div>
+</div>
+<div class="q-card" id="qcard13">
+<div class="q-header">
+<div class="q-num">Q13 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">超音波ガイド下関節穿刺のin-plane法とout-of-plane法の特徴について正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',13)"><span class="opt-key">A</span>in-plane法では針先のみが見え、out-of-plane法では針全体が見える</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',13)"><span class="opt-key">B</span>in-plane法では針全体が見えるが長い刺入経路が必要、out-of-plane法では短いアプローチが可能だが針先の確認が難しい</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',13)"><span class="opt-key">C</span>どちらの方法も針は高エコーの点として描出される</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',13)"><span class="opt-key">D</span>out-of-plane法はin-plane法より感染リスクが低い</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(13)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain13"><strong>✅ 正解：B</strong><br><br><strong>in-plane法</strong>：針をビーム面内で刺入するため針全体が高エコーの線として描出される。安全性が高いが長い刺入経路が必要。<strong>out-of-plane法</strong>：短軸で針を刺入するため針先のみが点として見え、短いアプローチが可能だが針先の確認が難しい。目標の深さ・部位によって選択する。</div>
+</div>
+<div class="q-card" id="qcard14">
+<div class="q-header">
+<div class="q-num">Q14 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">Baker嚢胞（膝窩嚢胞）と深部静脈血栓症（DVT）の鑑別について正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'A',14)"><span class="opt-key">A</span>どちらも下腿の浮腫・疼痛を呈するため、症状では鑑別できない場合があり、エコーで両者を同時に評価することが重要</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'A',14)"><span class="opt-key">B</span>Baker嚢胞は常に膝蓋骨前面に存在するためDVTと混同されない</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'A',14)"><span class="opt-key">C</span>DVTでは膝窩静脈の圧迫で血管が容易に潰れるためBaker嚢胞と鑑別できる</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'A',14)"><span class="opt-key">D</span>Baker嚢胞の破裂は症状を呈さないためDVTとの鑑別は不要</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(14)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain14"><strong>✅ 正解：A</strong><br><br>Baker嚢胞の破裂は膝窩部から下腿への液体拡散により<strong>DVTと類似した下腿疼痛・腫脹を呈する（偽DVT症候群）</strong>。エコーでは嚢胞は膝窩部の境界明瞭な無エコー構造、DVTは膝窩静脈の<strong>圧迫不能・血流消失</strong>で鑑別。嚢胞破裂例では両者を同時にエコーで評価することが重要。</div>
+</div>
+<div class="q-card" id="qcard15">
+<div class="q-header">
+<div class="q-num">Q15 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">腱と神経のエコー像の鑑別として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',15)"><span class="opt-key">A</span>腱は短軸像でハニカム状（fascicular pattern）、神経は均一な高エコーとして描出される</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',15)"><span class="opt-key">B</span>腱は短軸像で均一な高エコーの点状集積（fibrillar pattern）、神経はハニカム状の斑点模様（fascicular pattern）として描出される</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',15)"><span class="opt-key">C</span>腱と神経の鑑別にはカラードプラが最も有用で、血流があれば腱</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',15)"><span class="opt-key">D</span>両者の鑑別は不可能であり、解剖学的位置のみで判断する</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(15)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain15"><strong>✅ 正解：B</strong><br><br><strong>腱</strong>：短軸像で白い点状エコーの集合（fibrillar pattern）、均一な高エコー。<strong>神経</strong>：短軸像でハニカム状（蜂の巣状）のfascicular pattern——神経束（fascicle：低エコーの円形断面）を神経上膜（高エコーの結合組織）が囲む構造。カラードプラで血流があれば血管として三者鑑別できる。</div>
+</div>
+<div class="q-card" id="qcard16">
+<div class="q-header">
+<div class="q-num">Q16 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">膿瘍と実質性腫瘤の鑑別に最も有用なエコー所見はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'C',16)"><span class="opt-key">A</span>エコー輝度の高さ（実質性腫瘤は常に高エコー）</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'C',16)"><span class="opt-key">B</span>病変の大きさ（5 cm以上なら腫瘤）</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'C',16)"><span class="opt-key">C</span>プローブによる圧迫でswirl sign（内部液体の渦巻き状流動）が観察されるかどうか</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'C',16)"><span class="opt-key">D</span>病変の形状（楕円形なら膿瘍、不整形なら腫瘤）</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(16)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain16"><strong>✅ 正解：C</strong><br><br>膿瘍鑑別の最重要手技は<strong>圧迫法によるswirl sign</strong>の確認。膿瘍では液体成分が多いためプローブで圧迫すると内部液体が渦巻き状（swirl）に流動する。実質性腫瘤は圧迫しても内部が動かない。エコー輝度は膿の性状により無エコー〜高エコーまで様々であり、輝度だけでは鑑別できない。</div>
+</div>
+<div class="q-card" id="qcard17">
+<div class="q-header">
+<div class="q-num">Q17 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">関節液貯留のエコー所見として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',17)"><span class="opt-key">A</span>常に均一な高エコー領域として描出される</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',17)"><span class="opt-key">B</span>関節腔が拡張し、無エコー〜低エコーの液体が骨表面のラインを押し広げるように出現する</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',17)"><span class="opt-key">C</span>骨皮質の表面が不規則に見えるようになる</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',17)"><span class="opt-key">D</span>滑膜が消失して関節腔が広がって見える</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(17)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain17"><strong>✅ 正解：B</strong><br><br>関節液貯留では炎症・外傷・感染により関節腔内に液体が貯留し、<strong>無エコー〜低エコーの液体が骨表面のラインを押し広げるように出現</strong>する。液体（漿液・血液・膿）は超音波を透過（無エコー）し、周囲の高エコー組織とのコントラストにより黒い空間として可視化される。</div>
+</div>
+<div class="q-card" id="qcard18">
+<div class="q-header">
+<div class="q-num">Q18 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">heel-toe maneuverを行う主な目的はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',18)"><span class="opt-key">A</span>プローブのゲインを自動調整するため</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',18)"><span class="opt-key">B</span>腱や靱帯への超音波ビームの入射角度を垂直に調整し、異方性アーチファクトを解消するため</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',18)"><span class="opt-key">C</span>関節液を関節腔内で移動させて貯留量を評価するため</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',18)"><span class="opt-key">D</span>骨折の段差（step off sign）をより明瞭に描出するため</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(18)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain18"><strong>✅ 正解：B</strong><br><br>heel-toe maneuver（プローブの片端を浮かせて傾ける操作）の主な目的は<strong>腱や靱帯への超音波ビームの入射角度を垂直に調整し、異方性アーチファクトを解消すること</strong>。これにより、異方性による偽の低エコー（偽断裂）が消えることを確認できる。MSKエコーの最重要スキルの一つ。</div>
+</div>
+<div class="q-card" id="qcard19">
+<div class="q-header">
+<div class="q-num">Q19 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">骨端線（成長板）と骨折線の鑑別として最も有用な方法はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'C',19)"><span class="opt-key">A</span>患側だけを詳細に評価する</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'C',19)"><span class="opt-key">B</span>エコーの周波数を変えて評価する</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'C',19)"><span class="opt-key">C</span>健側の同部位を同一条件で観察して比較する</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'C',19)"><span class="opt-key">D</span>カラードプラで血流を確認する</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(19)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain19"><strong>✅ 正解：C</strong><br><br>骨端線（正常）と骨折線の鑑別に最も有用なのは<strong>健側比較</strong>。骨端線は両側に対称的に存在し辺縁が滑らか。骨折線は非対称・不規則・局所的な段差・周囲の腫脹を伴う。健側の同部位を同一条件でスキャンして比較することで個人差（解剖学的バリエーション）を補正できる。</div>
+</div>
+<div class="q-card" id="qcard20">
+<div class="q-header">
+<div class="q-num">Q20 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">滑膜炎のエコー所見でパワードプラが陽性（血流増加）を示す臨床的意義はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'C',20)"><span class="opt-key">A</span>靱帯の完全断裂を示す</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'C',20)"><span class="opt-key">B</span>骨折に伴う骨膜挙上を示す</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'C',20)"><span class="opt-key">C</span>活動性の炎症性滑膜炎を示し、関節リウマチの活動性評価の指標となる</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'C',20)"><span class="opt-key">D</span>化膿性関節炎の除外を意味する</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(20)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain20"><strong>✅ 正解：C</strong><br><br>滑膜炎でパワードプラ陽性（血流増加）は<strong>炎症による新生血管形成を反映し、活動性の炎症性滑膜炎を示す</strong>。関節リウマチのDAS28スコアとの相関が示されており、生物学的製剤導入前後の治療反応評価の指標となる。ただし化膿性関節炎でも血流増加が見られるため、除外とはならない。</div>
+</div>
+<div class="q-card" id="qcard21">
+<div class="q-header">
+<div class="q-num">Q21 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">上腕二頭筋長頭腱断裂のエコー所見（empty groove sign）として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',21)"><span class="opt-key">A</span>結節間溝内に液体（無エコー）が充満している</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',21)"><span class="opt-key">B</span>結節間溝内に腱の断面（高エコーの楕円形）が観察されなくなる</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',21)"><span class="opt-key">C</span>結節間溝の骨皮質に段差が生じる</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',21)"><span class="opt-key">D</span>結節間溝の幅が著明に拡大する</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(21)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain21"><strong>✅ 正解：B</strong><br><br>上腕二頭筋長頭腱が断裂すると結節間溝から腱が脱出・収縮するため、<strong>短軸像（横断像）で結節間溝内に腱断面（高エコーの楕円形）が観察されなくなる（empty groove sign）</strong>。正常では溝の中に白い点として腱断面が確認できる。</div>
+</div>
+<div class="q-card" id="qcard22">
+<div class="q-header">
+<div class="q-num">Q22 /30 &nbsp;·&nbsp; 中級</div>
+<div class="q-text">前距腓靱帯（ATFL）の描出において足関節の適切な肢位はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',22)"><span class="opt-key">A</span>最大背屈位・外反位</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',22)"><span class="opt-key">B</span>軽度底屈位・内反位</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',22)"><span class="opt-key">C</span>中間位（背屈0度）・外転位</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',22)"><span class="opt-key">D</span>最大底屈位・外反位</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(22)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain22"><strong>✅ 正解：B</strong><br><br>ATFLの描出では<strong>足関節を軽度底屈位・内反位</strong>にして、腓骨外果に平行にリニアプローブを当てる。この肢位でATFLが伸展（緊張）し、骨付着部から骨付着部まで靱帯走行を最もきれいに追跡できる。</div>
+</div>
+<div class="diff-header jokyu"><span class="diff-badge">上級</span>🔴 上級（Advanced）</div>
+<div class="q-card" id="qcard23">
+<div class="q-header">
+<div class="q-num">Q23 /30 &nbsp;·&nbsp; 上級</div>
+<div class="q-text">【臨床シナリオ】32歳男性。サッカー中に足首を内反方向に強く捻り受傷。外果前方の腫脹・圧痛あり。Ottawa ankle rulesで陽性。エコーで外果前方を評価すると、ATFLに相当する部位のエコー輝度が低下して線維構造が不明瞭。正しい対応はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',23)"><span class="opt-key">A</span>エコー所見のみで直ちにATFL完全断裂と診断して手術を決定する</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',23)"><span class="opt-key">B</span>heel-toe maneuverで角度を調整して異方性を除外し、それでも低エコーが残れば損傷を疑う</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',23)"><span class="opt-key">C</span>エコーで骨折が否定されたため靱帯評価は不要である</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',23)"><span class="opt-key">D</span>低エコーはATFLの正常バリエーションであり問題ない</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(23)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain23"><strong>✅ 正解：B</strong><br><br>ATFLは強い異方性を持つため、<strong>靱帯が低エコーに見える場合はまずheel-toe maneuverで角度を垂直に調整して異方性を除外する</strong>。角度調整でも低エコーが残る場合（真の損傷）に初めて損傷と判断する。靱帯は腱より薄く短いため角度依存性が高く、健側比較も重要。Ottawa rules陽性例では骨折評価も同時に行う。</div>
+</div>
+<div class="q-card" id="qcard24">
+<div class="q-header">
+<div class="q-num">Q24 /30 &nbsp;·&nbsp; 上級</div>
+<div class="q-text">【臨床シナリオ】68歳女性。糖尿病の既往あり。左下腿の急激な発赤・腫脹・激しい疼痛で救急搬送。触診で捻髪音（crepitus）あり。エコーで皮下気腫（dirty shadow）と筋膜に沿った液体貯留（厚み約6 mm）を確認した。最も適切な対応はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'C',24)"><span class="opt-key">A</span>蜂窩織炎として抗菌薬を開始し外来で経過観察する</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'C',24)"><span class="opt-key">B</span>膿瘍の可能性があるため切開排膿を行う</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'C',24)"><span class="opt-key">C</span>壊死性筋膜炎を強く疑い、即座にCTを施行して外科コンサルトを行う</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'C',24)"><span class="opt-key">D</span>エコー所見は正常範囲内であるためX線で骨折を除外する</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(24)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain24"><strong>✅ 正解：C</strong><br><br>捻髪音（皮下気腫）＋筋膜に沿った液体貯留（4 mm以上）＋糖尿病という背景は<strong>壊死性筋膜炎を強く示唆する</strong>。エコーで診断的所見を確認したため、即座にCT撮影（筋膜面の全範囲評価）と外科コンサルトを行う。壊死性筋膜炎は分単位で進行する外科的緊急疾患であり、治療開始の遅延が致命的となる。エコー陰性でも疑う場合はCTを優先することを忘れない。</div>
+</div>
+<div class="q-card" id="qcard25">
+<div class="q-header">
+<div class="q-num">Q25 /30 &nbsp;·&nbsp; 上級</div>
+<div class="q-text">【臨床シナリオ】45歳男性。右膝の急性腫脹・疼痛で来院。体温38.5℃、CRP高値、WBC高値。エコーで膝蓋上嚢に大量の関節液貯留を確認した。次に行うべき最も適切な処置はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',25)"><span class="opt-key">A</span>安静・湿布のみで経過観察する</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',25)"><span class="opt-key">B</span>エコーガイド下で関節穿刺を行い、液体性状（細胞数・培養・結晶）を確認する</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',25)"><span class="opt-key">C</span>MRIを施行して半月板損傷の有無を確認する</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',25)"><span class="opt-key">D</span>X線撮影のみで骨折を除外してから判断する</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(25)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain25"><strong>✅ 正解：B</strong><br><br>発熱＋炎症反応高値＋急性単関節炎は化膿性関節炎（整形外科的緊急疾患）を最優先に考える。<strong>エコーガイド下関節穿刺で液体を採取し、細胞数・培養・結晶を確認することで確定診断を行う</strong>。化膿性関節炎であれば関節破壊を防ぐため緊急の洗浄・抗菌薬治療が必要。Kocher criteriaで化膿性リスクを層別化することも重要。</div>
+</div>
+<div class="q-card" id="qcard26">
+<div class="q-header">
+<div class="q-num">Q26 /30 &nbsp;·&nbsp; 上級</div>
+<div class="q-text">腱と骨表面後方の音響陰影の性質の違いを述べた記述として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',26)"><span class="opt-key">A</span>どちらも均一で明瞭なclean shadowを呈する</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',26)"><span class="opt-key">B</span>骨の後方はclean shadow（均一に真っ暗）、空気（皮下気腫）の後方はdirty shadow（不均一・散乱性）として描出される</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',26)"><span class="opt-key">C</span>腱の後方はdirty shadow、骨の後方はclean shadowを呈する</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',26)"><span class="opt-key">D</span>骨の後方音響陰影はゲインを上げることで解消できる</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(26)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain26"><strong>✅ 正解：B</strong><br><br><strong>骨のclean shadow</strong>：骨と軟部組織の音響インピーダンス差が大きく、骨表面でほぼ全反射→後方が均一に真っ暗。<strong>空気（皮下気腫）のdirty shadow</strong>：空気界面でほぼ全反射後、残存信号がランダムに散乱→後方が汚れたように不均一。腱は後方音響陰影を形成しない（柔らかい組織のため音波が透過する）。</div>
+</div>
+<div class="q-card" id="qcard27">
+<div class="q-header">
+<div class="q-num">Q27 /30 &nbsp;·&nbsp; 上級</div>
+<div class="q-text">【臨床シナリオ】55歳男性。3日前から右下腿の発赤・熱感・腫脹。エコーで皮下組織にcobblestone appearanceを認めるが、境界明瞭な液体貯留（膿瘍）はない。最も適切な治療方針はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',27)"><span class="opt-key">A</span>直ちに切開排膿を行う</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',27)"><span class="opt-key">B</span>抗菌薬治療を開始し、膿瘍形成の有無を経過観察する</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',27)"><span class="opt-key">C</span>エコーで骨折を除外してから抗菌薬を検討する</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',27)"><span class="opt-key">D</span>cobblestone appearanceはDVTの典型所見のため、抗凝固療法を開始する</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(27)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain27"><strong>✅ 正解：B</strong><br><br>Cobblestone appearance onlyで境界明瞭な液体貯留（膿瘍）がない場合は<strong>蜂窩織炎の可能性が高く、まず抗菌薬治療を開始する</strong>。蜂窩織炎と膿瘍の鑑別がエコーの最重要臨床応用。膿瘍があれば切開排膿が必要だが、cobblestone onlyなら抗菌薬が第一選択。なおcobblestone appearanceはDVTによる浮腫でも見られるため、臨床的に疑う場合はDVT評価も行う。</div>
+</div>
+<div class="q-card" id="qcard28">
+<div class="q-header">
+<div class="q-num">Q28 /30 &nbsp;·&nbsp; 上級</div>
+<div class="q-text">fat pad sign（肘関節のposterior fat pad sign）の臨床的意義として正しいのはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'B',28)"><span class="opt-key">A</span>肘関節の変形性関節症の確定診断を意味する</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'B',28)"><span class="opt-key">B</span>肘関節内の液体貯留（出血・滲出液）により脂肪体が骨表面から押し上げられ、骨折（特に橈骨頭骨折や上腕骨顆上骨折）の間接的所見となる</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'B',28)"><span class="opt-key">C</span>正常では肘後方にposterior fat padが見えるのが通常である</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'B',28)"><span class="opt-key">D</span>fat pad signは膝蓋上嚢の評価のみに使用される</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(28)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain28"><strong>✅ 正解：B</strong><br><br>Fat pad sign（特にposterior fat pad sign）は、<strong>肘関節内の液体貯留（出血・炎症）により本来骨に密着している後方脂肪体が押し上げられ、骨表面から離れた位置に観察される所見</strong>。小児の橈骨頭骨折・上腕骨顆上骨折などX線で骨折線が不明瞭な場合に、関節内出血（骨折の間接証拠）の評価に有用。正常ではposterior fat padは骨に密着して見えないか見えにくい。</div>
+</div>
+<div class="q-card" id="qcard29">
+<div class="q-header">
+<div class="q-num">Q29 /30 &nbsp;·&nbsp; 上級</div>
+<div class="q-text">【臨床シナリオ】7歳男児。自転車から転落して右手を地面についた。橈骨遠位端に腫脹・圧痛あり。エコーで橈骨遠位端の骨皮質に一部「途切れ」を認めた。最も適切な次のステップはどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'C',29)"><span class="opt-key">A</span>エコーで骨折が確定したので即座に観血的整復固定術を行う</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'C',29)"><span class="opt-key">B</span>エコーで骨折を否定できたのでギプス固定は不要</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'C',29)"><span class="opt-key">C</span>健側（左橈骨遠位端）を同一条件で評価して骨端線との鑑別を行い、X線で確認する</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'C',29)"><span class="opt-key">D</span>7歳では骨折は稀なのでエコーは不要</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(29)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain29"><strong>✅ 正解：C</strong><br><br>小児の橈骨遠位端では<strong>骨端線（成長板）が正常でも骨皮質の「途切れ」として見える</strong>ため、Salter-Harris骨折（骨端線を含む骨折）との鑑別が重要。<strong>健側（左橈骨遠位端）を同一条件で評価して比較</strong>し、さらに単純X線で確認するのが正しい手順。POCUSは小児骨折の補助ツールであり、単独での確定診断には限界がある。</div>
+</div>
+<div class="q-card" id="qcard30">
+<div class="q-header">
+<div class="q-num">Q30 /30 &nbsp;·&nbsp; 上級</div>
+<div class="q-text">MSKエコーで神経内注射を回避するために最も重要な手技的原則はどれか？</div>
+</div>
+<div class="options"><div class="option" data-key="A" onclick="selectOpt(this,'C',30)"><span class="opt-key">A</span>高周波プローブで神経断面積を測定してから穿刺する</div>
+<div class="option" data-key="B" onclick="selectOpt(this,'C',30)"><span class="opt-key">B</span>out-of-plane法のみを使用して神経と平行に針を刺入する</div>
+<div class="option" data-key="C" onclick="selectOpt(this,'C',30)"><span class="opt-key">C</span>短軸像（横断面）でfascicular patternを確認して神経を同定した後、in-plane法で針先が神経の外側（傍神経）に位置することをリアルタイムに確認してから注入する</div>
+<div class="option" data-key="D" onclick="selectOpt(this,'C',30)"><span class="opt-key">D</span>カラードプラで血流がなければ神経ではないと判断して穿刺する</div>
+</div>
+<div class="explain-toggle" onclick="toggleExplain(30)">▶ 答えと解説を見る</div>
+<div class="explain" id="explain30"><strong>✅ 正解：C</strong><br><br>神経内注射（誤穿刺）は重篤な神経障害を引き起こす。安全な神経ブロックのためには、<strong>①短軸像でfascicular pattern（ハニカム状）を確認して神経を正確に同定→②in-plane法で針全体をリアルタイムに観察→③針先が神経の外側（傍神経）に位置することを確認してから局所麻酔薬を注入</strong>する原則が重要。神経内に刺入すると注入抵抗が上がるため、抵抗感にも注意する。</div>
+</div>
+</main>
+<footer>
+<p>POCUS—LOOP &nbsp;|&nbsp; Ch22 筋骨格エコー 問題集 &nbsp;|&nbsp; D4.239–D4.282</p>
+<p style="margin-top:.5rem">Reference: Hoppmann RA, et al. (2022). Point-of-Care Ultrasound Curriculum.</p>
+<p style="margin-top:.8rem"><a href="../index.html">← 目次に戻る</a> &nbsp;|&nbsp; <a href="ch22_input.html" style="display:none"></a><a href="../input/ch22_input.html">📖 解説ページへ</a></p>
+</footer>
+<script>
+let answered=0,total=30;
+function selectOpt(el,correct,qnum){
+  const card=document.getElementById('qcard'+qnum);
+  if(card.classList.contains('answered-correct')||card.classList.contains('answered-wrong'))return;
+  const opts=el.parentElement.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(el.dataset.key===correct){
+    el.classList.add('selected-correct');
+    card.classList.add('answered-correct');
+  }else{
+    el.classList.add('selected-wrong');
+    card.classList.add('answered-wrong');
+    opts.forEach(o=>{if(o.dataset.key===correct)o.classList.add('reveal-correct')});
+  }
+  toggleExplain(qnum);
+  answered++;
+  document.getElementById('progressLabel').textContent=answered+' / '+total+' 問回答済み';
+  document.getElementById('progressFill').style.width=(answered/total*100)+'%';
+}
+function toggleExplain(n){
+  const el=document.getElementById('explain'+n);
+  el.classList.toggle('show');
+  const toggle=el.previousElementSibling;
+  toggle.textContent=el.classList.contains('show')?'▼ 解説を閉じる':'▶ 答えと解説を見る';
+}
+</script>
+</body>
+</html>

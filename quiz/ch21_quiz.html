@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch21 頭頚部 — 問題集 | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface-alt: #f7f8fa;
+  --border: #dde1e8;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --navy: #1e3a5f;
+  --navy-mid: #2a4f82;
+  --navy-light: #3b6fa5;
+  --silver: #c8d3e0;
+  --silver-pale: #e8eef5;
+  --green: #065f46;
+  --green-pale: #d1fae5;
+  --green-bg: #ecfdf5;
+  --red: #be123c;
+  --red-pale: #ffe4e6;
+  --red-bg: #fff1f2;
+  --amber: #b45309;
+  --amber-pale: #fef3c7;
+  --amber-bg: #fffbeb;
+  --violet: #5b21b6;
+  --violet-pale: #ede9fe;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 10px rgba(30,58,95,0.08);
+  --shadow-lg: 0 8px 32px rgba(30,58,95,0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  color: #fff;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.logo {
+  font-family: 'Crimson Pro', serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: #fff;
+}
+.logo-dash { color: var(--silver); }
+.back-link {
+  font-size: 0.82rem;
+  color: var(--silver);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(200,211,224,0.3);
+  border-radius: 20px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.back-link:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+  color: #fff;
+  padding: 44px 24px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.hero-inner { max-width: 860px; margin: 0 auto; position: relative; }
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--silver);
+  margin-bottom: 10px;
+}
+.hero h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.hero-sub { font-size: 0.93rem; color: rgba(255,255,255,0.75); max-width: 540px; }
+.hero-stats {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stat-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--silver);
+}
+
+/* ── SCORE BAR ── */
+.score-bar {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+.score-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+.score-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+.score-num {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.score-divider { color: var(--border); font-size: 1.2rem; }
+.score-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.82rem;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--navy-mid); }
+.btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--silver-pale); }
+
+/* ── FILTER TABS ── */
+.filter-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 20px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.filter-btn:hover:not(.active) { background: var(--silver-pale); }
+
+/* ── MAIN ── */
+main {
+  max-width: 860px;
+  margin: 0 auto 60px;
+  padding: 0 24px;
+}
+
+/* ── QUESTION CARD ── */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+.q-card:hover { box-shadow: var(--shadow-lg); }
+.q-header {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--silver-pale);
+}
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--navy-mid);
+}
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.badge.beginner { background: var(--green-pale); color: var(--green); }
+.badge.intermediate { background: var(--amber-pale); color: var(--amber); }
+.badge.advanced { background: var(--red-pale); color: var(--red); }
+.badge.topic {
+  background: var(--silver-pale);
+  color: var(--navy-mid);
+  font-weight: 400;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+}
+.q-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.75;
+}
+.q-body { padding: 16px 22px 20px; }
+.choices { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.choice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+.choice-item:hover { background: var(--silver-pale); border-color: var(--navy-light); color: var(--text-primary); }
+.choice-item.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.choice-item.wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+.choice-item.revealed-correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.choice-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--silver-pale);
+  color: var(--navy-mid);
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.choice-item.correct .choice-key,
+.choice-item.revealed-correct .choice-key { background: var(--green-pale); color: var(--green); }
+.choice-item.wrong .choice-key { background: var(--red-pale); color: var(--red); }
+
+/* ── ANSWER BOX ── */
+.answer-toggle-btn {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  padding: 8px 16px;
+  background: var(--silver-pale);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--navy-mid);
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.answer-toggle-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.answer-box {
+  display: none;
+  margin-top: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+.answer-box.show { display: block; }
+.answer-box strong { color: var(--text-primary); }
+.answer-correct-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--green);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+/* ── HIDDEN ── */
+.q-card[data-level].hide { display: none; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.55);
+  padding: 28px 24px;
+  font-size: 0.78rem;
+  text-align: center;
+  line-height: 1.7;
+}
+footer a { color: var(--silver); text-decoration: none; }
+.footer-inner { max-width: 860px; margin: 0 auto; }
+.d4-note {
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.35);
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 32px 16px 28px; }
+  .score-bar, .filter-wrap, main { padding-left: 16px; padding-right: 16px; }
+  .q-header { padding: 14px 16px 12px; }
+  .q-body { padding: 12px 16px 16px; }
+  .score-card { flex-direction: column; align-items: flex-start; }
+  .score-actions { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <span class="logo">POCUS<span class="logo-dash">—</span>LOOP</span>
+  <a href="../index.html" class="back-link">← 目次に戻る</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">CHAPTER 21 — QUIZ</div>
+    <h1>頭頚部 問題集</h1>
+    <p class="hero-sub">D4.216〜D4.229 全項目を対象とした4択問題。初級・中級・上級の3段階で理解度を確認します。</p>
+    <div class="hero-stats">
+      <span class="stat-pill">全28問</span>
+      <span class="stat-pill">初級 10問</span>
+      <span class="stat-pill">中級 10問</span>
+      <span class="stat-pill">上級 8問</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE BAR -->
+<div class="score-bar">
+  <div class="score-card">
+    <div>
+      <div class="score-label">スコア</div>
+      <div><span class="score-num" id="score-correct">0</span> <span class="score-divider">/</span> <span class="score-num" id="score-total">0</span></div>
+    </div>
+    <div>
+      <div class="score-label">正答率</div>
+      <div class="score-num" id="score-pct">—</div>
+    </div>
+    <div class="score-actions">
+      <button class="btn btn-ghost" onclick="showAllAnswers()">全問表示</button>
+      <button class="btn btn-primary" onclick="resetAll()">リセット</button>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER TABS -->
+<div class="filter-wrap">
+  <button class="filter-btn active" onclick="filterLevel('all', this)">すべて</button>
+  <button class="filter-btn" onclick="filterLevel('beginner', this)">🟢 初級</button>
+  <button class="filter-btn" onclick="filterLevel('intermediate', this)">🟡 中級</button>
+  <button class="filter-btn" onclick="filterLevel('advanced', this)">🔴 上級</button>
+</div>
+
+<!-- QUESTIONS -->
+<main id="quiz-main">
+
+  <!-- Q1 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q1</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.216 走査断面</span>
+      </div>
+      <div class="q-text">頸部の超音波横断像を描出する際、プローブマーカーを向けるべき方向はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>患者の左側</li>
+        <li class="choice-item"><span class="choice-key">B</span>患者の右側</li>
+        <li class="choice-item"><span class="choice-key">C</span>患者の頭側</li>
+        <li class="choice-item"><span class="choice-key">D</span>患者の足側</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 患者の右側</div>
+        頸部横断像では、プローブマーカーを<strong>患者の右側</strong>に向けることで、「画面左＝患者右」という標準的な表示（RAD convention）が得られる。これによりCTやMRIと同じ方向で観察できる。A（左側）はRAD conventionと逆。C・D（頭側・足側）は縦断像の場合。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q2</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.217 甲状腺葉</span>
+      </div>
+      <div class="q-text">頸部超音波横断像において、甲状腺葉はどのように描出されるか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>気管の前面に高輝度の帯状構造として</li>
+        <li class="choice-item"><span class="choice-key">B</span>気管の両脇に三角形の低エコー域として</li>
+        <li class="choice-item"><span class="choice-key">C</span>気管後方に楕円形の無エコー域として</li>
+        <li class="choice-item"><span class="choice-key">D</span>気管の側方に拍動する円形構造として</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 気管の両脇に三角形の低エコー域として</div>
+        甲状腺葉は気管を挟んで左右に位置し、横断像では<strong>三角形〜涙滴形の低〜中エコー域</strong>として描出される。Aは甲状腺峡部の説明に近い。Cは正確な位置・形状が誤り（後方ではない、無エコーでもない）。Dは総頸動脈の説明。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q3</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.218 峡部</span>
+      </div>
+      <div class="q-text">甲状腺峡部が位置する解剖学的部位として正しいのはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>第1気管軟骨の前面</li>
+        <li class="choice-item"><span class="choice-key">B</span>第2〜3気管軟骨の前面</li>
+        <li class="choice-item"><span class="choice-key">C</span>輪状軟骨の前面</li>
+        <li class="choice-item"><span class="choice-key">D</span>甲状軟骨の下縁</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 第2〜3気管軟骨の前面</div>
+        甲状腺峡部は<strong>第2〜3気管軟骨の前面</strong>に位置する。この位置関係が気道管理（気管切開・輪状甲状靱帯穿刺）の際の重要な解剖学的ランドマークとなる。Cの輪状軟骨前面には輪状甲状靱帯が位置する。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q4</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.219 気管</span>
+      </div>
+      <div class="q-text">気管の超音波所見として最も特徴的なのはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>内部が均質な低エコーを示す</li>
+        <li class="choice-item"><span class="choice-key">B</span>高輝度の弧状エコーと深部の多重反射アーチファクト</li>
+        <li class="choice-item"><span class="choice-key">C</span>内部に無エコー域を有し拍動性がある</li>
+        <li class="choice-item"><span class="choice-key">D</span>後方エコー増強を伴う無エコー構造</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 高輝度の弧状エコーと深部の多重反射アーチファクト</div>
+        気管内の空気は超音波をほぼ全反射するため、<strong>air-mucosa界面が高輝度弧状エコー</strong>として描出され、その深部には多重反射（リバーブアーチファクト）が生じる。Aは筋肉などの所見。Cは拍動性動脈の所見。Dは液体を含む嚢胞の所見。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q5</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.220 頸部血管</span>
+      </div>
+      <div class="q-text">総頸動脈（CCA）と内頸静脈（IJV）を超音波で鑑別する最も有用な手技はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>プローブ圧迫による可変性の確認</li>
+        <li class="choice-item"><span class="choice-key">B</span>内部エコーの有無の確認</li>
+        <li class="choice-item"><span class="choice-key">C</span>血管径の計測</li>
+        <li class="choice-item"><span class="choice-key">D</span>壁の石灰化の有無</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：A — プローブ圧迫による可変性の確認</div>
+        <strong>プローブで圧迫するとIJVは虚脱（つぶれる）が、CCAはほとんど変形しない</strong>。また拍動の確認とカラードップラーの組み合わせで確実に鑑別できる。B（内部エコー）は両者とも通常無エコーで鑑別不可。C・D は確実な鑑別法ではない。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q6</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.224 嚢胞</span>
+      </div>
+      <div class="q-text">甲状腺嚢胞の典型的な超音波所見の組み合わせとして正しいのはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>内部低エコー・辺縁不整・後方エコー減弱</li>
+        <li class="choice-item"><span class="choice-key">B</span>内部高エコー・微小石灰化・縦横比≧1</li>
+        <li class="choice-item"><span class="choice-key">C</span>内部無エコー・辺縁平滑・後方エコー増強</li>
+        <li class="choice-item"><span class="choice-key">D</span>内部等エコー・拍動性・プローブ圧迫で変形</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：C — 内部無エコー・辺縁平滑・後方エコー増強</div>
+        単純嚢胞の超音波3徴候：<strong>①内部無エコー ②辺縁平滑 ③後方エコー増強</strong>。液体が超音波を透過させるため後壁からの反射が強まる（後方エコー増強）。Aは悪性腫瘤を示唆する所見。Bは甲状腺癌の高リスク所見。Dは血管の所見。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q7</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.222 炎症</span>
+      </div>
+      <div class="q-text">甲状腺前面の皮下組織にcobblestone（敷石）様変化が見られた場合、何を示唆するか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>甲状腺嚢胞内の出血</li>
+        <li class="choice-item"><span class="choice-key">B</span>気管偏位</li>
+        <li class="choice-item"><span class="choice-key">C</span>組織の炎症・浮腫</li>
+        <li class="choice-item"><span class="choice-key">D</span>甲状腺腺腫の良性変化</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：C — 組織の炎症・浮腫</div>
+        Cobblestone様変化は皮下組織の<strong>炎症・浮腫</strong>を反映する所見。脂肪・結合組織・液体の混在により、小葉状の高輝度網目模様が形成される。亜急性甲状腺炎・化膿性甲状腺炎・蜂窩織炎などで認められる。A・B・Dとは直接関係しない。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q8</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.227 リンパ節</span>
+      </div>
+      <div class="q-text">正常頸部リンパ節の超音波所見として正しいのはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>球形・均質低エコー・hilum（門）消失</li>
+        <li class="choice-item"><span class="choice-key">B</span>楕円形・中央に高輝度hilum・均質エコー</li>
+        <li class="choice-item"><span class="choice-key">C</span>不整形・内部壊死・周辺型血流増加</li>
+        <li class="choice-item"><span class="choice-key">D</span>円形・内部無エコー・後方エコー増強</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 楕円形・中央に高輝度hilum・均質エコー</div>
+        正常リンパ節は<strong>L/S比>2の楕円形・中央に高輝度の脂肪門（hilum）・均質な実質エコー</strong>が特徴。Aは悪性リンパ腫を示唆。Cは転移性リンパ節を示唆。Dはリンパ節ではなく嚢胞の所見。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q9</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.226 輪状甲状靱帯</span>
+      </div>
+      <div class="q-text">輪状甲状靱帯（CTM）の超音波同定が特に重要な臨床場面はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>甲状腺機能低下症の診断</li>
+        <li class="choice-item"><span class="choice-key">B</span>中心静脈カテーテル留置</li>
+        <li class="choice-item"><span class="choice-key">C</span>緊急気道確保（CICO状況）</li>
+        <li class="choice-item"><span class="choice-key">D</span>頸部リンパ節生検</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：C — 緊急気道確保（CICO状況）</div>
+        Cannot intubate, cannot oxygenate（CICO）の緊急状況では<strong>輪状甲状靱帯切開</strong>が最終手段となり、CTMの正確な超音波同定が不可欠。体表ランドマーク触診困難例（肥満・外傷・腫脹）で超音波の有用性が特に高い。A・B・Dとは直接関係しない。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 初級 -->
+  <div class="q-card" data-level="beginner">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q10</span>
+        <span class="badge beginner">初級</span>
+        <span class="badge topic">D4.225 気管偏位</span>
+      </div>
+      <div class="q-text">超音波横断像で気管が正中から偏位して描出された場合、最初に考慮すべきことはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>プローブ周波数の変更</span></li>
+        <li class="choice-item"><span class="choice-key">B</span>プローブが垂直に当たっているかの確認</li>
+        <li class="choice-item"><span class="choice-key">C</span>カラードップラーへの切り替え</li>
+        <li class="choice-item"><span class="choice-key">D</span>ゲイン設定の増加</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — プローブが垂直に当たっているかの確認</div>
+        プローブが斜めに当たると気管が偏位しているように見える「擬似偏位」が生じる。まず<strong>プローブを真正面から垂直に当て直して</strong>確認することが重要。真に偏位が確認されれば、一側の腫瘤・気胸・血胸などの原因検索へ進む。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q11</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.218 峡部 臨床応用</span>
+      </div>
+      <div class="q-text">超音波で甲状腺峡部を同定することが特に有用な手技はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>中心静脈カテーテル留置</li>
+        <li class="choice-item"><span class="choice-key">B</span>気管切開・輪状甲状靱帯穿刺の部位決定</li>
+        <li class="choice-item"><span class="choice-key">C</span>甲状腺生検の目標部位決定</li>
+        <li class="choice-item"><span class="choice-key">D</span>頸動脈超音波でのプラーク評価</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 気管切開・輪状甲状靱帯穿刺の部位決定</div>
+        峡部は第2〜3気管軟骨の前面に位置しており、<strong>気管切開（第2〜4気管軟骨間）や輪状甲状靱帯穿刺</strong>の解剖学的ランドマークとなる。峡部直上の輪状軟骨→CTMの同定が安全な気道管理に直結する。A・C・Dとは直接関係しない。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q12</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.223 腫瘤 TI-RADS</span>
+      </div>
+      <div class="q-text">甲状腺腫瘤の悪性リスクが高い超音波所見の組み合わせはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>高エコー・辺縁平滑・後方エコー増強</li>
+        <li class="choice-item"><span class="choice-key">B</span>等エコー・均質・Hilumあり</li>
+        <li class="choice-item"><span class="choice-key">C</span>低エコー・辺縁不整・微小石灰化・縦横比≧1</li>
+        <li class="choice-item"><span class="choice-key">D</span>等エコー・辺縁平滑・後方エコー減弱なし</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：C — 低エコー・辺縁不整・微小石灰化・縦横比≧1</div>
+        ACR TI-RADSの悪性高リスク所見：<strong>低エコー・辺縁不整（毛刺・微小葉状）・微小石灰化・縦横比≧1（前後径>横径）</strong>。これらが複数重なるほど悪性リスクが上昇し細胞診の閾値が下がる。Aは良性嚢胞に近い所見。Bはリンパ節の良性所見。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q13</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.220 IJV 臨床</span>
+      </div>
+      <div class="q-text">低容量血症患者で内頸静脈（IJV）が同定困難な場合、最も有効な対処法はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>プローブ周波数を下げる</li>
+        <li class="choice-item"><span class="choice-key">B</span>トレンデレンブルグ体位（頭低位）にする</li>
+        <li class="choice-item"><span class="choice-key">C</span>プローブを強く圧迫する</li>
+        <li class="choice-item"><span class="choice-key">D</span>患者を座位にする</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — トレンデレンブルグ体位（頭低位）にする</div>
+        IJVは静脈圧に依存するため、低容量血症では虚脱して描出困難となる。<strong>トレンデレンブルグ体位（頭低位）</strong>にすると重力で中心静脈圧が相対的に上昇しIJVが拡張して描出しやすくなる。Cは逆にIJVをつぶしてしまう。Dの座位では頭部が高くなりさらに困難になる。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q14</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.225 気管偏位 鑑別</span>
+      </div>
+      <div class="q-text">右側甲状腺腫大による「圧排（mass effect）」では気管はどの方向へ偏位するか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>右側（腫大側）へ偏位</li>
+        <li class="choice-item"><span class="choice-key">B</span>左側（対側）へ偏位</li>
+        <li class="choice-item"><span class="choice-key">C</span>前方へ偏位</li>
+        <li class="choice-item"><span class="choice-key">D</span>後方へ偏位</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 左側（対側）へ偏位</div>
+        右側からの腫瘤による<strong>圧排（mass effect）</strong>では気管は<strong>左側（反対側）</strong>へ押しやられる。これは腫大側が気管を押す力が加わるため。一方、牽引（線維化・癒着）では同側方向への偏位が起こる。偏位方向と原因の関係を理解することが診断の手がかりとなる。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q15 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q15</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.219 食道鑑別</span>
+      </div>
+      <div class="q-text">気管後方に低エコー性の管腔様構造を認めた。食道と確認するための最も有用な手技はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>カラードップラーで血流を確認する</li>
+        <li class="choice-item"><span class="choice-key">B</span>患者に嚥下させて内容物の通過を観察する</li>
+        <li class="choice-item"><span class="choice-key">C</span>プローブで圧迫して虚脱するか確認する</li>
+        <li class="choice-item"><span class="choice-key">D</span>プローブ周波数を上げて内部エコーを観察する</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 患者に嚥下させて内容物の通過を観察する</div>
+        食道の同定には<strong>嚥下動作中の内容物通過（蠕動）</strong>を観察するのが確実。食道は気管左後方に位置することが多く、リアルタイムで嚥下させることで「通過する何か」が見える。水を飲んでもらうとより明確。Cは静脈血管との鑑別に使う手技。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q16 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q16</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.224 複合嚢胞</span>
+      </div>
+      <div class="q-text">単純嚢胞として評価されていた甲状腺嚢胞が、再検査で内部に不均質なエコーを認めるようになった。最も優先すべき対応はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>正常変化として経過観察を継続</li>
+        <li class="choice-item"><span class="choice-key">B</span>出血嚢胞・悪性変化の可能性として精査を検討</li>
+        <li class="choice-item"><span class="choice-key">C</span>ゲイン設定のアーチファクトとして無視する</li>
+        <li class="choice-item"><span class="choice-key">D</span>直ちに穿刺ドレナージを実施する</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 出血嚢胞・悪性変化の可能性として精査を検討</div>
+        単純嚢胞に内部エコーが出現した場合は<strong>嚢胞内出血（出血嚢胞）や悪性変化（壁在結節形成）</strong>を鑑別する必要がある。急激なサイズ変化・疼痛の有無を確認し、必要に応じてTI-RADS評価・細胞診を行う。Cのようにアーチファクトと判断するのは危険。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q17 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q17</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.228 頸部腫脹 鑑別</span>
+      </div>
+      <div class="q-text">頸部正中腫脹の鑑別疾患として、超音波で「舌骨前面・正中の無エコー嚢胞性構造」を認めた場合、最も疑う疾患はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>側頸嚢胞（鰓嚢胞）</li>
+        <li class="choice-item"><span class="choice-key">B</span>甲状舌管嚢胞</li>
+        <li class="choice-item"><span class="choice-key">C</span>甲状腺腺腫</li>
+        <li class="choice-item"><span class="choice-key">D</span>頸部リンパ節腫大</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 甲状舌管嚢胞</div>
+        <strong>甲状舌管嚢胞</strong>は頸部正中・舌骨付近（前面〜直下）に生じる先天性嚢胞で、超音波では正中の無エコー嚢胞性構造として描出される。嚥下・舌突出で移動するのが特徴。Aの側頸嚢胞は胸鎖乳突筋前縁内側に位置する。C・Dとは位置・性状が異なる。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q18 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q18</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.229 オリエンテーション</span>
+      </div>
+      <div class="q-text">頸部横断像でRAD convention（放射線科標準）を用いる際、画面の左側は患者のどちらに対応するか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>患者の左側</li>
+        <li class="choice-item"><span class="choice-key">B</span>患者の右側</li>
+        <li class="choice-item"><span class="choice-key">C</span>患者の頭側</li>
+        <li class="choice-item"><span class="choice-key">D</span>患者の腹側（前方）</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 患者の右側</div>
+        RAD convention（放射線科標準：CTと同様の表示）では、横断像で<strong>画面左＝患者右・画面右＝患者左</strong>。「患者の足側から見上げた方向」に相当する。これはプローブマーカーを患者右側に向けることで実現する。誤認による穿刺部位ミスを防ぐため、施設内で統一することが重要。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q19 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q19</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.221 腫大 鑑別</span>
+      </div>
+      <div class="q-text">甲状腺びまん性腫大を超音波で確認した後、エコー輝度低下と内部不均質を認めた。最も疑う疾患はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>多結節性甲状腺腫</li>
+        <li class="choice-item"><span class="choice-key">B</span>橋本病（慢性甲状腺炎）</li>
+        <li class="choice-item"><span class="choice-key">C</span>甲状腺癌</li>
+        <li class="choice-item"><span class="choice-key">D</span>副甲状腺腺腫</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 橋本病（慢性甲状腺炎）</div>
+        <strong>橋本病（慢性自己免疫性甲状腺炎）</strong>の典型的超音波所見：びまん性腫大・エコー輝度低下・不均質・繊維化による網目状変化。TSH高値・抗TPO抗体陽性と組み合わせて診断。Aの多結節性甲状腺腫は複数の結節が目立つ。Dの副甲状腺腺腫は甲状腺の背側に位置する別構造。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q20 中級 -->
+  <div class="q-card" data-level="intermediate">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q20</span>
+        <span class="badge intermediate">中級</span>
+        <span class="badge topic">D4.227 リンパ節転移</span>
+      </div>
+      <div class="q-text">甲状腺乳頭癌の頸部リンパ節転移を示唆する超音波所見はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>楕円形・hilumあり・均質低エコー</li>
+        <li class="choice-item"><span class="choice-key">B</span>球形・hilum消失・内部点状高輝度（微小石灰化）</li>
+        <li class="choice-item"><span class="choice-key">C</span>楕円形・hilumあり・内部血流増加（hilum型）</li>
+        <li class="choice-item"><span class="choice-key">D</span>小楕円形・均質・複数集積</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 球形・hilum消失・内部点状高輝度（微小石灰化）</div>
+        甲状腺乳頭癌の転移リンパ節では<strong>球形化・hilum消失・内部の微小石灰化（点状高輝度エコー）</strong>が特徴的。乳頭癌は微小石灰化（psammoma body）を高頻度に含み、転移リンパ節にも反映される。A・C・Dは反応性リンパ節炎の良性所見に近い。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q21 上級 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q21</span>
+        <span class="badge advanced">上級</span>
+        <span class="badge topic">D4.226 CICO 臨床シナリオ</span>
+      </div>
+      <div class="q-text">BMI 42の肥満患者で緊急挿管に失敗し、換気も不能（CICO）となった。輪状甲状靱帯の体表触診が不明確な場合の超音波を用いた対処として、最も正確な記述はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>横断像のみで甲状腺峡部を同定し、その直下を刺入部とする</li>
+        <li class="choice-item"><span class="choice-key">B</span>縦断像で気管軟骨→輪状軟骨→CTM→甲状軟骨の順に同定し、CTMの位置を皮膚上にマーキングしてから切開する</li>
+        <li class="choice-item"><span class="choice-key">C</span>IJVの位置を確認してから、その内側に刺入する</li>
+        <li class="choice-item"><span class="choice-key">D</span>気管の最も浅い部位を横断像で確認し、そこへ直接穿刺する</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B</div>
+        CICO状況での超音波ガイド輪状甲状靱帯切開の標準的手順は、<strong>正中縦断像で胸骨切痕から頭側へスライドしながら気管軟骨輪→輪状軟骨→CTM（高輝度の薄い帯）→甲状軟骨を順に同定し、CTM位置を皮膚表面にマーキングする</strong>（TRUSI/STeLLAR法）。A（峡部直下）は輪状軟骨付近になる可能性があり不正確。C・Dは全く異なる解剖的部位への刺入でありCICO対応に不適切。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q22 上級 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q22</span>
+        <span class="badge advanced">上級</span>
+        <span class="badge topic">D4.223 TI-RADS 臨床シナリオ</span>
+      </div>
+      <div class="q-text">POCUSで偶然発見した甲状腺結節（8mm・低エコー・辺縁平滑・石灰化なし・縦横比0.8）の対応として最も適切なのはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>CICO対応として輪状甲状靱帯切開を検討する</li>
+        <li class="choice-item"><span class="choice-key">B</span>1cm未満・低リスク所見のためACR TI-RADS 3相当として経過観察（1〜2年後再検）を考慮する</li>
+        <li class="choice-item"><span class="choice-key">C</span>低エコーのみで癌確定として即細胞診を実施する</li>
+        <li class="choice-item"><span class="choice-key">D</span>POCUSの偶発所見は全て無視してよい</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B</div>
+        本症例の所見：<strong>低エコー（1点）・辺縁平滑（0点）・石灰化なし（0点）・縦横比<1（0点）</strong>でACR TI-RADS 3（TI-RADS score 3点）相当。1cm未満の場合、細胞診推奨は1.5cm以上が多く、<strong>経過観察（1〜2年後）</strong>が現実的。ただし施設ガイドラインと臨床状況に基づき専門医に紹介が適切。Cは過剰医療。Dは不適切（incidentaloma管理フロー必要）。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q23 上級 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q23</span>
+        <span class="badge advanced">上級</span>
+        <span class="badge topic">D4.228 頸部腫脹 臨床シナリオ</span>
+      </div>
+      <div class="q-text">発熱・左頸部痛・嚥下困難を訴える患者。POCUSで左前頸部に不整形の低エコー域と周囲のcobblestone様変化、気管の軽度右偏位を認めた。最も緊急性の高い対応はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>甲状腺機能検査のみ施行し結果を待つ</li>
+        <li class="choice-item"><span class="choice-key">B</span>深頸部感染・膿瘍形成を疑い、造影CTと耳鼻科・外科コンサルトを緊急要請する</li>
+        <li class="choice-item"><span class="choice-key">C</span>非特異的リンパ節炎として抗生剤外来処方で帰宅させる</li>
+        <li class="choice-item"><span class="choice-key">D</span>POCUSの所見は参考にせず問診・触診のみで方針を決定する</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B</div>
+        <strong>不整形低エコー域（膿瘍形成）＋cobblestone（炎症・浮腫）＋気管偏位</strong>は深頸部膿瘍・化膿性甲状腺炎の重篤な合併を示唆。気管偏位は気道圧迫リスクを意味し、進行すれば気道閉塞に至る可能性がある。POCUSで緊急性を認識し、造影CTによる深頸部評価と専門科コンサルトを最優先にすべき。Cのような外来帰宅は極めて危険。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q24 上級 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q24</span>
+        <span class="badge advanced">上級</span>
+        <span class="badge topic">D4.216 走査断面 メカニズム</span>
+      </div>
+      <div class="q-text">超音波画像で気管のair-mucosa界面が高輝度の弧状エコーとして描出される物理的根拠として最も正確なのはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>気管粘膜がコラーゲン豊富で音響インピーダンスが高いため</li>
+        <li class="choice-item"><span class="choice-key">B</span>空気と組織の音響インピーダンス差が極めて大きく、ほぼ全反射が生じるため</li>
+        <li class="choice-item"><span class="choice-key">C</span>気管軟骨の石灰化が多重反射を起こすため</li>
+        <li class="choice-item"><span class="choice-key">D</span>気管内の空気は超音波を強く増幅して返すため</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B</div>
+        音響インピーダンスZ＝密度×音速であり、空気（Z≒400 rayl）と軟部組織（Z≒1.6×10⁶ rayl）の差は<strong>約4000倍</strong>。この極めて大きな音響インピーダンス差により、空気-粘膜界面でほぼ全反射が起こり高輝度エコーとして描出される。全反射後、プローブ-界面間で多重反射（リバーブアーチファクト）が生じる。Dは誤り（空気は反射源であり増幅源ではない）。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q25 上級 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q25</span>
+        <span class="badge advanced">上級</span>
+        <span class="badge topic">D4.221 胸骨後甲状腺腫</span>
+      </div>
+      <div class="q-text">頸部前面の著明な腫脹と「気管偏位・嗄声・上大静脈症候群」を呈する患者で、超音波では一側の甲状腺腫大を認めるが胸骨下は描出不可だった。最も適切な次のステップはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>超音波での全評価完了として追加検査不要</li>
+        <li class="choice-item"><span class="choice-key">B</span>胸骨後甲状腺腫を疑い、造影CTで縦隔まで評価する</li>
+        <li class="choice-item"><span class="choice-key">C</span>IJVの血栓形成のみを疑ってドップラーを実施する</li>
+        <li class="choice-item"><span class="choice-key">D</span>甲状腺機能検査のみ施行して経過観察する</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B — 胸骨後甲状腺腫を疑い、造影CTで縦隔まで評価する</div>
+        <strong>胸骨後甲状腺腫</strong>は甲状腺が縦隔内に伸展する病態で、超音波では胸骨下が描出できず全体評価が不可能。気管偏位・嗄声（反回神経麻痺）・上大静脈症候群（顔面浮腫・頸静脈怒張）は縦隔構造への圧迫を示唆する重篤サイン。<strong>造影CTによる縦隔評価</strong>が必須であり、外科的介入の適応判断につながる。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q26 上級 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q26</span>
+        <span class="badge advanced">上級</span>
+        <span class="badge topic">D4.227 甲状腺癌転移統合</span>
+      </div>
+      <div class="q-text">超音波で甲状腺に縦横比1.2の低エコー結節（12mm）と同側頸部リンパ節の球形化・微小石灰化を認めた。この組み合わせが示唆する診断と次のアクションとして最も正確なのはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>良性多結節性甲状腺腫として6ヶ月経過観察</li>
+        <li class="choice-item"><span class="choice-key">B</span>甲状腺乳頭癌（±頸部転移）を強く疑い、専門医への緊急紹介と細胞診（穿刺吸引細胞診）を計画</li>
+        <li class="choice-item"><span class="choice-key">C</span>反応性リンパ節炎として抗生剤投与</li>
+        <li class="choice-item"><span class="choice-key">D</span>バセドウ病の甲状腺肥大として抗甲状腺薬を開始</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B</div>
+        <strong>縦横比≧1（高リスク）＋低エコー＋12mm超（細胞診推奨閾値）＋同側頸部リンパ節の球形化・微小石灰化</strong>は甲状腺乳頭癌と頸部リンパ節転移を強く示唆するACR TI-RADS高スコア所見。穿刺吸引細胞診（FNA）の適応であり、早急な専門医（甲状腺外科・内分泌内科）への紹介が必要。A・C・Dは全く異なる疾患の対応であり不適切。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q27 上級 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q27</span>
+        <span class="badge advanced">上級</span>
+        <span class="badge topic">D4.229 オリエンテーション誤認</span>
+      </div>
+      <div class="q-text">超音波ガイド下に左内頸静脈穿刺を試みたが、カテーテルの血液逆流が少なく穿刺部周囲に血腫が形成された。原因として最も考えやすいのはどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>ゲイン設定が不適切だったため血管が見えなかった</li>
+        <li class="choice-item"><span class="choice-key">B</span>画像オリエンテーションの誤認により、実際には右側の総頸動脈を穿刺した</li>
+        <li class="choice-item"><span class="choice-key">C</span>プローブの深さ設定が過剰だったため</li>
+        <li class="choice-item"><span class="choice-key">D</span>IJVの縦断像を使ったため</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B</div>
+        <strong>画像オリエンテーションの誤認</strong>（プローブマーカーを患者の左向きにしたなど）により、画面上で左側に見えていた構造が実際には患者の右側のCCAだった可能性がある。CCAへの誤穿刺では拍動性の明赤色逆流が見られることもあるが、閾値が高ければ血腫形成が先行する場合もある。この事例は超音波オリエンテーション確認の重要性を示す典型的なリスクシナリオ。
+      </div>
+    </div>
+  </div>
+
+  <!-- Q28 上級 -->
+  <div class="q-card" data-level="advanced">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-num">Q28</span>
+        <span class="badge advanced">上級</span>
+        <span class="badge topic">D4.222 亜急性甲状腺炎 統合</span>
+      </div>
+      <div class="q-text">上気道炎後に左頸部痛・発熱・血沈上昇・TSH低値・FT4高値を呈した患者のPOCUSで、左甲状腺葉の腫大・エコー輝度低下・cobblestone様変化を認めた。最も考えられる診断と、この疾患の典型的な経過はどれか。</div>
+    </div>
+    <div class="q-body">
+      <ul class="choices">
+        <li class="choice-item"><span class="choice-key">A</span>橋本病：生涯にわたる甲状腺機能低下が持続する</li>
+        <li class="choice-item"><span class="choice-key">B</span>亜急性甲状腺炎：甲状腺機能亢進（破壊性）→正常→一過性低下→回復の経過をとることが多い</li>
+        <li class="choice-item"><span class="choice-key">C</span>バセドウ病：TSI（甲状腺刺激抗体）による持続性機能亢進</li>
+        <li class="choice-item"><span class="choice-key">D</span>甲状腺乳頭癌：無痛性で偶然発見されることが多い</li>
+      </ul>
+      <button class="answer-toggle-btn" onclick="toggleAnswer(this)">答えを見る ▼</button>
+      <div class="answer-box">
+        <div class="answer-correct-label">✅ 正解：B</div>
+        ウイルス感染後の頸部痛・発熱・血沈上昇・TSH低値・FT4高値の組み合わせは<strong>亜急性甲状腺炎（de Quervain甲状腺炎）</strong>の典型。POCUSのcobblestone様変化は炎症性浮腫を反映。亜急性甲状腺炎は、①破壊性甲状腺中毒症（4〜8週）→②一過性甲状腺機能正常→③一過性甲状腺機能低下（数週〜数ヶ月）→④大多数が自然回復 という4相性経過をとる。NSAIDs・副腎皮質ステロイドが治療の柱。
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p>Reference: Hoppmann et al. (2022). <em>Point-of-Care Ultrasound Curriculum</em>.</p>
+    <p class="d4-note">D4.216–D4.229 | 頭頚部（甲状腺・頸部走査）問題集 | Ch21 | POCUS-LOOP Educational Platform</p>
+  </div>
+</footer>
+
+<script>
+// ── ANSWER TOGGLE ──
+function toggleAnswer(btn) {
+  const box = btn.nextElementSibling;
+  const isOpen = box.classList.contains('show');
+  box.classList.toggle('show');
+  btn.textContent = isOpen ? '答えを見る ▼' : '答えを隠す ▲';
+  if (!isOpen) updateScore();
+}
+
+// ── CHOICE CLICK ──
+document.querySelectorAll('.choices').forEach(ul => {
+  ul.querySelectorAll('.choice-item').forEach((li, idx) => {
+    li.addEventListener('click', () => {
+      const card = li.closest('.q-card');
+      if (card.dataset.answered) return;
+      const correctIdx = getCorrectIdx(card);
+      ul.querySelectorAll('.choice-item').forEach((item, i) => {
+        if (i === correctIdx) item.classList.add('revealed-correct');
+      });
+      if (idx === correctIdx) {
+        li.classList.add('correct');
+        card.dataset.result = 'correct';
+      } else {
+        li.classList.add('wrong');
+        card.dataset.result = 'wrong';
+      }
+      card.dataset.answered = '1';
+      // Auto show answer box
+      const btn = card.querySelector('.answer-toggle-btn');
+      const box = card.querySelector('.answer-box');
+      if (btn && box && !box.classList.contains('show')) {
+        box.classList.add('show');
+        btn.textContent = '答えを隠す ▲';
+      }
+      updateScore();
+    });
+  });
+});
+
+function getCorrectIdx(card) {
+  const map = {
+    'Q1':1,'Q2':1,'Q3':1,'Q4':1,'Q5':0,'Q6':2,'Q7':2,'Q8':1,'Q9':2,'Q10':1,
+    'Q11':1,'Q12':2,'Q13':1,'Q14':1,'Q15':1,'Q16':1,'Q17':1,'Q18':1,'Q19':1,'Q20':1,
+    'Q21':1,'Q22':1,'Q23':1,'Q24':1,'Q25':1,'Q26':1,'Q27':1,'Q28':1
+  };
+  const num = card.querySelector('.q-num').textContent;
+  return map[num] ?? 0;
+}
+
+function updateScore() {
+  const answered = [...document.querySelectorAll('.q-card[data-answered]')].filter(c => !c.classList.contains('hide'));
+  const correct = answered.filter(c => c.dataset.result === 'correct').length;
+  document.getElementById('score-correct').textContent = correct;
+  document.getElementById('score-total').textContent = answered.length;
+  document.getElementById('score-pct').textContent = answered.length ? Math.round(correct/answered.length*100)+'%' : '—';
+}
+
+// ── FILTER ──
+function filterLevel(level, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.q-card').forEach(card => {
+    if (level === 'all' || card.dataset.level === level) {
+      card.classList.remove('hide');
+    } else {
+      card.classList.add('hide');
+    }
+  });
+  updateScore();
+}
+
+// ── SHOW ALL ──
+function showAllAnswers() {
+  document.querySelectorAll('.answer-box').forEach(box => box.classList.add('show'));
+  document.querySelectorAll('.answer-toggle-btn').forEach(btn => btn.textContent = '答えを隠す ▲');
+}
+
+// ── RESET ──
+function resetAll() {
+  document.querySelectorAll('.q-card').forEach(card => {
+    delete card.dataset.answered;
+    delete card.dataset.result;
+    card.querySelectorAll('.choice-item').forEach(li => {
+      li.classList.remove('correct','wrong','revealed-correct');
+    });
+    const box = card.querySelector('.answer-box');
+    const btn = card.querySelector('.answer-toggle-btn');
+    if (box) box.classList.remove('show');
+    if (btn) btn.textContent = '答えを見る ▼';
+  });
+  document.getElementById('score-correct').textContent = '0';
+  document.getElementById('score-total').textContent = '0';
+  document.getElementById('score-pct').textContent = '—';
+}
+</script>
+</body>
+</html>

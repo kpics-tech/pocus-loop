@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch24 クイズ：eFAST・RUSH | POCUS-LOOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c2e;
+    --surface2: #1a2640;
+    --border: #253354;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --accent3: #f59e0b;
+    --accent-rush: #10b981;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-muted: #64748b;
+    --red: #ef4444;
+    --green: #22c55e;
+    --purple: #a78bfa;
+    --orange: #f97316;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── ヘッダー ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,17,32,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .back-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-family: 'JetBrains Mono', monospace;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* ── ヒーロー ── */
+  .hero {
+    background: linear-gradient(135deg, #0b1120 0%, #0f1e3a 50%, #0b1120 100%);
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(59,130,246,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(16,185,129,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--accent3);
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.3);
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+
+  .hero-subtitle {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── スコアボード ── */
+  .score-board {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    flex-wrap: wrap;
+  }
+
+  .score-item {
+    text-align: center;
+  }
+
+  .score-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: block;
+  }
+
+  .score-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  #score-correct { color: var(--green); }
+  #score-total { color: var(--text-dim); }
+  #score-pct { color: var(--accent2); }
+
+  /* ── フィルターバー ── */
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 1.2rem 1.5rem 0;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .filter-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all .2s;
+    font-weight: 600;
+  }
+
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .filter-btn[data-level="中級"].active { background: var(--accent3); border-color: var(--accent3); color: #000; }
+  .filter-btn[data-level="上級"].active { background: var(--red); border-color: var(--red); color: #fff; }
+  .filter-btn[data-filter="all"].active { background: var(--surface2); border-color: var(--accent2); color: var(--accent2); }
+
+  /* ── メイン ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  /* ── 問題カード ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color .2s, opacity .3s;
+  }
+
+  .q-card.hidden { display: none; }
+
+  .q-card.answered-correct { border-color: rgba(34,197,94,0.4); }
+  .q-card.answered-wrong { border-color: rgba(239,68,68,0.3); }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .level-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+
+  .level-badge.初級 { background: rgba(59,130,246,0.2); color: var(--accent); }
+  .level-badge.中級 { background: rgba(245,158,11,0.2); color: var(--accent3); }
+  .level-badge.上級 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .topic-badge {
+    font-size: 0.68rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(6,182,212,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(6,182,212,0.2);
+    flex-shrink: 0;
+  }
+
+  .q-body {
+    padding: 1.2rem 1.4rem;
+  }
+
+  .q-text {
+    font-size: 0.92rem;
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+  }
+
+  /* ── 選択肢 ── */
+  .choices {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .choice-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.86rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    width: 100%;
+  }
+
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(59,130,246,0.05);
+    color: var(--text);
+  }
+
+  .choice-btn:disabled { cursor: default; }
+
+  .choice-btn.correct {
+    border-color: var(--green);
+    background: rgba(34,197,94,0.08);
+    color: var(--text);
+  }
+
+  .choice-btn.wrong {
+    border-color: var(--red);
+    background: rgba(239,68,68,0.08);
+    color: var(--text-muted);
+  }
+
+  .choice-btn.reveal-correct {
+    border-color: rgba(34,197,94,0.4);
+    background: rgba(34,197,94,0.04);
+  }
+
+  .choice-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 5px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    margin-top: 0.05rem;
+    transition: all .15s;
+  }
+
+  .choice-btn.correct .choice-key { background: var(--green); color: #fff; }
+  .choice-btn.wrong .choice-key { background: var(--red); color: #fff; }
+  .choice-btn.reveal-correct .choice-key { background: rgba(34,197,94,0.3); color: var(--green); }
+
+  /* ── 解説 ── */
+  .explanation {
+    display: none;
+    margin-top: 0.8rem;
+    padding: 1rem 1.1rem;
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 8px;
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    line-height: 1.85;
+  }
+
+  .explanation.visible { display: block; }
+
+  .explanation-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .explanation-header.correct-header { color: var(--green); }
+  .explanation-header.wrong-header { color: var(--red); }
+
+  .correct-answer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 4px;
+    background: rgba(34,197,94,0.15);
+    color: var(--green);
+    margin-bottom: 0.6rem;
+  }
+
+  /* ── 答えを見るボタン ── */
+  .show-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all .2s;
+    margin-top: 0.3rem;
+  }
+
+  .show-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* ── リセットボタン ── */
+  .reset-btn {
+    display: block;
+    margin: 2rem auto 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    padding: 0.6rem 1.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── 強調 ── */
+  .hl { color: var(--text); font-weight: 500; }
+  .hl-blue { color: var(--accent); font-weight: 500; }
+  .hl-green { color: var(--accent-rush); font-weight: 500; }
+  .hl-amber { color: var(--accent3); font-weight: 500; }
+  .hl-red { color: var(--red); font-weight: 500; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+
+  /* ── フッター ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<!-- ── ヘッダー ── -->
+<header>
+  <span class="logo">POCUS—LOOP</span>
+  <a class="back-link" href="../index.html">← 目次に戻る</a>
+</header>
+
+<!-- ── ヒーロー ── -->
+<div class="hero">
+  <div class="chapter-badge">📝 QUIZ — CHAPTER 24</div>
+  <h1>プロトコル：eFAST・RUSH</h1>
+  <p class="hero-subtitle">D4.300〜D4.301 ｜ 選択肢をクリックして答え合わせ</p>
+  <div class="score-board">
+    <div class="score-item">
+      <span class="score-num" id="score-correct">0</span>
+      <span class="score-label">正解</span>
+    </div>
+    <div class="score-item">
+      <span class="score-num" id="score-total">0</span>
+      <span class="score-label">解答済み</span>
+    </div>
+    <div class="score-item">
+      <span class="score-num" id="score-pct">—</span>
+      <span class="score-label">正答率</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── フィルター ── -->
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">すべて</button>
+  <button class="filter-btn" data-level="初級">初級</button>
+  <button class="filter-btn" data-level="中級">中級</button>
+  <button class="filter-btn" data-level="上級">上級</button>
+</div>
+
+<!-- ── 問題 ── -->
+<main id="quiz-main">
+
+<!-- Q1 -->
+<div class="q-card" data-level="初級">
+  <div class="q-header">
+    <span class="q-num">Q1</span>
+    <span class="level-badge 初級">初級</span>
+    <span class="topic-badge">eFAST 定義</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">eFAST（extended FAST）が、従来のFASTプロトコルに新たに追加した評価部位はどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>下腹部（膀胱後方）</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>右上腹部（モリソン窩）</button>
+      <button class="choice-btn" data-answer="C" data-correct="true"><span class="choice-key">C</span>両側前胸部（気胸評価）</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>頸部（頸静脈怒張の評価）</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ C</span>
+      <p>従来のFASTは心窩部・右上腹部（RUQ）・左上腹部（LUQ）・下腹部の4点で、心嚢液・腹腔内出血を評価する。eFASTはこれに<strong>両側前胸部を追加</strong>し、肺の滑り（lung sliding）の評価による気胸診断を統合した拡張版である。「extended」の"e"はこの気胸評価の追加を指す。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="q-card" data-level="初級">
+  <div class="q-header">
+    <span class="q-num">Q2</span>
+    <span class="level-badge 初級">初級</span>
+    <span class="topic-badge">RUSH 定義</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">RUSHプロトコルの3つの評価カテゴリーの組み合わせとして正しいものはどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>Heart・IVC・Aorta</button>
+      <button class="choice-btn" data-answer="B" data-correct="true"><span class="choice-key">B</span>Pump・Tank・Pipes</button>
+      <button class="choice-btn" data-answer="C"><span class="choice-key">C</span>Preload・Afterload・Contractility</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>Cardiac・Vascular・Pulmonary</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ B</span>
+      <p>RUSHはPereraらが2010年に発表したプロトコルで、ショック患者の評価を<strong>Pump（心臓の収縮機能・構造）・Tank（循環血液量と体腔液の状態）・Pipes（大血管：大動脈・深部静脈）</strong>の3カテゴリーで行う。Aはニーモニック"HI-MAP"の一部であり概念的枠組みとは異なる。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="q-card" data-level="初級">
+  <div class="q-header">
+    <span class="q-num">Q3</span>
+    <span class="level-badge 初級">初級</span>
+    <span class="topic-badge">eFAST 所見</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">eFASTにおいて、腹腔内出血が存在する場合に超音波で描出される典型的な所見はどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>高エコー（白い）隙間</button>
+      <button class="choice-btn" data-answer="B" data-correct="true"><span class="choice-key">B</span>無エコー（黒い）隙間</button>
+      <button class="choice-btn" data-answer="C"><span class="choice-key">C</span>混合エコー性の腫瘤</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>高輝度のBライン</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ B</span>
+      <p>液体（血液・腹水・胸水）は超音波を透過させるため、超音波画面上では<strong>無エコー（真っ黒）</strong>として描出される。モリソン窩（肝腎間）やダグラス窩（膀胱後方）に黒い隙間が見えればeFAST陽性。Bラインは肺水腫の所見であり出血とは異なる。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="q-card" data-level="初級">
+  <div class="q-header">
+    <span class="q-num">Q4</span>
+    <span class="level-badge 初級">初級</span>
+    <span class="topic-badge">eFAST 目標時間</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">eFASTは何分以内に完了させることを目標とするか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A" data-correct="true"><span class="choice-key">A</span>1〜2分</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>5〜10分</button>
+      <button class="choice-btn" data-answer="C"><span class="choice-key">C</span>15〜20分</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>30分</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ A</span>
+      <p>eFASTは<strong>1〜2分以内</strong>の完了を目標とする。外傷の現場では蘇生処置や緊急手術の判断が最優先であり、超音波評価に時間をかけすぎることは許されない。RUSHは約5分が目安であり、目標時間も用途も異なる。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="q-card" data-level="初級">
+  <div class="q-header">
+    <span class="q-num">Q5</span>
+    <span class="level-badge 初級">初級</span>
+    <span class="topic-badge">RUSH 適応</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">RUSHプロトコルの主な適応として最も適切なものはどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>交通外傷後の出血部位特定</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>気胸の診断と重症度評価</button>
+      <button class="choice-btn" data-answer="C" data-correct="true"><span class="choice-key">C</span>原因不明のショック・低血圧の病因鑑別</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>深部静脈血栓症のスクリーニング単独目的</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ C</span>
+      <p>RUSHは<strong>原因不明のショックや低血圧</strong>に対し、Pump・Tank・Pipesの3カテゴリーで体全体を評価し病因を系統的に鑑別するプロトコル。外傷への対応はeFASTが主体。DVT単独評価はRUSHの一要素であって主適応ではない。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="q-card" data-level="中級">
+  <div class="q-header">
+    <span class="q-num">Q6</span>
+    <span class="level-badge 中級">中級</span>
+    <span class="topic-badge">eFAST メカニズム</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">eFASTで気胸を診断する際に用いるMモードの特異的所見として正しいものはどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>Seashore sign（砂浜徴候）</button>
+      <button class="choice-btn" data-answer="B" data-correct="true"><span class="choice-key">B</span>Barcode sign（バーコード徴候）</button>
+      <button class="choice-btn" data-answer="C"><span class="choice-key">C</span>Lung point（ラングポイント）</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>Comet tail artifact（彗星尾像）</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ B</span>
+      <p>正常肺では胸膜の動き（lung sliding）がMモードで「砂浜と海岸（seashore sign）」として描出される。気胸ではslidingが消失し、Mモード上は<strong>barcode sign（バーコード徴候）</strong>という直線パターンのみが出現する。Lung pointは気胸と正常肺の境界で見られる特異的Bモード所見であり、Mモードの名称ではない。Comet tail artifactはBラインの別名で肺水腫に関連する。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="q-card" data-level="中級">
+  <div class="q-header">
+    <span class="q-num">Q7</span>
+    <span class="level-badge 中級">中級</span>
+    <span class="topic-badge">RUSH メカニズム</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">RUSHプロトコルのTank評価において、下大静脈（IVC）径が細小（＜2cm）かつ呼吸性虚脱が50%を超える場合、最も示唆するショックの分類はどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>心原性ショック</button>
+      <button class="choice-btn" data-answer="B" data-correct="true"><span class="choice-key">B</span>低容量性ショック</button>
+      <button class="choice-btn" data-answer="C"><span class="choice-key">C</span>閉塞性ショック</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>神経原性ショック</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ B</span>
+      <p>IVC径が細小で呼吸性変動（虚脱）が大きい（＞50%）所見は、右心系への静脈還流が低下していることを示す。これは<strong>低容量性ショック</strong>（出血・脱水・熱傷など）の典型パターン。心原性・閉塞性ショックではIVCが拡大し変動が減少する。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="q-card" data-level="中級">
+  <div class="q-header">
+    <span class="q-num">Q8</span>
+    <span class="level-badge 中級">中級</span>
+    <span class="topic-badge">RUSH 鑑別</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">RUSHプロトコルのPump評価において、右室/左室径比が0.9を超え、左室がD字型変形（D-shape）を呈している場合に最も示唆する病態はどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>急性心筋梗塞による左室機能不全</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>大動脈弁狭窄症</button>
+      <button class="choice-btn" data-answer="C" data-correct="true"><span class="choice-key">C</span>急性肺塞栓症による急性右心負荷</span></button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>低容量性ショック</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ C</span>
+      <p>急性肺塞栓では肺動脈圧が急上昇し、右室に急激な後負荷がかかる。その結果<strong>右室が拡大（RV/LV比＞0.9）し、中隔が左室側に押しやられてD字型変形（D-shape）</strong>が生じる。これは閉塞性ショックの典型的超音波パターン。左室機能不全では右室拡大は見られない。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="q-card" data-level="中級">
+  <div class="q-header">
+    <span class="q-num">Q9</span>
+    <span class="level-badge 中級">中級</span>
+    <span class="topic-badge">eFAST 注意点</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">外傷搬入直後にeFASTを実施し「陰性」だった。その解釈として最も適切なものはどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>腹腔内出血・気胸は完全に否定できる</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>緊急手術の適応はない</button>
+      <button class="choice-btn" data-answer="C" data-correct="true"><span class="choice-key">C</span>時間経過とともに陽性化しうるため繰り返しの評価が必要</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>後腹膜出血も否定できた</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ C</span>
+      <p>受傷直後は出血量が少なくeFASTで検出できないことがある。時間経過とともに出血が増加し陽性化することがあるため、<strong>Repeated FAST（繰り返し評価）</strong>が重要である。後腹膜出血はeFASTの死角であり否定できない。陰性であっても臨床的に疑わしければCT等の追加検査を行う。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="q-card" data-level="中級">
+  <div class="q-header">
+    <span class="q-num">Q10</span>
+    <span class="level-badge 中級">中級</span>
+    <span class="topic-badge">RUSH Pipes</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">RUSHプロトコルのPipes評価で行う下肢静脈の「圧迫法」の目的はどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>下肢動脈の血流評価</button>
+      <button class="choice-btn" data-answer="B" data-correct="true"><span class="choice-key">B</span>深部静脈血栓症（DVT）の検索</button>
+      <button class="choice-btn" data-answer="C"><span class="choice-key">C</span>下肢浮腫の原因鑑別</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>静脈弁不全の評価</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ B</span>
+      <p>Pipes評価での下肢静脈圧迫法は<strong>DVT（深部静脈血栓症）の検索</strong>を目的とする。正常静脈は探触子の圧迫で完全に虚脱するが、血栓があると虚脱しない（non-compressible）。DVTはショックの原因となる急性肺塞栓の原因となりうるため、閉塞性ショックの評価として重要。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="q-card" data-level="中級">
+  <div class="q-header">
+    <span class="q-num">Q11</span>
+    <span class="level-badge 中級">中級</span>
+    <span class="topic-badge">eFAST vs RUSH</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">eFASTとRUSHプロトコルの違いについて正しい記述はどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>eFASTはショックの4分類鑑別を目的とする</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>RUSHは外傷患者専用のプロトコルである</button>
+      <button class="choice-btn" data-answer="C" data-correct="true"><span class="choice-key">C</span>eFASTは外傷特化・RUSHはショック病因の包括的鑑別を目的とする</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>両プロトコルの評価内容と走査部位は同一である</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ C</span>
+      <p><strong>eFAST</strong>は外傷（Trauma）に特化し、出血と気胸を1〜2分で評価する定型プロトコル。<strong>RUSH</strong>は外傷に限らず、敗血症・心不全・肺塞栓など多様なショックの病因を5分程度で鑑別するための包括的プロトコル。適応場面・評価内容・所要時間がいずれも異なる補完的ツール。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="q-card" data-level="上級">
+  <div class="q-header">
+    <span class="q-num">Q12</span>
+    <span class="level-badge 上級">上級</span>
+    <span class="topic-badge">RUSH 臨床シナリオ</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">65歳男性。突然の呼吸困難と血圧低下（80/50mmHg）で救急搬入。RUSHを施行すると：Pump：右室拡大・D-shape、IVC拡大・変動なし、下肢静脈圧迫で右大腿静脈が圧迫不能。最も考えられる診断と対応はどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>敗血症性ショック → 広域抗菌薬投与</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>心原性ショック → 利尿薬・強心薬</button>
+      <button class="choice-btn" data-answer="C" data-correct="true"><span class="choice-key">C</span>急性肺塞栓による閉塞性ショック → 血栓溶解療法・抗凝固療法の検討</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>低容量性ショック → 急速輸液</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ C</span>
+      <p>RUSHの所見を解釈する：<br>
+      ①Pump：右室拡大＋D-shape → 急性右心負荷（肺動脈圧上昇）<br>
+      ②Tank：IVC拡大・変動なし → 右心系への流出障害（右室後負荷↑）<br>
+      ③Pipes：大腿静脈non-compressible → DVT陽性<br><br>
+      これらは<strong>大規模DVTを源とする急性肺塞栓症</strong>の典型的RUSHパターン。閉塞性ショックとして血栓溶解療法（tPA）または抗凝固療法の緊急適応を検討する。輸液は右室をさらに圧迫するリスクがあるため慎重に。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="q-card" data-level="上級">
+  <div class="q-header">
+    <span class="q-num">Q13</span>
+    <span class="level-badge 上級">上級</span>
+    <span class="topic-badge">eFAST 臨床シナリオ</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">バイク事故で搬入された30歳男性。GCS 14、血圧90/60mmHg、SpO₂ 88%。eFASTで左前胸部のlung slidingが消失しbarcode signを確認。心嚢液なし、腹腔内に少量の無エコー域あり。最優先の対応はどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>造影CT施行後に方針決定</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>大量輸液を優先し血圧を130mmHg以上に回復させる</button>
+      <button class="choice-btn" data-answer="C" data-correct="true"><span class="choice-key">C</span>左緊張性気胸を疑い即時脱気処置（穿刺または胸腔ドレナージ）</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>腹腔内出血の手術室搬送を最優先とする</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ C</span>
+      <p>SpO₂低下＋低血圧＋左lung sliding消失＋barcode signは<strong>左気胸（緊張性気胸の可能性）</strong>を強く示唆する。緊張性気胸は静脈還流を妨げ急速に心停止に至る緊急状態であり、CTを待つ時間はない。<br><br>
+      腹腔内液体も確認されているが、呼吸循環の急速な悪化をきたしている気胸への対応を優先する（<strong>ABC（Airway-Breathing-Circulation）の原則</strong>）。脱気処置後に状態を再評価し腹腔内出血への対応を行う。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="q-card" data-level="上級">
+  <div class="q-header">
+    <span class="q-num">Q14</span>
+    <span class="level-badge 上級">上級</span>
+    <span class="topic-badge">RUSH 鑑別・上級</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">人工呼吸器管理中の重症患者にRUSHを施行した。IVCの呼吸性変動を評価する際、自発呼吸患者と機械換気患者で異なる点として正しいものはどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>機械換気中でもIVC評価の解釈は自発呼吸と同じである</button>
+      <button class="choice-btn" data-answer="B" data-correct="true"><span class="choice-key">B</span>機械換気中は吸気でIVCが拡大するため、distensibility indexを用いて評価する</button>
+      <button class="choice-btn" data-answer="C"><span class="choice-key">C</span>機械換気中はIVCの評価そのものが無意味である</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>機械換気中は吸気でIVCが虚脱するため、collapsibility indexをそのまま用いる</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ B</span>
+      <p>自発呼吸では吸気時に胸腔内圧が低下しIVCが虚脱する（collapsibility index：吸気時虚脱率）。<br><br>
+      機械換気（陽圧換気）では吸気時に胸腔内圧が上昇するため、<strong>逆にIVCが拡大する</strong>。この場合は<strong>distensibility index（呼気末IVC径と吸気末IVC径の比）</strong>を用いて輸液反応性を評価する（一般に18%以上で輸液反応性あり）。高PEEP下では解釈がさらに複雑になる点も覚えておきたい。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="q-card" data-level="上級">
+  <div class="q-header">
+    <span class="q-num">Q15</span>
+    <span class="level-badge 上級">上級</span>
+    <span class="topic-badge">eFAST 限界・上級</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">eFASTで検出が困難またはeFASTでは評価できない病態として正しい組み合わせはどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>心嚢液貯留・大量腹腔内出血</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>肺気胸・大量胸水</button>
+      <button class="choice-btn" data-answer="C" data-correct="true"><span class="choice-key">C</span>後腹膜出血・少量腹腔内出血（受傷直後）</button>
+      <button class="choice-btn" data-answer="D"><span class="choice-key">D</span>右胸水・心タンポナーデ</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ C</span>
+      <p>eFASTの限界として重要なのは：<br>
+      ①<strong>後腹膜出血</strong>：腹腔外（後腹膜腔）の出血はeFASTの評価範囲外であり描出できない。骨盤骨折・腎損傷・大動脈損傷などを見逃すリスクがある。<br>
+      ②<strong>少量出血（受傷直後）</strong>：200〜250mL未満の腹腔内出血は感度が著しく低下する。時間経過後に再評価（Repeated FAST）が必要。<br><br>
+      A・B・DはいずれもeFASTが比較的得意とする病態（ただし技術依存）。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="q-card" data-level="上級">
+  <div class="q-header">
+    <span class="q-num">Q16</span>
+    <span class="level-badge 上級">上級</span>
+    <span class="topic-badge">Lung point・上級</span>
+  </div>
+  <div class="q-body">
+    <p class="q-text">Lung point（ラングポイント）について正しい記述はどれか。</p>
+    <div class="choices">
+      <button class="choice-btn" data-answer="A"><span class="choice-key">A</span>正常肺でも呼吸に伴って観察される</button>
+      <button class="choice-btn" data-answer="B"><span class="choice-key">B</span>大量気胸ほどLung pointを見つけやすい</button>
+      <button class="choice-btn" data-answer="C"><span class="choice-key">C</span>感度が高く気胸の除外に使用できる</button>
+      <button class="choice-btn" data-answer="D" data-correct="true"><span class="choice-key">D</span>特異度はほぼ100%だが、大量気胸では見つからないことがある</button>
+    </div>
+    <div class="explanation">
+      <div class="explanation-header correct-header">✓ 正解</div>
+      <span class="correct-answer">✓ D</span>
+      <p>Lung pointは気胸と正常肺の境界で、呼吸に同期してlung slidingの有無が切り替わる点として描出される。<strong>特異度はほぼ100%</strong>（陽性なら気胸とほぼ確定できる）。<br><br>
+      ただし感度は50〜80%程度であり除外診断には使えない。また<strong>大量気胸（全肺虚脱）</strong>では肺が胸壁から完全に離れ、境界が存在しないためlung pointが見つからない。「Lung pointが見えない＝気胸なし」という誤解は危険。</p>
+    </div>
+  </div>
+</div>
+
+<!-- リセットボタン -->
+<button class="reset-btn" onclick="resetAll()">🔄 すべてリセット</button>
+
+</main>
+
+<!-- ── フッター ── -->
+<footer>
+  <strong>POCUS-LOOP</strong> — Point-of-Care Ultrasound Learning &amp; Optimization Platform<br>
+  参考：Hoppmann et al. (2022) およびPOCUS教育カリキュラム標準<br>
+  <span style="color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:0.68rem">
+    D4.300: eFAST プロトコル　|　D4.301: RUSH プロトコル
+  </span>
+</footer>
+
+<script>
+  let totalAnswered = 0;
+  let totalCorrect = 0;
+
+  // 選択肢クリック処理
+  document.querySelectorAll('.choice-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const card = this.closest('.q-card');
+      if (card.classList.contains('answered-correct') || card.classList.contains('answered-wrong')) return;
+
+      const isCorrect = this.dataset.correct === 'true';
+      const allChoices = card.querySelectorAll('.choice-btn');
+      const explanation = card.querySelector('.explanation');
+
+      allChoices.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.correct === 'true') {
+          b.classList.add(isCorrect ? 'correct' : 'reveal-correct');
+        }
+      });
+
+      if (isCorrect) {
+        this.classList.add('correct');
+        card.classList.add('answered-correct');
+        totalCorrect++;
+        explanation.querySelector('.explanation-header').className = 'explanation-header correct-header';
+        explanation.querySelector('.explanation-header').textContent = '✓ 正解！';
+      } else {
+        this.classList.add('wrong');
+        card.classList.add('answered-wrong');
+        explanation.querySelector('.explanation-header').className = 'explanation-header wrong-header';
+        explanation.querySelector('.explanation-header').textContent = '✗ 不正解';
+      }
+
+      totalAnswered++;
+      explanation.classList.add('visible');
+      updateScore();
+    });
+  });
+
+  // フィルター
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+
+      const level = this.dataset.level;
+      const filter = this.dataset.filter;
+
+      document.querySelectorAll('.q-card').forEach(card => {
+        if (filter === 'all' || card.dataset.level === level) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // スコア更新
+  function updateScore() {
+    document.getElementById('score-correct').textContent = totalCorrect;
+    document.getElementById('score-total').textContent = totalAnswered;
+    const pct = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : '—';
+    document.getElementById('score-pct').textContent = totalAnswered > 0 ? pct + '%' : '—';
+  }
+
+  // リセット
+  function resetAll() {
+    totalAnswered = 0;
+    totalCorrect = 0;
+    updateScore();
+
+    document.querySelectorAll('.q-card').forEach(card => {
+      card.classList.remove('answered-correct', 'answered-wrong');
+      card.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove('correct', 'wrong', 'reveal-correct');
+      });
+      const exp = card.querySelector('.explanation');
+      if (exp) exp.classList.remove('visible');
+    });
+
+    // フィルターもリセット
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('[data-filter="all"]').classList.add('active');
+    document.querySelectorAll('.q-card').forEach(c => c.classList.remove('hidden'));
+  }
+</script>
+</body>
+</html>
