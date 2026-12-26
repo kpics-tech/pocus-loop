@@ -91,6 +91,12 @@
   .card-link.quiz-link  { background:rgba(232,74,46,0.1);  color:var(--accent); }
   .card-link:not(.disabled):hover { opacity:0.7; }
 
+  .origin { margin-bottom:1.5rem; padding:1.2rem 1.3rem; background:var(--surface); border:1px solid var(--border); border-radius:6px; font-size:0.9rem; line-height:1.9; color:var(--ink); }
+  .origin h2 { font-size:1.05rem; margin-bottom:0.5rem; }
+  .origin ol { padding-left:1.4em; }
+  .origin li { margin-bottom:0.3rem; }
+  .origin p { margin-top:0.7rem; font-weight:700; }
+
   .legend { display:flex; gap:1.2rem; flex-wrap:wrap; margin-bottom:1.5rem; padding:0.8rem 1rem; background:var(--surface2); border-radius:6px; border:1px solid var(--border); }
   .legend-item { display:flex; align-items:center; gap:0.4rem; font-size:0.72rem; color:var(--ink2); }
   .legend-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
@@ -141,6 +147,15 @@
 </div>
 
 <main>
+  <section class="origin">
+    <h2>この教材の作り方</h2>
+    <ol>
+      <li>参考資料2冊をNotebookLM（資料をもとに答えるAI）に読み込ませ、用語の説明を作成</li>
+      <li>Claude（AI）が補足を加え、クイズを作成</li>
+      <li>Claudeがガイドラインや論文などと照合し、明らかな間違いを修正。食い違いや未確認の所には「要確認」マークをつける（<span id="reviewCount">順番に実施中</span>）</li>
+    </ol>
+    <p>⚠️ 指導医の監修は、まだ受けていません。間違いが含まれている可能性があります。</p>
+  </section>
   <div class="legend">
     <div class="legend-item"><div class="legend-dot" style="background:var(--accent3)"></div>完成</div>
     <div class="legend-item"><div class="legend-dot" style="background:var(--accent-warm)"></div>作成中</div>
@@ -529,5 +544,6 @@ async function init() {
 
 init();
 </script>
+<script src="review/review.js"></script>
 </body>
 </html>
