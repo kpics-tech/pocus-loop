@@ -1,3 +1,8 @@
+// 新しい画面（K-PICSアプリの中）へ案内する。元に戻すときは、このかたまりを消す。
+(function(){
+  var m = location.pathname.match(/ch(\d\d)_(input|quiz)/);
+  location.replace('https://kpics-tech.github.io/kpics-app/pocus-loop.html' + (m ? '#/' + (+m[1]) + (m[2] === 'quiz' ? '/quiz' : '') : ''));
+})();
 // 照合の状態と「要確認」マークを、全ページ共通で表示する。
 (function(){
   if (window.__plReview) return; window.__plReview = true;
